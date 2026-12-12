@@ -1,0 +1,14 @@
+{
+  "name": "portafolio-max-huaman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio bilingüe de análisis de datos y Business Intelligence de Max Huaman Tocto.",
+  "scripts": {
+    "build": "sass --no-source-map --style=compressed scss/main.scss css/main.css",
+    "watch": "sass --watch --no-source-map scss/main.scss css/main.css",
+    "check": "node --check js/main.js"
+  },
+  "devDependencies": {
+    "sass": "1.109.0"
+  }
+}
