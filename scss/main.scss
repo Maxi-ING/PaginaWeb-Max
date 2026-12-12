@@ -15,12 +15,37 @@ $small: 540px;
 
 :root {
   color-scheme: dark;
-  --bg: #0b0b0c;
-  --surface: #141416;
-  --line: #28282a;
-  --ink: #f7f6f4;
-  --muted: #b3b3b8;
-  --accent: #ff663e;
+  --mint: #9beaa4;
+  --teal: #44c5b0;
+  --blue: #13688b;
+  --navy: #021f31;
+  --bg: var(--navy);
+  --surface: #0a2b3e;
+  --line: #214256;
+  --border: #466779;
+  --ink: #fff;
+  --muted: #bdd1d9;
+  --accent: var(--teal);
+  --hover: var(--mint);
+  --on-accent: #000;
+  --soft: #163d50;
+  --status: var(--mint);
+  --shadow: #0006;
+  &[data-theme='light'] {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #f1f8f8;
+    --line: #d6e5e8;
+    --border: #a9c3cb;
+    --ink: var(--navy);
+    --muted: #38566a;
+    --accent: var(--blue);
+    --hover: var(--navy);
+    --on-accent: #fff;
+    --soft: #dbf4ee;
+    --status: #16806e;
+    --shadow: #021f3126;
+  }
   --header: 82px;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header);
@@ -49,7 +74,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: #ff835c;
+  background: var(--mint);
   color: black;
 }
 a,
@@ -137,7 +162,7 @@ html:not(.js) .enhance {
 .button {
   @include row(11px);
   justify-content: center;
-  border: 1px solid #414143;
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0 23px;
   min-height: 53px;
@@ -145,10 +170,10 @@ html:not(.js) .enhance {
   font-weight: 550;
   line-height: 1.25;
   letter-spacing: -0.018em;
-  background: #141415;
+  background: var(--surface);
   &:hover {
-    border-color: #929295;
-    background: #1c1c1e;
+    border-color: var(--muted);
+    background: var(--soft);
     transform: translateY(-2px);
   }
   .icon {
@@ -157,13 +182,13 @@ html:not(.js) .enhance {
     stroke-width: 2;
   }
   &.primary {
-    color: #100d0b;
+    color: var(--on-accent);
     font-weight: 640;
     border-color: var(--accent);
     background: var(--accent);
     &:hover {
-      border-color: #ff8969;
-      background: #ff8969;
+      border-color: var(--hover);
+      background: var(--hover);
     }
     .icon {
       stroke-width: 2.2;
@@ -176,8 +201,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid #ffffff13;
-  background: rgba(11, 11, 12, 0.95);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: blur(14px);
 }
 .bar,
@@ -199,11 +224,11 @@ footer .wrap {
 }
 nav {
   @include row(clamp(20px, 2.65vw, 42px));
-  margin-left: 6%;
+  margin-left: 8%;
   a {
     position: relative;
     padding: 12px 0;
-    color: #bdbdc1;
+    color: var(--muted);
     font-size: 0.96rem;
     font-weight: 480;
     letter-spacing: -0.012em;
@@ -227,7 +252,7 @@ nav {
   @include row(clamp(16px, 2.2vw, 32px));
 }
 .head-link {
-  border-color: #525254;
+  border-color: var(--border);
   background: transparent;
   min-height: 43px;
   padding-inline: 17px;
@@ -251,7 +276,7 @@ nav {
   }
   .icon:last-child {
     width: 14px;
-    color: #aaa;
+    color: var(--muted);
   }
   &[aria-expanded='true'] .icon:last-child {
     transform: rotate(180deg);
@@ -262,7 +287,7 @@ nav {
   right: -10px;
   top: 48px;
   padding: 6px;
-  border: 1px solid #333;
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
   box-shadow: 0 10px 28px #0006;
@@ -312,7 +337,7 @@ canvas {
 .status {
   @include row(11px);
   margin: 0 0 25px 4px;
-  color: #cccdd0;
+  color: var(--ink);
   font-size: 0.93rem;
   font-weight: 460;
   &::before {
@@ -320,8 +345,8 @@ canvas {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #53d693;
-    box-shadow: 0 0 0 5px #54dc9017;
+    background: var(--status);
+    box-shadow: 0 0 0 5px #44c5b029;
   }
 }
 h1 {
@@ -352,7 +377,7 @@ h1 {
 }
 .social {
   @include row(22px);
-  color: #c4c4c8;
+  color: var(--muted);
   a {
     @include row;
     min-height: 38px;
@@ -372,7 +397,7 @@ h1 {
 }
 .location {
   @include row(7px);
-  border-left: 1px solid #414144;
+  border-left: 1px solid var(--border);
   padding-left: 22px;
   line-height: 1.3;
   font-size: 0.96rem;
@@ -398,7 +423,7 @@ h1 {
     content: '';
     position: absolute;
     inset: 0 -5% -4%;
-    background: radial-gradient(ellipse at 58% 55%, #ff734316, transparent 68%);
+    background: radial-gradient(ellipse at 58% 55%, #44c5b019, transparent 68%);
     pointer-events: none;
   }
 }
@@ -408,7 +433,7 @@ h1 {
   inset: 0;
   img {
     width: 100%;
-    filter: drop-shadow(0 24px 16px rgba(0, 0, 0, 0.44));
+    filter: drop-shadow(0 24px 16px var(--shadow));
   }
   &.changed {
     animation: reveal 0.38s ease-out;
@@ -431,10 +456,10 @@ h1 {
     place-items: center;
     width: 40px;
     height: 44px;
-    color: #a7a7aa;
+    color: var(--muted);
   }
   button:hover {
-    color: white;
+    color: var(--ink);
   }
   .icon {
     width: 18px;
@@ -450,14 +475,14 @@ h1 {
     content: '';
     width: 6px;
     height: 6px;
-    background: #59595c;
+    background: var(--border);
     border-radius: 6px;
     transition:
       width 0.25s,
       background 0.25s;
   }
   button:hover::before {
-    background: #ddd;
+    background: var(--ink);
   }
   button[aria-pressed='true'] {
     width: 36px;
@@ -469,7 +494,7 @@ h1 {
 }
 .tools {
   border-block: 1px solid var(--line);
-  background: #101011;
+  background: var(--surface);
   ul {
     @include row(20px);
     justify-content: space-between;
@@ -481,7 +506,7 @@ h1 {
     font-size: clamp(1.1rem, 1.55vw, 1.4rem);
     font-weight: 550;
     letter-spacing: -0.035em;
-    color: #ababae;
+    color: var(--muted);
   }
   .icon {
     width: 1.5em;
@@ -518,7 +543,7 @@ h3 {
   width: fit-content;
   font-weight: 500;
   font-size: 0.98rem;
-  color: #dededf;
+  color: var(--ink);
 }
 .text-link .icon:last-child {
   color: var(--accent);
@@ -544,10 +569,14 @@ h3 {
     padding: 7% 8% 0;
     border-radius: 18px;
     aspect-ratio: 1.7;
-    border: 1px solid #ffffff14;
+    border: 1px solid var(--line);
     background:
-      radial-gradient(ellipse at 48% 85%, color-mix(in srgb, var(--tone) 45%, #121213), transparent 82%),
-      color-mix(in srgb, var(--tone) 10%, #151516);
+      radial-gradient(
+        ellipse at 48% 85%,
+        color-mix(in srgb, var(--tone) 45%, var(--surface)),
+        transparent 82%
+      ),
+      color-mix(in srgb, var(--tone) 10%, var(--surface));
     img {
       border-radius: 8px;
       border: 1px solid #ffffff30;
@@ -643,7 +672,7 @@ h3 {
     color: var(--accent);
   }
   a:hover {
-    color: white;
+    color: var(--ink);
   }
   a .icon {
     width: 0.95em;
@@ -684,7 +713,7 @@ dialog {
   color: var(--ink);
   background: var(--surface);
   border-radius: 18px;
-  border: 1px solid #424245;
+  border: 1px solid var(--border);
   overscroll-behavior: contain;
   &::backdrop {
     background: #000c;
@@ -707,7 +736,7 @@ dialog {
     place-items: center;
   }
   button:hover {
-    background: #555;
+    background: var(--soft);
   }
   .detail {
     padding: clamp(24px, 4vw, 46px);
@@ -1027,5 +1056,27 @@ dialog {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+#theme {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 50%;
+  &:hover {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  &[aria-pressed='true'] svg:first-child,
+  &[aria-pressed='false'] svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .actions {
+    gap: 9px;
   }
 }

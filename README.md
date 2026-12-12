@@ -21,6 +21,8 @@ NexaMart y el flujo de limpieza usan datos sintéticos. La segmentación usa el 
 
 Abre [index.html](index.html) en tu navegador después de descargar el repositorio. El sitio funciona sin servidor, sin claves y sin instalar dependencias. Puedes cambiar entre español e inglés, descargar el CV en el idioma elegido y seleccionar un proyecto con los controles, las flechas del teclado o un gesto horizontal en el celular. Al abrir una ficha, encontrarás un enlace a su repositorio.
 
+El botón de sol o luna alterna entre el tema oscuro y el claro. El navegador recuerda el tema y el idioma elegidos.
+
 ## Edición
 
 - El contenido en español está en `index.html`. Los atributos `data-en` y `data-label` contienen la versión en inglés.

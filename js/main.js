@@ -54,7 +54,7 @@ all('#languages button').forEach((button) =>
     }
     toggleLanguages(false);
     language.focus();
-  })
+  }),
 );
 try {
   if (localStorage.getItem('max-lang') === 'en') selectLanguage('en');
@@ -86,7 +86,7 @@ const anchors = all('nav a');
 const sections = anchors.map((link) => $(link.hash));
 function markSection() {
   const current = sections.findLastIndex(
-    (section) => section.getBoundingClientRect().top <= innerHeight * 0.34
+    (section) => section.getBoundingClientRect().top <= innerHeight * 0.34,
   );
   const index = scrollY + innerHeight >= root.scrollHeight - 3 ? sections.length - 1 : current;
   anchors.forEach((link, i) => {
@@ -156,12 +156,12 @@ all('[data-case]').forEach((link) =>
     event.preventDefault();
     dialog.showModal();
     dialog.scrollTop = 0;
-  })
+  }),
 );
 all('dialog').forEach((dialog) =>
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
-  })
+  }),
 );
 
 let reset;
@@ -187,7 +187,25 @@ $('#copy').addEventListener('click', async () => {
   }, 3200);
 });
 
-// Fondo decorativo estático. Se vuelve a dibujar solo al cambiar de tamaño.
+const themeButton = $('#theme');
+function syncTheme() {
+  const light = root.dataset.theme === 'light';
+  themeButton.setAttribute('aria-pressed', String(light));
+  $('meta[name="theme-color"]').content = light ? '#ffffff' : '#021f31';
+}
+syncTheme();
+themeButton.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  syncTheme();
+  drawWave();
+  try {
+    localStorage.setItem('max-theme', root.dataset.theme);
+  } catch {
+    /* La selección se mantiene durante esta visita. */
+  }
+});
+
+// El fondo se actualiza al cambiar de tema o de tamaño.
 const canvas = $('canvas');
 function drawWave() {
   const ctx = canvas.getContext('2d');
@@ -199,6 +217,7 @@ function drawWave() {
   canvas.height = h * ratio;
   ctx.scale(ratio, ratio);
   const small = w <= 800;
+  ctx.fillStyle = getComputedStyle(root).getPropertyValue('--accent').trim();
   const gap = small ? 6 : 8;
   const columns = Math.ceil(w / gap);
   const lines = small ? 23 : 36;
@@ -212,7 +231,7 @@ function drawWave() {
       const y = h * (small ? 0.79 : 0.67) + depth * (wave + (v - 0.5) * 0.95);
       const visibility = small ? 0.58 : Math.max(0, Math.min(1, (u - 0.423) * 5.0));
       const alpha = (0.18 + 0.46 * Math.pow(1 - v, 2)) * visibility;
-      ctx.fillStyle = 'rgba(255,103,57,' + alpha + ')';
+      ctx.globalAlpha = alpha;
       ctx.beginPath();
       ctx.arc(x, y, small ? 0.73 : 0.94, 0, Math.PI * 2);
       ctx.fill();

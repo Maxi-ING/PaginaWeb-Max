@@ -8,7 +8,7 @@
       name="description"
       content="Portafolio de Max Huaman Tocto, analista de datos en Lima, Perú. Proyectos de ventas, clientes y calidad de datos con SQL, Power BI, Python y Excel."
     />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#021f31" />
     <meta property="og:title" content="Max Huaman Tocto | Analista de Datos" />
     <meta
       property="og:description"
@@ -17,6 +17,13 @@
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/max.svg" />
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem('max-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {
+        /* El modo oscuro es el predeterminado. */
+      }
+    </script>
     <link rel="stylesheet" href="css/main.css" />
     <script src="js/main.js" defer></script>
   </head>
@@ -33,6 +40,30 @@
           ><a class="mobile-contact" href="#contacto"><span data-en="Contact">Contacto</span></a>
         </nav>
         <div class="actions">
+          <button
+            class="enhance"
+            id="theme"
+            aria-label="Modo claro"
+            data-label="Light mode"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              />
+            </svg>
+          </button>
           <div class="language enhance">
             <button
               id="language"
@@ -215,7 +246,7 @@
           ></a>
         </div>
         <div class="grid">
-          <article class="project" style="--tone: #ff6a31">
+          <article class="project" style="--tone: #44c5b0">
             <a href="https://github.com/Maxi-ING/Project-Nexamart" data-case="nexamart">
               <div class="poster">
                 <img src="assets/projects/nexamart.webp" width="1478" height="897" alt="" loading="lazy" />
@@ -232,7 +263,7 @@
               </p>
             </a>
           </article>
-          <article class="project" style="--tone: #739bff">
+          <article class="project" style="--tone: #13688b">
             <a href="https://github.com/Maxi-ING/Dashboard-comercial" data-case="ventas">
               <div class="poster">
                 <img src="assets/projects/ventas.webp" width="1478" height="897" alt="" loading="lazy" />
@@ -249,7 +280,7 @@
               </p>
             </a>
           </article>
-          <article class="project" style="--tone: #37d5a7">
+          <article class="project" style="--tone: #9beaa4">
             <a href="https://github.com/Maxi-ING/Proyect-ETL-VENTAS" data-case="etl">
               <div class="poster">
                 <img src="assets/projects/etl.webp" width="1478" height="897" alt="" loading="lazy" />
@@ -266,7 +297,7 @@
               </p>
             </a>
           </article>
-          <article class="project" style="--tone: #b397ff">
+          <article class="project" style="--tone: #44c5b0">
             <a href="https://github.com/Maxi-ING/ClasificacionClientes" data-case="clientes">
               <div class="poster">
                 <img src="assets/projects/clientes.webp" width="1478" height="897" alt="" loading="lazy" />
