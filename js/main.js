@@ -21,24 +21,6 @@ function toggleLanguages(open) {
   options.hidden = !open;
 }
 
-function selectLanguage(lang) {
-  const english = lang === 'en';
-  root.lang = lang;
-  document.title = 'Max Huaman Tocto | ' + (english ? 'Data Analyst' : 'Analista de Datos');
-  all('[data-en]').forEach((el) => {
-    el.dataset.es ??= el.textContent;
-    el.textContent = el.dataset[lang];
-  });
-  all('[data-label]').forEach((el) => {
-    el.dataset.original ??= el.getAttribute('aria-label');
-    el.setAttribute('aria-label', english ? el.dataset.label : el.dataset.original);
-  });
-  all('#languages button').forEach((el) => el.setAttribute('aria-pressed', String(lang === el.lang)));
-  $('#language span').textContent = lang.toUpperCase();
-  $('#cv').href = english ? 'assets/Max-Huaman-CV-EN.pdf' : 'assets/Max-Huaman-CV.pdf';
-  $('#notice').textContent = '';
-}
-
 menu.addEventListener('click', () => {
   toggleMenu(!nav.classList.contains('open'));
   if (nav.classList.contains('open')) nav.querySelector('a').focus({ preventScroll: true });
@@ -46,7 +28,9 @@ menu.addEventListener('click', () => {
 language.addEventListener('click', () => toggleLanguages(options.hidden));
 all('#languages button').forEach((button) =>
   button.addEventListener('click', () => {
-    selectLanguage(button.lang);
+    const target = document.querySelector('link[hreflang="' + button.lang + '"]');
+    if (button.lang !== root.lang)
+      location.assign(new URL(target.href).pathname + location.search + location.hash);
     try {
       localStorage.setItem('max-lang', button.lang);
     } catch {
@@ -57,9 +41,10 @@ all('#languages button').forEach((button) =>
   }),
 );
 try {
-  if (localStorage.getItem('max-lang') === 'en') selectLanguage('en');
+  if (location.pathname === '/' && localStorage.getItem('max-lang') === 'en')
+    location.replace('/en/' + location.search + location.hash);
 } catch {
-  /* Se conserva el idioma del documento. */
+  /* Preferencia opcional */
 }
 
 document.addEventListener('click', (event) => {
@@ -82,7 +67,10 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const anchors = all('nav a');
+const anchors = all('nav a').filter(
+  (link) =>
+    link.pathname === location.pathname && link.hash && document.getElementById(link.hash.slice(1)),
+);
 const sections = anchors.map((link) => $(link.hash));
 function markSection() {
   const current = sections.findLastIndex(
@@ -102,68 +90,53 @@ markSection();
 const slides = all('.slide');
 const dots = all('.dots button');
 const stage = $('.stage');
-let index = 0;
-function showSlide(next) {
-  index = (next + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.hidden = i !== index;
-    slide.classList.toggle('changed', i === index);
-    dots[i].setAttribute('aria-pressed', String(i === index));
-  });
-  $('.controls .sr').textContent = dots[index].getAttribute('aria-label');
-}
-$('#prev').addEventListener('click', () => showSlide(index - 1));
-$('#next').addEventListener('click', () => showSlide(index + 1));
-dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
-$('.showcase').addEventListener('keydown', (event) => {
-  if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
-  event.preventDefault();
-  showSlide(index + (event.key === 'ArrowRight' ? 1 : -1));
-  dots[index].focus({ preventScroll: true });
-});
-let start;
-stage.addEventListener('pointerdown', (e) => {
-  if (e.pointerType === 'touch') start = [e.clientX, e.clientY];
-});
-stage.addEventListener('pointercancel', () => {
-  start = null;
-});
-stage.addEventListener('pointerup', (e) => {
-  if (!start) return;
-  const dx = e.clientX - start[0],
-    dy = e.clientY - start[1];
-  start = null;
-  if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) {
-    showSlide(index + (dx < 0 ? 1 : -1));
+if (stage) {
+  let index = 0;
+  function showSlide(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== index;
+      slide.classList.toggle('changed', i === index);
+      dots[i].setAttribute('aria-pressed', String(i === index));
+    });
+    $('.controls .sr').textContent = dots[index].getAttribute('aria-label');
   }
-});
-stage.addEventListener('pointermove', (event) => {
-  if (reducedMotion.matches || event.pointerType !== 'mouse') return;
-  const box = stage.getBoundingClientRect();
-  stage.style.setProperty('--ry', ((event.clientX - box.left) / box.width - 0.5) * 9 + 'deg');
-  stage.style.setProperty('--rx', (0.5 - (event.clientY - box.top) / box.height) * 7 + 'deg');
-});
-stage.addEventListener('pointerleave', () => {
-  stage.style.removeProperty('--rx');
-  stage.style.removeProperty('--ry');
-});
-
-// Cada enlace conserva el destino de GitHub si el navegador no admite dialog.
-all('[data-case]').forEach((link) =>
-  link.addEventListener('click', (event) => {
-    const dialog = document.getElementById(link.dataset.case);
-    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  $('#prev').addEventListener('click', () => showSlide(index - 1));
+  $('#next').addEventListener('click', () => showSlide(index + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+  $('.showcase').addEventListener('keydown', (event) => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
     event.preventDefault();
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  }),
-);
-all('dialog').forEach((dialog) =>
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  }),
-);
-
+    showSlide(index + (event.key === 'ArrowRight' ? 1 : -1));
+    dots[index].focus({ preventScroll: true });
+  });
+  let start;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') start = [e.clientX, e.clientY];
+  });
+  stage.addEventListener('pointercancel', () => {
+    start = null;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start[0],
+      dy = e.clientY - start[1];
+    start = null;
+    if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) {
+      showSlide(index + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+    const box = stage.getBoundingClientRect();
+    stage.style.setProperty('--ry', ((event.clientX - box.left) / box.width - 0.5) * 9 + 'deg');
+    stage.style.setProperty('--rx', (0.5 - (event.clientY - box.top) / box.height) * 7 + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    stage.style.removeProperty('--rx');
+    stage.style.removeProperty('--ry');
+  });
+}
 let reset;
 $('#copy').addEventListener('click', async () => {
   const email = $('.email a');
@@ -208,6 +181,7 @@ themeButton.addEventListener('click', () => {
 // El fondo se actualiza al cambiar de tema o de tamaño.
 const canvas = $('canvas');
 function drawWave() {
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const w = canvas.clientWidth,
@@ -238,5 +212,37 @@ function drawWave() {
     }
   }
 }
-if ('ResizeObserver' in window) new ResizeObserver(drawWave).observe(canvas);
+if (canvas && 'ResizeObserver' in window) new ResizeObserver(drawWave).observe(canvas);
 else drawWave();
+
+for (const panel of all('[data-filter]')) {
+  const controls = [...panel.querySelectorAll('select')];
+  const entries = [...panel.querySelectorAll('[data-entry]')];
+  const count = panel.querySelector('output');
+  function apply() {
+    let n = 0;
+    for (const entry of entries) {
+      entry.hidden = controls.some((c) => c.value && !entry.dataset[c.name].split(' ').includes(c.value));
+      if (!entry.hidden) n++;
+    }
+    count.textContent =
+      (root.lang === 'es' ? 'Resultados' : 'Results') + ' · ' + n + ' / ' + entries.length;
+    panel.querySelector('.empty').hidden = n > 0;
+  }
+  panel.addEventListener('change', apply);
+  panel.querySelector('.reset').onclick = () => {
+    controls.forEach((c) => (c.value = ''));
+    apply();
+    controls[0].focus();
+  };
+  apply();
+}
+function revealTopic() {
+  const topic = document.getElementById(location.hash.slice(1));
+  if (!topic?.matches('details')) return;
+  if (topic.hidden) topic.closest('[data-filter]').querySelector('.reset').click();
+  topic.open = true;
+  topic.scrollIntoView({ block: 'start' });
+}
+addEventListener('hashchange', revealTopic);
+revealTopic();

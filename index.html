@@ -1,43 +1,23 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{lang}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Max Huaman Tocto | Analista de Datos</title>
-    <meta
-      name="description"
-      content="Portafolio de Max Huaman Tocto, analista de datos en Lima, Perú. Proyectos de ventas, clientes y calidad de datos con SQL, Power BI, Python y Excel."
-    />
+    {{head}}
     <meta name="theme-color" content="#021f31" />
-    <meta property="og:title" content="Max Huaman Tocto | Analista de Datos" />
-    <meta
-      property="og:description"
-      content="Cuatro análisis de ventas y clientes con SQL, Power BI, Excel y Python."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="assets/max.svg" />
-    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      try {
-        if (localStorage.getItem('max-theme') === 'light') document.documentElement.dataset.theme = 'light';
-      } catch {
-        /* El modo oscuro es el predeterminado. */
-      }
-    </script>
-    <link rel="stylesheet" href="css/main.css" />
-    <script src="js/main.js" defer></script>
+    <link rel="icon" href="/assets/max.svg" />
+    <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/main.css" />
+    <script src="/js/main.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#contenido"><span data-en="Skip to content">Saltar al contenido</span></a>
     <header>
       <div class="wrap bar">
-        <a href="#inicio" class="brand"><img src="assets/max.svg" width="43" height="33" alt="" />Max HT</a>
+        <a href="{{home}}#inicio" class="brand"><img src="/assets/max.svg" width="43" height="33" alt="" />Max HT</a>
         <nav id="links" aria-label="Principal" data-label="Main">
-          <a href="#inicio"><span data-en="Home">Inicio</span></a
-          ><a href="#proyectos"><span data-en="Projects">Proyectos</span></a
-          ><a href="#habilidades"><span data-en="Skills">Habilidades</span></a
-          ><a href="#sobre-mi"><span data-en="About me">Sobre mí</span></a
-          ><a class="mobile-contact" href="#contacto"><span data-en="Contact">Contacto</span></a>
+          {{nav}}
         </nav>
         <div class="actions">
           <button
@@ -69,8 +49,8 @@
               id="language"
               aria-expanded="false"
               aria-controls="languages"
-              aria-label="Idioma"
-              data-label="Language"
+              aria-label="Idioma ES"
+              data-label="Language EN"
             >
               <svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg><span>ES</span
               ><svg class="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
@@ -80,10 +60,7 @@
               ><button lang="en" aria-pressed="false">English</button>
             </div>
           </div>
-          <a class="button head-link" href="#contacto"
-            ><span data-en="Let&#x27;s talk">Hablemos</span
-            ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-          ></a>
+          {{action}}
           <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menú" data-label="Menu">
             <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg
             ><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
@@ -92,6 +69,7 @@
       </div>
     </header>
     <main id="contenido">
+      <!-- home -->
       <section id="inicio" aria-labelledby="nombre">
         <canvas aria-hidden="true"></canvas>
         <div class="wrap hero">
@@ -103,7 +81,7 @@
             <p
               data-en="I analyze sales and customer behavior with SQL, Power BI and Python. I turn my findings into clear business recommendations."
             >
-              Analizo ventas y clientes con SQL, Power BI y Python. Convierto los resultados en
+              Analizo ventas y clientes con SQL, Power&nbsp;BI y Python. Convierto los resultados en
               recomendaciones claras para el negocio.
             </p>
             <div class="cta">
@@ -111,11 +89,12 @@
                 ><span data-en="View projects">Ver proyectos</span
                 ><svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg
               ></a>
-              <a class="button" id="cv" href="assets/Max-Huaman-CV.pdf" download
+              <a class="button" id="cv" href="/assets/Max-Huaman-CV.pdf" download
                 ><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg
                 ><span data-en="Download CV">Descargar CV</span></a
               >
             </div>
+            <a class="recruit-small text-link" href="{{brief}}"><span data-en="Recruiter view">Modo reclutador</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <div class="social">
               <a href="https://github.com/Maxi-ING" aria-label="GitHub" title="GitHub"
                 ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a
@@ -135,78 +114,12 @@
             aria-label="Vistas de los proyectos"
             data-label="Project previews"
           >
-            <div class="stage">
-              <a
-                class="slide"
-                href="https://github.com/Maxi-ING/Project-Nexamart"
-                data-case="nexamart"
-                aria-label="Ver proyecto NexaMart"
-                data-label="View project NexaMart"
-                ><img
-                  src="assets/devices/nexamart.webp"
-                  alt=""
-                  width="1600"
-                  height="1128"
-                  fetchpriority="high"
-              /></a>
-              <a
-                class="slide"
-                href="https://github.com/Maxi-ING/Dashboard-comercial"
-                data-case="ventas"
-                aria-label="Ver proyecto Dashboard comercial"
-                data-label="View project Sales dashboard"
-                hidden
-                ><img src="assets/devices/ventas.webp" alt="" width="1600" height="1128" loading="lazy"
-              /></a>
-              <a
-                class="slide"
-                href="https://github.com/Maxi-ING/Proyect-ETL-VENTAS"
-                data-case="etl"
-                aria-label="Ver proyecto Calidad de datos de ventas"
-                data-label="View project Sales data quality"
-                hidden
-                ><img src="assets/devices/etl.webp" alt="" width="1600" height="1128" loading="lazy"
-              /></a>
-              <a
-                class="slide"
-                href="https://github.com/Maxi-ING/ClasificacionClientes"
-                data-case="clientes"
-                aria-label="Ver proyecto Segmentación de clientes"
-                data-label="View project Customer segmentation"
-                hidden
-                ><img src="assets/devices/clientes.webp" alt="" width="1600" height="1128" loading="lazy"
-              /></a>
-            </div>
+            <div class="stage">{{slides}}</div>
             <div class="controls enhance">
               <button id="prev" aria-label="Proyecto anterior" data-label="Previous project">
                 <svg class="icon" aria-hidden="true"><use href="#i-chevron-left" /></svg>
               </button>
-              <div class="dots">
-                <button
-                  type="button"
-                  aria-pressed="true"
-                  aria-label="NexaMart"
-                  data-label="NexaMart"
-                ></button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Dashboard comercial"
-                  data-label="Sales dashboard"
-                ></button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Calidad de datos de ventas"
-                  data-label="Sales data quality"
-                ></button
-                ><button
-                  type="button"
-                  aria-pressed="false"
-                  aria-label="Segmentación de clientes"
-                  data-label="Customer segmentation"
-                ></button>
-              </div>
+              <div class="dots">{{dots}}</div>
               <button id="next" aria-label="Proyecto siguiente" data-label="Next project">
                 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
               </button>
@@ -237,138 +150,8 @@
           </li>
         </ul>
       </div>
-      <section id="proyectos" class="wrap section">
-        <div class="section-top">
-          <h2><span data-en="Featured projects">Proyectos destacados</span><em>.</em></h2>
-          <a class="text-link" href="https://github.com/Maxi-ING?tab=repositories"
-            ><span data-en="See all on GitHub">Ver todo en GitHub</span
-            ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-          ></a>
-        </div>
-        <div class="grid">
-          <article class="project" style="--tone: #44c5b0">
-            <a href="https://github.com/Maxi-ING/Project-Nexamart" data-case="nexamart">
-              <div class="poster">
-                <img src="assets/projects/nexamart.webp" width="1478" height="897" alt="" loading="lazy" />
-              </div>
-              <div class="caption">
-                <div>
-                  <p class="stack">SQL · MySQL · Power BI · DAX</p>
-                  <h3 data-en="NexaMart">NexaMart</h3>
-                </div>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-              </div>
-              <p data-en="What explains the sales gap between Singapore and Sydney?">
-                ¿Qué explica la diferencia de ventas entre Singapur y Sídney?
-              </p>
-            </a>
-          </article>
-          <article class="project" style="--tone: #13688b">
-            <a href="https://github.com/Maxi-ING/Dashboard-comercial" data-case="ventas">
-              <div class="poster">
-                <img src="assets/projects/ventas.webp" width="1478" height="897" alt="" loading="lazy" />
-              </div>
-              <div class="caption">
-                <div>
-                  <p class="stack">Power BI · DAX · MySQL</p>
-                  <h3 data-en="Sales dashboard">Dashboard comercial</h3>
-                </div>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-              </div>
-              <p data-en="Which categories and payment methods account for the most sales?">
-                ¿Qué categorías y medios de pago concentran las ventas?
-              </p>
-            </a>
-          </article>
-          <article class="project" style="--tone: #9beaa4">
-            <a href="https://github.com/Maxi-ING/Proyect-ETL-VENTAS" data-case="etl">
-              <div class="poster">
-                <img src="assets/projects/etl.webp" width="1478" height="897" alt="" loading="lazy" />
-              </div>
-              <div class="caption">
-                <div>
-                  <p class="stack">Excel · Power Query · M</p>
-                  <h3 data-en="Sales data quality">Calidad de datos de ventas</h3>
-                </div>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-              </div>
-              <p data-en="Which of the 12,575 transactions are ready for reporting?">
-                ¿Cuáles de las 12.575 transacciones se pueden usar en un reporte?
-              </p>
-            </a>
-          </article>
-          <article class="project" style="--tone: #44c5b0">
-            <a href="https://github.com/Maxi-ING/ClasificacionClientes" data-case="clientes">
-              <div class="poster">
-                <img src="assets/projects/clientes.webp" width="1478" height="897" alt="" loading="lazy" />
-              </div>
-              <div class="caption">
-                <div>
-                  <p class="stack">Python · pandas · scikit-learn · Streamlit</p>
-                  <h3 data-en="Customer segmentation">Segmentación de clientes</h3>
-                </div>
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-              </div>
-              <p data-en="Which customers should we retain and which should we try to win back?">
-                ¿A qué clientes conviene fidelizar y a cuáles intentar recuperar?
-              </p>
-            </a>
-          </article>
-        </div>
-      </section>
-      <section id="habilidades" class="wrap section">
-        <h2><span data-en="Skills">Habilidades</span><em>.</em></h2>
-        <div class="grid skills">
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#i-database" /></svg>
-            <div>
-              <h3 data-en="SQL and databases">SQL y bases de datos</h3>
-              <p
-                data-en="I join tables and compare results using CTEs, window functions and subqueries in MySQL, SQL Server and PostgreSQL."
-              >
-                Cruzo tablas y comparo resultados con CTE, funciones de ventana y subconsultas en MySQL, SQL
-                Server y PostgreSQL.
-              </p>
-            </div>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#i-workflow" /></svg>
-            <div>
-              <h3 data-en="Data preparation">Preparación de datos</h3>
-              <p
-                data-en="I use Excel and Power Query to standardize formats, detect missing data and repeat the cleaning steps when a new file arrives."
-              >
-                Uso Excel y Power Query para corregir formatos, detectar datos incompletos y repetir la
-                limpieza cada vez que llega un archivo.
-              </p>
-            </div>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined" /></svg>
-            <div>
-              <h3 data-en="Visualization and metrics">Visualización e indicadores</h3>
-              <p
-                data-en="I define KPIs with DAX and build Power BI and Tableau dashboards that show what changed and where."
-              >
-                Defino indicadores con DAX y diseño paneles en Power BI y Tableau para explorar qué cambió y
-                dónde.
-              </p>
-            </div>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#i-code-xml" /></svg>
-            <div>
-              <h3 data-en="Python analysis">Análisis con Python</h3>
-              <p
-                data-en="I explore purchase patterns with pandas and scikit-learn. On GitHub, I document the calculations, their limitations and the decisions they can inform."
-              >
-                Exploro patrones de compra con pandas y scikit-learn. Documento en GitHub los cálculos, sus
-                límites y las decisiones que pueden orientar.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
+      {{gallery}}
+      {{skills}}
       <section id="sobre-mi" class="wrap section grid">
         <div>
           <h2><span data-en="About me">Sobre mí</span><em>.</em></h2>
@@ -393,33 +176,14 @@
             ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
           ></a>
         </div>
-        <div class="certs">
-          <h3>
-            <svg class="icon" aria-hidden="true"><use href="#i-award" /></svg
-            ><span data-en="Certifications">Certificaciones</span>
-          </h3>
-          <ul>
-            <li>
-              <span data-en="Data Analytics Essentials">Fundamentos de Análisis de Datos</span
-              ><small>Cisco Networking Academy</small>
-            </li>
-            <li>
-              <span data-en="Data Analysis with Microsoft Excel and Power BI"
-                >Análisis de Datos con Microsoft Excel y Power BI</span
-              ><small>Udemy</small>
-            </li>
-            <li>
-              <span data-en="SQL from beginner to advanced">SQL de principiante a avanzado</span
-              ><small>Udemy</small>
-            </li>
-            <li>
-              <span data-en="Microsoft Excel from beginner to advanced"
-                >Microsoft Excel de principiante a avanzado</span
-              ><small>Udemy</small>
-            </li>
-          </ul>
+        <div class="about-plan">
+          <h3 data-en="How I work">Cómo trabajo</h3>
+          <p data-en="I check the source, look for missing values and compare my calculations with the original records. I document what can be concluded and which decisions still need a test.">Reviso la fuente, busco datos faltantes y contrasto mis cálculos con los registros originales. Documento qué se puede concluir y qué decisiones necesitan una prueba.</p>
+          <p data-en="My next step in data science is to test how well a model estimates demand using months it has never seen.">Mi siguiente paso en ciencia de datos es evaluar qué tan bien un modelo estima la demanda en meses que nunca ha visto.</p>
         </div>
       </section>
+      {{courses}}
+      <!-- end-home -->
       <section id="contacto" class="wrap section">
         <h2><span data-en="Let’s talk">Hablemos</span><em>.</em></h2>
         <p
@@ -440,9 +204,9 @@
         <p id="notice" role="status"></p>
       </section>
     </main>
-    <footer>
+    <footer id="pie">
       <div class="wrap">
-        <a href="#inicio" class="brand"><img src="assets/max.svg" width="43" height="33" alt="" />Max HT</a>
+        <a href="{{home}}#inicio" class="brand"><img src="/assets/max.svg" width="43" height="33" alt="" />Max HT</a>
         <div class="social">
           <a href="https://github.com/Maxi-ING" aria-label="GitHub" title="GitHub"
             ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a
@@ -452,215 +216,12 @@
             ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg
           ></a>
         </div>
-        <a href="#inicio" class="text-link"
+        <a href="{{home}}#inicio" class="text-link"
           ><span data-en="Back to top">Volver arriba</span
           ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg
         ></a>
       </div>
     </footer>
-    <dialog id="nexamart" aria-labelledby="title-nexamart">
-      <form method="dialog">
-        <button aria-label="Cerrar" data-label="Close" autofocus>
-          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
-        </button>
-      </form>
-      <div class="detail">
-        <p class="stack">SQL · MySQL · Power BI · DAX</p>
-        <h2 id="title-nexamart"><span data-en="NexaMart">NexaMart</span></h2>
-        <h3 data-en="What explains the sales gap between Singapore and Sydney?">
-          ¿Qué explica la diferencia de ventas entre Singapur y Sídney?
-        </h3>
-        <p
-          data-en="I analyzed 757 records across four fictional stores. I used ten SQL queries and a Power BI report to separate the effects of purchase volume, average order value and returns."
-        >
-          Analicé 757 registros de cuatro tiendas ficticias. Usé diez consultas SQL y un informe de Power BI
-          para separar el efecto del número de compras, el ticket promedio y las devoluciones.
-        </p>
-        <figure>
-          <img
-            src="assets/projects/nexamart.webp"
-            alt="NexaMart"
-            loading="lazy"
-            width="1478"
-            height="897"
-          />
-          <figcaption data-en="Portfolio visualization based on the project data.">
-            Visualización adaptada para el portafolio con los datos del proyecto.
-          </figcaption>
-        </figure>
-        <h3 data-en="What I found">Qué encontré</h3>
-        <p
-          data-en="Sports &amp; Fitness accounts for 65.46% of the net sales gap. Both stores recorded 37 purchases in that category."
-        >
-          Sports &amp; Fitness explica el 65,46 % de la brecha de ventas netas. Ambas tiendas registraron 37
-          compras en esa categoría.
-        </p>
-        <h3 data-en="Next step">Qué revisaría</h3>
-        <p
-          data-en="I would compare the products sold and their prices at each store before adjusting the Sydney assortment."
-        >
-          Compararía qué productos se vendieron y a qué precios en cada tienda antes de cambiar el surtido
-          de Sídney.
-        </p>
-        <a class="button primary" href="https://github.com/Maxi-ING/Project-Nexamart"
-          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
-          ><span data-en="View on GitHub">Ver en GitHub</span
-          ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-        ></a>
-      </div>
-    </dialog>
-    <dialog id="ventas" aria-labelledby="title-ventas">
-      <form method="dialog">
-        <button aria-label="Cerrar" data-label="Close" autofocus>
-          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
-        </button>
-      </form>
-      <div class="detail">
-        <p class="stack">Power BI · DAX · MySQL</p>
-        <h2 id="title-ventas"><span data-en="Sales dashboard">Dashboard comercial</span></h2>
-        <h3 data-en="Which categories and payment methods account for the most sales?">
-          ¿Qué categorías y medios de pago concentran las ventas?
-        </h3>
-        <p
-          data-en="I brought together 240 orders and 518 units from January through August 2024. I wrote DAX measures to compare revenue by month, category and region."
-        >
-          Reuní 240 pedidos y 518 unidades de enero a agosto de 2024. Creé medidas DAX para comparar
-          ingresos por mes, categoría y región.
-        </p>
-        <figure>
-          <img
-            src="assets/projects/ventas.webp"
-            alt="Dashboard comercial"
-            loading="lazy"
-            width="1478"
-            height="897"
-          />
-          <figcaption data-en="Portfolio visualization based on the project data.">
-            Visualización adaptada para el portafolio con los datos del proyecto.
-          </figcaption>
-        </figure>
-        <h3 data-en="What I found">Qué encontré</h3>
-        <p
-          data-en="Electronics led with 34,982.41 in sales out of 80,567.85. Credit card payments accounted for 63.51% of the total."
-        >
-          Electrónica lideró con 34.982,41 de los 80.567,85 vendidos. Los pagos con tarjeta de crédito
-          representaron el 63,51 % del importe total.
-        </p>
-        <h3 data-en="Next step">Qué revisaría</h3>
-        <p
-          data-en="I would check availability of top electronics products by region and the reliability of card payments."
-        >
-          Revisaría la disponibilidad de los productos electrónicos más vendidos por región y la continuidad
-          del pago con tarjeta.
-        </p>
-        <a class="button primary" href="https://github.com/Maxi-ING/Dashboard-comercial"
-          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
-          ><span data-en="View on GitHub">Ver en GitHub</span
-          ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-        ></a>
-      </div>
-    </dialog>
-    <dialog id="etl" aria-labelledby="title-etl">
-      <form method="dialog">
-        <button aria-label="Cerrar" data-label="Close" autofocus>
-          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
-        </button>
-      </form>
-      <div class="detail">
-        <p class="stack">Excel · Power Query · M</p>
-        <h2 id="title-etl"><span data-en="Sales data quality">Calidad de datos de ventas</span></h2>
-        <h3 data-en="Which of the 12,575 transactions are ready for reporting?">
-          ¿Cuáles de las 12.575 transacciones se pueden usar en un reporte?
-        </h3>
-        <p
-          data-en="I built a Power Query workflow to validate a synthetic retail dataset. I recovered 609 prices from totals and quantities and documented each correction."
-        >
-          Preparé un flujo en Power Query para validar datos simulados de un comercio. Recuperé 609 precios
-          a partir del importe y la cantidad, y documenté cada corrección.
-        </p>
-        <figure>
-          <img
-            src="assets/projects/etl.webp"
-            alt="Calidad de datos de ventas"
-            loading="lazy"
-            width="1478"
-            height="897"
-          />
-          <figcaption data-en="Portfolio visualization based on the project data.">
-            Visualización adaptada para el portafolio con los datos del proyecto.
-          </figcaption>
-        </figure>
-        <h3 data-en="What I found">Qué encontré</h3>
-        <p
-          data-en="I validated 11,971 sales and set aside 604 records that lacked the information needed to verify amounts or quantities."
-        >
-          Obtuve 11.971 ventas válidas. Separé 604 registros porque faltaba información para comprobar el
-          importe o la cantidad.
-        </p>
-        <h3 data-en="Next step">Qué revisaría</h3>
-        <p
-          data-en="I would keep those 604 records out of the report until they could be checked against original receipts."
-        >
-          Mantendría esos 604 casos fuera del reporte hasta cotejarlos con los comprobantes originales.
-        </p>
-        <a class="button primary" href="https://github.com/Maxi-ING/Proyect-ETL-VENTAS"
-          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
-          ><span data-en="View on GitHub">Ver en GitHub</span
-          ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-        ></a>
-      </div>
-    </dialog>
-    <dialog id="clientes" aria-labelledby="title-clientes">
-      <form method="dialog">
-        <button aria-label="Cerrar" data-label="Close" autofocus>
-          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
-        </button>
-      </form>
-      <div class="detail">
-        <p class="stack">Python · pandas · scikit-learn · Streamlit</p>
-        <h2 id="title-clientes"><span data-en="Customer segmentation">Segmentación de clientes</span></h2>
-        <h3 data-en="Which customers should we retain and which should we try to win back?">
-          ¿A qué clientes conviene fidelizar y a cuáles intentar recuperar?
-        </h3>
-        <p
-          data-en="I analyzed 17,822 orders from 4,335 Online Retail II customers. I grouped customers by recency, frequency and spending, then measured repeat purchases in the following 90 days."
-        >
-          Analicé 17.822 pedidos de 4.335 clientes de Online Retail II. Agrupé a los clientes según su
-          última compra, frecuencia y gasto. Reservé los 90 días siguientes para medir la recompra.
-        </p>
-        <figure>
-          <img
-            src="assets/projects/clientes.webp"
-            alt="Segmentación de clientes"
-            loading="lazy"
-            width="1478"
-            height="897"
-          />
-          <figcaption data-en="Portfolio visualization based on the project data.">
-            Visualización adaptada para el portafolio con los datos del proyecto.
-          </figcaption>
-        </figure>
-        <h3 data-en="What I found">Qué encontré</h3>
-        <p
-          data-en="34% of customers accounted for 82.1% of gross sales. Of those customers, 77.7% bought again, compared with 35% in the other group."
-        >
-          El 34 % de los clientes generó el 82,1 % de las ventas brutas. El 77,7 % de ese grupo volvió a
-          comprar, frente al 35 % del otro grupo.
-        </p>
-        <h3 data-en="Next step">Qué revisaría</h3>
-        <p
-          data-en="I would test loyalty benefits for frequent shoppers and a win-back campaign for the other group, tracking repeat purchases and margin."
-        >
-          Probaría beneficios para el grupo recurrente y una campaña de reactivación para el otro grupo.
-          Mediría recompra y margen.
-        </p>
-        <a class="button primary" href="https://github.com/Maxi-ING/ClasificacionClientes"
-          ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg
-          ><span data-en="View on GitHub">Ver en GitHub</span
-          ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
-        ></a>
-      </div>
-    </dialog>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <symbol id="i-github" viewBox="0 0 24 24">
