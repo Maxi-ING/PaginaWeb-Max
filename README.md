@@ -1,37 +1,69 @@
-# Max Huaman Tocto · Analista de Datos
+# Max Huaman Tocto · Análisis de datos y Business Intelligence
 
-Mi portafolio reúne cuatro proyectos de análisis de ventas y clientes. En cada caso explico la pregunta inicial, cómo trabajé los datos, qué encontré y qué revisaría antes de tomar una decisión.
+¿Qué explica la diferencia entre dos tiendas que venden el mismo número de pedidos deportivos? ¿Qué ventas tienen datos suficientes para entrar en un reporte? Este portafolio reúne cuatro proyectos donde parto de una pregunta, reviso la calidad de la información y propongo qué decisión conviene evaluar.
 
 [Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
 
-<p align="center"><img src="assets/devices/nexamart.webp" width="680" alt="Vista de los indicadores de NexaMart en una laptop y un celular"></p>
+<p align="center"><img src="assets/devices/nexamart.webp" width="680" alt="NexaMart en una laptop y un celular"></p>
 
-## Proyectos
+## Cómo recorrer el portafolio
 
-| Caso | Pregunta y hallazgo | Herramientas |
+- Para una revisión rápida, abre **Modo reclutador**. La vista reúne perfil, formación, resultados, credenciales, contacto y el CV del idioma elegido.
+- En **Proyectos** puedes filtrar por área. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
+- En **Conocimientos** puedes buscar por término y combinar área con experiencia. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
+- En **Formación** los enlaces llevan a los certificados de finalización de Udemy y la insignia de curso de Cisco. Los gráficos de los proyectos conservan sus etiquetas originales en español.
+
+| Proyecto y evidencia | Resultado observado | Herramientas |
 | --- | --- | --- |
-| [NexaMart](https://github.com/Maxi-ING/Project-Nexamart) | ¿Por qué venden distinto dos tiendas? Sports & Fitness explica el 65,46 % de la diferencia de ventas netas entre Singapur y Sídney. | MySQL, Power BI y DAX |
-| [Dashboard comercial](https://github.com/Maxi-ING/Dashboard-comercial) | ¿Cómo pagan los clientes? Las tarjetas de crédito concentran el 63,51 % del importe vendido en 240 pedidos. | Power BI, DAX y MySQL |
-| [Calidad de datos](https://github.com/Maxi-ING/Proyect-ETL-VENTAS) | ¿Qué ventas se pueden reportar? De 12.575 transacciones, 11.971 pasaron las validaciones y 604 quedaron para revisión. | Excel, Power Query y M |
-| [Segmentación de clientes](https://github.com/Maxi-ING/ClasificacionClientes) | ¿Quiénes concentran las compras? El 34 % de los clientes generó el 82,1 % de las ventas brutas. | Python, pandas y scikit-learn |
+| [NexaMart](https://github.com/Maxi-ING/Project-Nexamart) | Sports & Fitness explica el 65,46 % de la brecha neta entre Singapur y Sídney. | MySQL, Power BI, DAX |
+| [Dashboard comercial](https://github.com/Maxi-ING/Dashboard-comercial) | La tarjeta de crédito representa el 63,51 % del importe vendido. | Power BI, DAX, MySQL |
+| [Calidad de datos](https://github.com/Maxi-ING/Proyect-ETL-VENTAS) | De 12.575 ventas, 11.971 pasaron los controles y 604 quedaron para revisión. | Excel, Power Query, M |
+| [Segmentación](https://github.com/Maxi-ING/ClasificacionClientes) | El 34 % de los clientes concentró el 82,1 % de las ventas brutas. | Python, pandas, scikit-learn |
 
-NexaMart y el flujo de limpieza usan datos sintéticos. La segmentación usa el conjunto histórico Online Retail II. Los gráficos son adaptaciones para la web basadas en los datos de cada proyecto. Los repositorios enlazados contienen los informes y los cálculos originales.
+NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial parte de Online Sales Dataset. La segmentación utiliza [Online Retail II de D. Chen](https://doi.org/10.24432/C5CG6D), bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las acciones comerciales propuestas quedan por probar.
 
-## Cómo recorrer la página
+## Ejecución local
 
-Abre [index.html](index.html) en tu navegador después de descargar el repositorio. El sitio funciona sin servidor, sin claves y sin instalar dependencias. Puedes cambiar entre español e inglés, descargar el CV en el idioma elegido y seleccionar un proyecto con los controles, las flechas del teclado o un gesto horizontal en el celular. Al abrir una ficha, encontrarás un enlace a su repositorio.
+Usa Node.js 24 y npm. Desde la raíz del repositorio ejecuta
 
-El botón de sol o luna alterna entre el tema oscuro y el claro. El navegador recuerda el tema y el idioma elegidos.
+```sh
+npm ci
+npm test
+python -m http.server 4173 --directory dist
+```
 
-## Edición
+Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durante la revisión local. También puedes usar cualquier servidor estático con raíz en `dist/`. Ejecuta `npm run build` después de editar las fuentes. El archivo raíz `index.html` es una plantilla y la página terminada se encuentra en `dist/index.html`.
 
-- El contenido en español está en `index.html`. Los atributos `data-en` y `data-label` contienen la versión en inglés.
-- Los estilos se editan en `scss/main.scss`. Para regenerar `css/main.css` con Node.js y npm, ejecuta `npm ci` y luego `npm run build`. Durante la edición puedes usar `npm run watch`.
-- La navegación, el idioma, las fichas y el carrusel están en `js/main.js`. Ejecuta `npm run check` para revisar la sintaxis.
-- Las imágenes de los dispositivos y los paneles están en `assets/devices` y `assets/projects`. Los dos PDF de `assets` son versiones de una página para compartir en la web.
+| Vista | Español | Inglés |
+| --- | --- | --- |
+| Inicio | `/` | `/en/` |
+| Selección de talento | `/reclutador/` | `/en/recruiter/` |
+| Ficha | `/proyectos/etl/` | `/en/projects/etl/` |
 
-Para servir la versión estática basta con mantener juntos `index.html`, `assets/`, `css/` y `js/`. Todas las rutas internas son relativas.
+## Arquitectura y mantenimiento
+
+[build.mjs](build.mjs) combina la plantilla HTML, los módulos de contenido y los estilos Sass. Escribe una página por ruta, metadatos para compartir, enlaces equivalentes entre idiomas, sitemap, robots y una página 404. El navegador recibe HTML, CSS y JavaScript nativo. Las preferencias de idioma y tema se guardan localmente y se pueden desactivar desde el navegador.
+
+- [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Añade las imágenes WebP con el mismo identificador en `assets/projects`, `assets/devices` y `assets/devices/mobile`. Usa 1600 y 800 píxeles de ancho para las dos versiones del carrusel.
+- [Conocimientos y cursos](content/learning.mjs). Usa las claves de área, proyecto y curso para enlazar evidencia. El orden de los niveles se usa en los filtros. Para agregar una credencial, comprueba el titular, el emisor y la URL pública de verificación.
+- [Plantilla](index.html). Los textos breves usan `data-en` para la versión inglesa y `data-label` para etiquetas accesibles. Mantén estos atributos en elementos de texto simple. Las fichas y sus rutas se traducen durante la compilación. Introduce solo texto editorial de confianza y revisa los enlaces antes de publicar.
+- [Estilos](scss/main.scss) y [comportamiento](js/main.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
+- [Pruebas](verify.mjs). `npm test` revisa sintaxis, compila, comprueba rutas, anclas, recursos, idioma, identificadores, CV y estructura de los casos. Ejecuta además `npm audit` y prueba los flujos principales en navegador antes de integrar.
+
+### Evolución prevista
+
+Portafolio es el área disponible. Academy podrá ampliar cada tema usando su identificador. Analytics podrá asociar informes al identificador del caso y su fuente. Los nuevos módulos podrán reutilizar la plantilla, los idiomas y los estilos. Conviene cargar imágenes e informes bajo demanda y revisar tamaño, licencias y privacidad antes de añadir datasets. Los enlaces públicos a estas áreas se incorporarán al existir contenido navegable.
+
+## Entrega y Vercel
+
+Cada cambio parte de `dev` en una rama `feature/*`. Abre un pull request hacia `dev` con el alcance y las pruebas. Repite las comprobaciones integradas y prepara un pull request de `dev` a `main` para publicar.
+
+[vercel.json](vercel.json) configura un proyecto estático sin framework, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. La rama de producción es `main`. Verifica que Vercel use Node.js 24 y que exponga `VERCEL_PROJECT_PRODUCTION_URL`. Para otro alojamiento define `SITE_URL` con el origen público HTTPS antes de compilar. Sin dominio configurado, la compilación local usa localhost.
+
+No se necesitan secretos, base de datos ni funciones. Publica solo `dist`, mantén los archivos de entorno fuera de Git y revisa los PDF antes de sustituirlos. Tras publicar, comprueba ambas portadas, una recarga de ficha, los CV, una ruta inexistente y el origen de `sitemap.xml`.
+
+[Informe de validación, fuentes y límites](docs/validacion.md)
 
 ## Créditos
 
-Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). Los dispositivos se modelaron y renderizaron en Blender. La tipografía [Geist](assets/fonts/OFL.txt) y los iconos de [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas corresponden a sus respectivos titulares.
+Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). Dispositivos modelados en Blender. [Geist](assets/fonts/OFL.txt), [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas pertenecen a sus titulares.

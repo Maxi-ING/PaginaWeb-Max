@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { projects } from './content/projects.mjs';
+import { topics, courses, areas, levels } from './content/learning.mjs';
+
+const read = (path) => readFileSync('dist/' + path, 'utf8');
+const files = readdirSync('dist', { recursive: true }).filter((x) => x.endsWith('index.html'));
+assert.equal(files.length, 2 * (2 + projects.length));
+const sitemap = read('sitemap.xml');
+const routes = new Set();
+let links = 0;
+for (const file of files) {
+  const html = read(file);
+  const path = '/' + file.slice(0, -10);
+  const lang = path.startsWith('/en/') ? 'en' : 'es';
+  assert.ok(html.includes(`<html lang="${lang}">`), file);
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1, file);
+  assert.doesNotMatch(html, /undefined|\{\{|\bdata-en=|\bdata-label=/);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size, 'Duplicate ID on ' + path);
+  const url = html.match(/rel="canonical" href="([^"]+)"/)[1];
+  assert.equal(new URL(url).pathname, path);
+  assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+  assert.ok(!routes.has(url));
+  routes.add(url);
+  assert.ok(html.includes('property="og:image"'));
+  assert.equal(html.match(/hreflang=/g).length, 2);
+  for (const [, target] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const dest = new URL(target, url);
+    assert.ok(
+      ['https:', 'mailto:'].includes(dest.protocol) || dest.origin === new URL(url).origin,
+      target,
+    );
+    if (dest.origin !== new URL(url).origin) continue;
+    const name = dest.pathname.slice(1) + (dest.pathname.endsWith('/') ? 'index.html' : '');
+    assert.ok(existsSync('dist/' + name), file + ' → ' + name);
+    if (dest.hash)
+      assert.ok(read(name).includes('id="' + dest.hash.slice(1) + '"'), path + ' → ' + target);
+    links++;
+  }
+  for (const [, set] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const entry of set.split(',')) {
+      const asset = entry.trim().split(' ')[0];
+      assert.ok(existsSync('dist' + asset), asset);
+    }
+  }
+  if (path === '/' || path === '/en/') {
+    assert.equal(html.match(/<details /g).length, topics.length);
+    assert.equal(html.match(/class="project"/g).length, projects.length);
+    for (const c of courses) assert.ok(html.includes(c.url));
+  }
+  if (['/', '/en/', '/reclutador/', '/en/recruiter/'].includes(path))
+    assert.ok(html.includes('Max-Huaman-CV' + (lang === 'en' ? '-EN' : '') + '.pdf'));
+}
+for (const topic of topics) {
+  assert.ok(levels[topic.level]);
+  assert.ok(topic.areas.every((k) => areas[k]));
+  if (topic.level === 0) assert.ok(topic.cases.length);
+  if (topic.level === 1) assert.ok(topic.certs.length);
+}
+for (const project of projects) {
+  assert.equal(project.steps.length, 5);
+  for (const pair of [project.title, project.label, ...project.steps])
+    assert.ok(pair.length === 2 && pair.every(Boolean));
+}
+assert.ok(read('404.html').includes('noindex'));
+console.log(routes.size, 'routes and', links, 'local references verified');

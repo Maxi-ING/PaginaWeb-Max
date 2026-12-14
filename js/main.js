@@ -215,14 +215,24 @@ function drawWave() {
 if (canvas && 'ResizeObserver' in window) new ResizeObserver(drawWave).observe(canvas);
 else drawWave();
 
+const simplify = (value) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 for (const panel of all('[data-filter]')) {
   const controls = [...panel.querySelectorAll('select')];
   const entries = [...panel.querySelectorAll('[data-entry]')];
+  const search = panel.querySelector('input');
   const count = panel.querySelector('output');
   function apply() {
+    const query = simplify(search?.value || '');
     let n = 0;
     for (const entry of entries) {
-      entry.hidden = controls.some((c) => c.value && !entry.dataset[c.name].split(' ').includes(c.value));
+      entry.hidden =
+        (query && !simplify(entry.textContent).includes(query)) ||
+        controls.some((c) => c.value && !entry.dataset[c.name].split(' ').includes(c.value));
       if (!entry.hidden) n++;
     }
     count.textContent =
@@ -230,8 +240,11 @@ for (const panel of all('[data-filter]')) {
     panel.querySelector('.empty').hidden = n > 0;
   }
   panel.addEventListener('change', apply);
+  search?.addEventListener('input', apply);
+  addEventListener('pageshow', apply);
   panel.querySelector('.reset').onclick = () => {
     controls.forEach((c) => (c.value = ''));
+    if (search) search.value = '';
     apply();
     controls[0].focus();
   };

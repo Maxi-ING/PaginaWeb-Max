@@ -4,7 +4,7 @@ import { projects } from './content/projects.mjs';
 import { areas, courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
-const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 const origin = new URL(process.env.SITE_URL || (domain ? 'https://' + domain : 'http://localhost:4173'))
   .origin;
 const urls = [];
@@ -20,7 +20,7 @@ const route = (id, en) => {
   const home = en ? '/en/' : '/';
   if (id === 'home') return home;
   if (id === 'brief') return home + (en ? 'recruiter/' : 'reclutador/');
-  if (id === '404') return '/404.html';
+
   return home + (en ? 'projects/' : 'proyectos/') + id + '/';
 };
 
@@ -93,11 +93,11 @@ function render(en, id, project) {
   const empty = `<div class="empty" hidden><p>${t('No hay coincidencias con esos filtros.', 'No items match those filters.')}</p><button class="reset text-link">${t('Ver todo', 'Clear filters')} ${icon('arrow-up-right')}</button></div>`;
   const heading = (txt) => `<h2>${txt}<em>.</em></h2>`;
   const poster = (p) =>
-    `<img src="/assets/projects/${p.id}.webp" width="1478" height="897" loading="lazy" alt="${t('Panel de ', 'Dashboard for ') + l(p.title)}">`;
+    `<img src="/assets/projects/${p.id}.webp" width="1478" height="897" loading="lazy" alt="${t('Panel de ', 'Dashboard for ') + l(p.title) + ' · ' + escape(headline(p))}">`;
   const slides = list(
     projects,
     (p, i) =>
-      `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}><img src="/assets/devices/${p.id}.webp" alt="" width="1600" height="1128" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></a>`,
+      `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}><img srcset="/assets/devices/mobile/${p.id}.webp 800w, /assets/devices/${p.id}.webp 1600w" sizes="(max-width: 540px) 96vw, (max-width: 800px) 89vw, 50vw" src="/assets/devices/${p.id}.webp" alt="" width="1600" height="1128" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></a>`,
   );
   const dots = list(
     projects,
@@ -116,7 +116,7 @@ function render(en, id, project) {
   const skills = `<section class="wrap section" id="habilidades" data-filter>
  ${heading(t('Tecnologías y conocimientos', 'Technology and skills'))}
  <p class="lead">${t('Explora lo que aplico, lo que estudié y hacia dónde quiero crecer. Abre cada tema para ver un ejemplo.', 'Explore what I use, what I studied and what I plan to learn. Open a topic for an example.')}</p>
- ${filters(menu('area', t('Área', 'Area'), areas) + menu('level', t('Experiencia', 'Experience'), levels))}
+ ${filters(menu('area', t('Área', 'Area'), areas) + menu('level', t('Experiencia', 'Experience'), levels) + `<label>${t('Buscar', 'Search')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>`)}
  <div class="topics">${list(
    topics,
    (x) => `<details id="tema-${x.id}" data-entry data-area="${x.areas.join(' ')}" data-level="${x.level}">
@@ -172,7 +172,7 @@ function render(en, id, project) {
  ${more(home + '#proyectos', t('Todos los proyectos', 'All projects'))}
  <div class="split"><div><p class="eyebrow">${p.stack}</p><h1>${l(p.title)}</h1>
  <p class="metric"><strong>${l(p.metric)}</strong> ${l(p.label)}</p></div>
- <figure><a href="/assets/projects/${p.id}.webp">${poster(p)}</a><figcaption>${t('Gráfico adaptado del proyecto. Toca para ampliar.', 'Adapted project chart. Select to enlarge.')}</figcaption></figure></div>
+ <figure><a href="/assets/projects/${p.id}.webp">${poster(p)}</a><figcaption>${t('Gráfico adaptado del proyecto. Toca para ampliar.', 'Project chart in Spanish. Select to enlarge.')}</figcaption></figure></div>
  <div class="case-body"><div>
  ${list(p.steps, (pair, i) => `<section><h2><small>0${i + 1}</small> ${l(labels[i])}</h2><p>${l(pair)}</p>${i === 2 ? sample + fields : ''}</section>`)}
  </div><aside><h2>${t('Fuentes', 'Sources')}</h2>
