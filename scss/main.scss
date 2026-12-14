@@ -1401,3 +1401,39 @@ figcaption a {
 :root:not([data-theme='light']) .brand img {
   filter: saturate(0.55);
 }
+
+// Un fondo propio separa las tarjetas del lienzo blanco sin teñir las capturas.
+:root[data-theme='light'] {
+  :where(.project > a, details, .records article, .sample > div, .about-plan) {
+    --surface: #e2f3ef;
+    --line: #a3cec5;
+    --status: #116455;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #16465b0a;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  :where(.records article, details[data-level='2'], details[data-level='3'], .sample > div:first-child) {
+    --surface: #e6f1fa;
+    --line: #abc9df;
+  }
+
+  .project > a {
+    height: 100%;
+    padding: clamp(12px, 1.4vw, 20px);
+    .poster {
+      border-radius: 10px;
+      background: #f7fcfb;
+    }
+    .caption {
+      margin-top: 16px;
+    }
+  }
+
+  :where(.project > a, details, .records article):is(:hover, :focus-within, :target, [open]) {
+    border-color: var(--accent);
+    box-shadow: 0 5px 16px #16465b16;
+  }
+}
