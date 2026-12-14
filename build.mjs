@@ -92,12 +92,16 @@ function render(en, id, project) {
     `<div class="filters enhance">${controls}<output aria-live="polite"></output></div>`;
   const empty = `<div class="empty" hidden><p>${t('No hay coincidencias con esos filtros.', 'No items match those filters.')}</p><button class="reset text-link">${t('Ver todo', 'Clear filters')} ${icon('arrow-up-right')}</button></div>`;
   const heading = (txt) => `<h2>${txt}<em>.</em></h2>`;
-  const poster = (p) =>
-    `<img src="/assets/projects/${p.id}.webp" width="1478" height="897" loading="lazy" alt="${t('Panel de ', 'Dashboard for ') + l(p.title) + ' · ' + escape(headline(p))}">`;
+  const imageUrl = (p) => '/assets/projects/' + p.id + '.webp';
+  const poster = (p, priority = false) =>
+    `<img src="${imageUrl(p)}" width="${p.image.width}" height="${p.image.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${l(p.image.title)}">`;
   const slides = list(
     projects,
     (p, i) =>
-      `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}><img srcset="/assets/devices/mobile/${p.id}.webp 800w, /assets/devices/${p.id}.webp 1600w" sizes="(max-width: 540px) 96vw, (max-width: 800px) 89vw, 50vw" src="/assets/devices/${p.id}.webp" alt="" width="1600" height="1128" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></a>`,
+      `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}>
+       <span class="screen">${poster(p, i === 0)}</span>
+       <span class="screen-label">${l(p.title)} ${icon('arrow-up-right')}</span>
+     </a>`,
   );
   const dots = list(
     projects,
@@ -108,7 +112,7 @@ function render(en, id, project) {
  ${filters(menu('area', t('Área', 'Area'), { bi: areas.bi, quality: areas.quality, analysis: areas.analysis }))}
  <div class="grid">${list(
    projects,
-   (p) => `<article class="project" data-entry data-area="${p.area}" style="--tone:${p.tone}">
+   (p) => `<article class="project" data-entry data-area="${p.area}">
  <a href="${caseUrl(p)}"><div class="poster">${poster(p)}</div>
  <div class="caption"><div><p class="stack">${l(areas[p.area])} · ${p.stack}</p><h3>${l(p.title)}</h3></div>${icon('arrow-up-right')}</div>
  <p>${headline(p)}</p></a></article>`,
@@ -172,7 +176,7 @@ function render(en, id, project) {
  ${more(home + '#proyectos', t('Todos los proyectos', 'All projects'))}
  <div class="split"><div><p class="eyebrow">${p.stack}</p><h1>${l(p.title)}</h1>
  <p class="metric"><strong>${l(p.metric)}</strong> ${l(p.label)}</p></div>
- <figure><a href="/assets/projects/${p.id}.webp">${poster(p)}</a><figcaption>${t('Gráfico adaptado del proyecto. Toca para ampliar.', 'Project chart in Spanish. Select to enlarge.')}</figcaption></figure></div>
+ <figure><a href="${imageUrl(p)}">${poster(p, true)}</a><figcaption>${l(p.image.title)} · <a href="${repo}blob/main/${p.image.source}">${t('Ver original', 'View original')}</a></figcaption></figure></div>
  <div class="case-body"><div>
  ${list(p.steps, (pair, i) => `<section><h2><small>0${i + 1}</small> ${l(labels[i])}</h2><p>${l(pair)}</p>${i === 2 ? sample + fields : ''}</section>`)}
  </div><aside><h2>${t('Fuentes', 'Sources')}</h2>
