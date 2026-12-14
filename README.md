@@ -4,7 +4,7 @@
 
 [Ver portafolio](https://paginaweb-max.vercel.app/) · [Modo reclutador](https://paginaweb-max.vercel.app/reclutador/) · [English](https://paginaweb-max.vercel.app/en/) · [Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
 
-<p align="center"><img src="assets/devices/nexamart.webp" width="680" alt="NexaMart en una laptop y un celular"></p>
+<p align="center"><img src="assets/projects/nexamart.webp" width="680" alt="Resumen ejecutivo original de NexaMart"></p>
 
 ## Cómo recorrer el portafolio
 
@@ -44,7 +44,7 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 
 [build.mjs](build.mjs) combina la plantilla HTML, los módulos de contenido y los estilos Sass. Escribe una página por ruta, metadatos para compartir, enlaces equivalentes entre idiomas, sitemap, robots y una página 404. El navegador recibe HTML, CSS y JavaScript nativo. Las preferencias de idioma y tema se guardan localmente y se pueden desactivar desde el navegador.
 
-- [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Añade las imágenes WebP con el mismo identificador en `assets/projects`, `assets/devices` y `assets/devices/mobile`. Usa 1600 y 800 píxeles de ancho para las dos versiones del carrusel.
+- [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Guarda la captura WebP en `assets/projects` con el identificador del caso. Define dimensiones, títulos y ruta original en `image`. La portada, la galería y la ficha usan el mismo archivo. Para ETL se representa la hoja Resumen del libro original.
 - [Conocimientos y cursos](content/learning.mjs). Usa las claves de área, proyecto y curso para enlazar evidencia. El orden de los niveles se usa en los filtros. Para agregar una credencial, comprueba el titular, el emisor y la URL pública de verificación.
 - [Plantilla](index.html). Los textos breves usan `data-en` para la versión inglesa y `data-label` para etiquetas accesibles. Mantén estos atributos en elementos de texto simple. Las fichas y sus rutas se traducen durante la compilación. Introduce solo texto editorial de confianza y revisa los enlaces antes de publicar.
 - [Estilos](scss/main.scss) y [comportamiento](js/main.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
@@ -66,4 +66,4 @@ No se necesitan secretos, base de datos ni funciones. Publica solo `dist`, mant�
 
 ## Créditos
 
-Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). Dispositivos modelados en Blender. [Geist](assets/fonts/OFL.txt), [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas pertenecen a sus titulares.
+Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). [Geist](assets/fonts/OFL.txt), [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas pertenecen a sus titulares.

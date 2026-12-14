@@ -2,6 +2,12 @@
 export const projects = [
   {
     id: 'nexamart',
+    image: {
+      width: 1277,
+      height: 717,
+      source: 'capturas/06_resumen_ejecutivo.png',
+      title: ['Resumen ejecutivo de ventas', 'Executive sales overview'],
+    },
     repo: 'Project-Nexamart',
     notion: 'NexaMart-An-lisis-comercial-con-SQL-y-Power-BI-3f3711ab612481f9a5b6fe8d50bfbdbd',
     data: 'tree/main/data/snapshot',
@@ -9,7 +15,6 @@ export const projects = [
     title: ['NexaMart', 'NexaMart'],
     area: 'bi',
     stack: 'MySQL · Power BI · DAX',
-    tone: '#44c5b0',
     metric: ['65,46 %', '65.46%'],
     label: [
       'de la brecha de ventas netas corresponde a Sports & Fitness.',
@@ -52,6 +57,12 @@ export const projects = [
   },
   {
     id: 'ventas',
+    image: {
+      width: 1322,
+      height: 740,
+      source: 'dashboardvista.png',
+      title: ['Control y rendimiento comercial', 'Sales performance dashboard'],
+    },
     repo: 'Dashboard-comercial',
     notion: 'Dashboard-comercial-Indicadores-para-revisar-las-ventas-3f4711ab61248183bbbace6e77e73e29',
     data: 'blob/main/dbventas2024.sql',
@@ -59,7 +70,6 @@ export const projects = [
     title: ['Dashboard comercial', 'Sales dashboard'],
     area: 'bi',
     stack: 'Power BI · DAX · MySQL',
-    tone: '#13688b',
     metric: ['63,51 %', '63.51%'],
     label: [
       'del importe vendido se pagó con tarjeta de crédito.',
@@ -103,14 +113,20 @@ export const projects = [
   },
   {
     id: 'etl',
+    image: {
+      width: 1598,
+      height: 510,
+      source: 'analisis/Analisis_Ventas.xlsx',
+      title: ['Hoja Resumen del libro de Excel', 'Excel workbook summary sheet'],
+    },
     repo: 'Proyect-ETL-VENTAS',
-    notion: 'Proyecto-ETL-Ventas-De-datos-incompletos-a-un-flujo-confiable-3e4711ab612480d1b895cd1919fcf149',
+    notion:
+      'Proyecto-ETL-Ventas-De-datos-incompletos-a-un-flujo-confiable-3e4711ab612480d1b895cd1919fcf149',
     data: 'tree/main/datos',
     proof: 'tree/main/power-query',
     title: ['Calidad de datos de ventas', 'Sales data quality'],
     area: 'quality',
     stack: 'Excel · Power Query · M',
-    tone: '#9beaa4',
     metric: ['11.971', '11,971'],
     label: [
       'ventas pasaron los controles y 604 quedaron para revisión.',
@@ -160,6 +176,12 @@ export const projects = [
   },
   {
     id: 'clientes',
+    image: {
+      width: 1938,
+      height: 706,
+      source: 'reports/figures/segment_overview.png',
+      title: ['Peso y recompra por segmento', 'Segment share and repeat purchases'],
+    },
     repo: 'ClasificacionClientes',
     notion: 'Segmentaci-n-de-clientes-An-lisis-de-compras-con-Python-400711ab61248164b3e6d81e4cd2b668',
     data: 'https://doi.org/10.24432/C5CG6D',
@@ -167,7 +189,6 @@ export const projects = [
     title: ['Segmentación de clientes', 'Customer segmentation'],
     area: 'analysis',
     stack: 'Python · pandas · scikit-learn',
-    tone: '#44c5b0',
     metric: ['82,1 %', '82.1%'],
     label: [
       'de las ventas brutas se concentró en el 34 % de clientes.',

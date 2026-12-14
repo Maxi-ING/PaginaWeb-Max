@@ -164,7 +164,7 @@ const themeButton = $('#theme');
 function syncTheme() {
   const light = root.dataset.theme === 'light';
   themeButton.setAttribute('aria-pressed', String(light));
-  $('meta[name="theme-color"]').content = light ? '#ffffff' : '#021f31';
+  $('meta[name="theme-color"]').content = light ? '#ffffff' : '#1c242b';
 }
 syncTheme();
 themeButton.addEventListener('click', () => {
