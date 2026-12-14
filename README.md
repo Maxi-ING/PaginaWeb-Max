@@ -2,7 +2,7 @@
 
 ¿Qué explica la diferencia entre dos tiendas que venden el mismo número de pedidos deportivos? ¿Qué ventas tienen datos suficientes para entrar en un reporte? Este portafolio reúne cuatro proyectos donde parto de una pregunta, reviso la calidad de la información y propongo qué decisión conviene evaluar.
 
-[Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
+[Ver portafolio](https://paginaweb-max.vercel.app/) · [Modo reclutador](https://paginaweb-max.vercel.app/reclutador/) · [English](https://paginaweb-max.vercel.app/en/) · [Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
 
 <p align="center"><img src="assets/devices/nexamart.webp" width="680" alt="NexaMart en una laptop y un celular"></p>
 
