@@ -57,7 +57,13 @@ La salida ocupa cerca de 1,69 MB en 37 archivos, con 9.392 bytes de JavaScript y
 
 La cuenta consultada indica Hobby. El portafolio tiene finalidad personal. Se revisaron [condiciones de Hobby](https://vercel.com/docs/plans/hobby), [límites](https://vercel.com/docs/limits), [compilación](https://vercel.com/docs/builds/configure-a-build), [versiones de Node](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) y [variables del sistema](https://vercel.com/docs/environment-variables/system-environment-variables). El límite publicado de Hobby es de 100 despliegues diarios. Conviene revisar transferencia, frecuencia de despliegue y permisos antes de publicar conjuntos de datos o imágenes de gran tamaño. No se modificaron planes ni se solicitaron servicios de pago.
 
-Al cierre de la revisión local, Vercel reconoció el repositorio, pero la creación del proyecto devolvió HTTP 403. La publicación real, el dominio, las cabeceras servidas, el consumo, el estado 404 y la indexación requieren verificación en producción. El resultado de Lighthouse no equivale a esa validación.
+### Verificación de producción
+
+La primera solicitud de creación devolvió HTTP 403. La importación de la rama `main` desde la interfaz de Vercel sí se completó después de la verificación de identidad. El proyecto se publicó con el nombre `paginaweb-max` en el plan Hobby.
+
+- Se abrió la [portada pública](https://paginaweb-max.vercel.app/), se avanzó y retrocedió en el carrusel y se comprobó el contenido de las doce rutas que aparecen en el [sitemap](https://paginaweb-max.vercel.app/sitemap.xml).
+- Se recargó [Calidad de datos](https://paginaweb-max.vercel.app/proyectos/etl/) y se encontró el ejemplo TXN_7482416. Se verificó el inicio de descarga de los CV desde las vistas de reclutador [en español](https://paginaweb-max.vercel.app/reclutador/) y [en inglés](https://paginaweb-max.vercel.app/en/recruiter/).
+- Una ruta inexistente mostró la vista 404 personalizada. Quedan sin medir el código de respuesta HTTP, las cabeceras efectivamente servidas, el consumo, la indexación y los indicadores de experiencia de usuarios reales.
 
 ## Evaluación editorial y técnica
 
@@ -68,7 +74,7 @@ Esta valoración aplica la rúbrica de la primera etapa. Es una evaluación prop
 | Precisión del contenido | 20 % | 94 | Cuatro casos contrastados, fuentes y límites. Los gráficos conservan rótulos en español. |
 | Valor para reclutadores | 15 % | 94 | Perfil breve, CV y evidencia accesible. Falta cronometrar la lectura con reclutadores. |
 | Diseño y experiencia | 15 % | 91 | Identidad conservada, filtros y fichas legibles. Queda por observar uso real de la portada larga. |
-| Funcionamiento | 15 % | 93 | Flujos principales y referencias locales comprobados. Validación en producción pendiente. |
+| Funcionamiento | 15 % | 93 | Flujos principales y referencias locales comprobados. Verificación pública posterior en las doce rutas. |
 | Arquitectura | 10 % | 88 | Datos y presentación separados. El generador todavía concentra varias vistas. |
 | Rendimiento | 10 % | 95 | LCP móvil de 2,0 s en laboratorio. Sin INP de campo. |
 | Responsividad y accesibilidad | 5 % | 93 | 96 combinaciones y revisión automática en dos temas. Cobertura limitada a Chromium. |
@@ -78,4 +84,4 @@ Esta valoración aplica la rúbrica de la primera etapa. Es una evaluación prop
 
 ## Historial de entrega
 
-El [primer PR](https://github.com/Maxi-ING/PaginaWeb-Max/pull/1) incorpora las fuentes y los casos. El [segundo PR](https://github.com/Maxi-ING/PaginaWeb-Max/pull/2) incorpora la generación de páginas y la interfaz. La rama `feature/calidad` reúne optimizaciones, pruebas y documentación. El [historial de pull requests](https://github.com/Maxi-ING/PaginaWeb-Max/pulls?q=is%3Apr) identifica las revisiones, los commits y la integración final.
+El [primer PR](https://github.com/Maxi-ING/PaginaWeb-Max/pull/1) incorpora las fuentes y los casos. El [segundo PR](https://github.com/Maxi-ING/PaginaWeb-Max/pull/2) incorpora la generación de páginas y la interfaz. La rama `feature/calidad` reúne optimizaciones, pruebas y documentación. El [PR de calidad](https://github.com/Maxi-ING/PaginaWeb-Max/pull/3) se integró en `dev` antes del [PR de publicación](https://github.com/Maxi-ING/PaginaWeb-Max/pull/4) a `main`. La publicación inicial corresponde al commit [b690513](https://github.com/Maxi-ING/PaginaWeb-Max/commit/b6905139bcc883b21f3b4c863fedfd628676fbb6). El [historial de pull requests](https://github.com/Maxi-ING/PaginaWeb-Max/pulls?q=is%3Apr) identifica las revisiones, los commits y la integración final.
