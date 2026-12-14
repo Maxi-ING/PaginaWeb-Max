@@ -4,9 +4,9 @@
   "private": true,
   "description": "Portafolio bilingüe de análisis de datos y Business Intelligence de Max Huaman Tocto.",
   "scripts": {
-    "build": "sass --no-source-map --style=compressed scss/main.scss css/main.css",
-    "watch": "sass --watch --no-source-map scss/main.scss css/main.css",
-    "check": "node --check js/main.js"
+    "build": "node build.mjs",
+    "check": "node --check js/main.js && node --check js/theme.js && node --check build.mjs",
+    "test": "npm run check && npm run build && node verify.mjs"
   },
   "devDependencies": {
     "sass": "1.109.0"
