@@ -205,12 +205,9 @@ header {
   background: color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter: blur(14px);
 }
-.bar,
-footer .wrap {
+.bar {
   @include row;
   justify-content: space-between;
-}
-.bar {
   height: calc(var(--header) - 1px);
 }
 .brand {
@@ -644,10 +641,9 @@ h3 {
 }
 .email {
   @include row(16px);
-  margin-top: 26px;
   a {
     @include row(8px);
-    font-size: clamp(1.25rem, 3.5vw, 2.9rem);
+    font-size: clamp(1.25rem, 2.25vw, 2rem);
     letter-spacing: -0.045em;
     font-weight: 540;
     color: var(--accent);
@@ -678,8 +674,29 @@ h3 {
 }
 footer {
   border-top: 1px solid var(--line);
+  background: var(--surface);
   .wrap {
-    min-height: 110px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6%;
+    padding-block: clamp(36px, 5vw, 72px);
+  }
+}
+.contact-links {
+  @include row(22px);
+  flex-wrap: wrap;
+  row-gap: 8px;
+  a {
+    @include row(7px);
+    min-height: 40px;
+    font-weight: 550;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .text-link {
+    margin-left: auto;
   }
 }
 
@@ -870,9 +887,8 @@ footer {
     font-size: 1rem;
   }
   footer .wrap {
-    flex-wrap: wrap;
-    padding-block: 25px;
-    gap: 26px;
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 @media (max-width: $small) {
@@ -936,9 +952,8 @@ footer {
   .text-link {
     font-size: 0.93rem;
   }
-  footer .text-link {
-    width: 100%;
-    justify-content: center;
+  .contact-links .text-link {
+    margin-left: 0;
   }
   .stack {
     font-size: 0.84rem;
