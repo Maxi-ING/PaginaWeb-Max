@@ -1,3 +1,5 @@
+import { academyIds, academyPage, academyPath } from './academy.mjs';
+import { skillMap } from './content/academy/schema.mjs';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { compile } from 'sass';
 import { projects } from './content/projects.mjs';
@@ -5,19 +7,22 @@ import { areas, courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const origin = new URL(process.env.SITE_URL || (domain ? 'https://' + domain : 'http://localhost:4173'))
-  .origin;
+const origin = new URL(
+  process.env.SITE_URL || (domain ? 'https://' + domain : 'http://localhost:4173'),
+).origin;
 const urls = [];
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/css', { recursive: true });
 for (const dir of ['assets', 'js']) cpSync(dir, 'dist/' + dir, { recursive: true });
 writeFileSync('dist/css/main.css', compile('scss/main.scss', { style: 'compressed' }).css);
 
+writeFileSync('dist/css/academy.css', compile('scss/academy.scss', { style: 'compressed' }).css);
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const list = (array, render) => array.map(render).join('');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const route = (id, en) => {
   const home = en ? '/en/' : '/';
+  if (academyIds.includes(id)) return academyPath(id, en);
   if (id === 'home') return home;
   if (id === 'brief') return home + (en ? 'recruiter/' : 'reclutador/');
 
@@ -34,29 +39,38 @@ function render(en, id, project) {
   const cv = '/assets/Max-Huaman-CV' + t('', '-EN') + '.pdf';
   const view = t('Modo reclutador', 'Recruiter view');
   const portfolio = t('Portafolio completo', 'Full portfolio');
-  const title =
-    (project ? l(project.title) : id === 'brief' ? view : t('Analista de Datos', 'Data Analyst')) +
-    ' | Max Huaman Tocto';
+  const ac = academyIds.includes(id) ? academyPage(id, en, { icon, escape, route }) : null;
+  const title = ac
+    ? ac.title +
+      (id === 'academy' ? ' · Data Analytics & BI' : ' | Academy') +
+      ' | Max Huaman Tocto'
+    : (project
+        ? l(project.title)
+        : id === 'brief'
+          ? view
+          : t('Analista de Datos', 'Data Analyst')) + ' | Max Huaman Tocto';
   const headline = (p) =>
     p.id === 'etl' ? l(p.metric) + ' ' + l(p.label) : t('El ', '') + l(p.metric) + ' ' + l(p.label);
-  const description = project
-    ? headline(project)
-    : id === 'brief'
-      ? t(
-          'Perfil, formación, proyectos, CV y contacto de Max Huaman en un minuto.',
-          'Skills, education, projects, CV and contact details in one minute.',
-        )
-      : t(
-          'Analista de datos en Lima. Explora cómo uso SQL, Power BI, Excel y Python para analizar ventas, retención y calidad de datos.',
-          'Data analyst in Lima. Explore how I use SQL, Power BI, Excel and Python to analyze sales, retention and data quality.',
-        );
-  const head = `<title>${escape(title)}</title>
+  const description = ac
+    ? ac.description
+    : project
+      ? headline(project)
+      : id === 'brief'
+        ? t(
+            'Perfil, formación, proyectos, CV y contacto de Max Huaman en un minuto.',
+            'Skills, education, projects, CV and contact details in one minute.',
+          )
+        : t(
+            'Analista de datos en Lima. Explora cómo uso SQL, Power BI, Excel y Python para analizar ventas, retención y calidad de datos.',
+            'Data analyst in Lima. Explore how I use SQL, Power BI, Excel and Python to analyze sales, retention and data quality.',
+          );
+  const head = `${ac ? '<link rel="stylesheet" href="/css/academy.css"><script src="/js/academy.js" defer></script>' : ''}<title>${escape(title)}</title>
  <meta name="description" content="${escape(description)}">
  <meta property="og:title" content="${escape(title)}">
  <meta property="og:description" content="${escape(description)}">
- <meta property="og:type" content="${project ? 'article' : 'website'}">
+ <meta property="og:type" content="${project || id.startsWith('read-') ? 'article' : 'website'}">
  <meta property="og:locale" content="${t('es_PE', 'en_US')}">
- <meta property="og:image" content="${origin}/assets/projects/${project?.id || 'nexamart'}.webp">
+ <meta property="og:image" content="${origin}/assets/${ac ? 'academy.svg' : 'projects/' + (project?.id || 'nexamart') + '.webp'}">
  <meta name="twitter:card" content="summary_large_image">
  <meta property="og:url" content="${origin + path}">
  <link rel="canonical" href="${origin + path}">
@@ -66,6 +80,7 @@ function render(en, id, project) {
     ['inicio', 'Inicio', 'Home'],
     ['proyectos', 'Proyectos', 'Projects'],
     ['habilidades', 'Conocimientos', 'Skills'],
+    ['academy', 'Academy', 'Academy'],
     ['sobre-mi', 'Sobre mí', 'About'],
     ['certificaciones', 'Formación', 'Training'],
     ['contacto', 'Contacto', 'Contact'],
@@ -74,7 +89,7 @@ function render(en, id, project) {
     list(
       links,
       ([hash, es, english]) =>
-        `<a href="${hash === 'contacto' ? '' : home}#${hash}">${t(es, english)}</a>`,
+        `<a href="${hash === 'academy' ? route('academy', en) : (hash === 'contacto' ? '' : home) + '#' + hash}">${t(es, english)}</a>`,
     ) +
     `<a class="mobile-contact" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view}</a>`;
   const action = `<a class="button head-link" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view} ${icon('arrow-up-right')}</a>`;
@@ -123,12 +138,17 @@ function render(en, id, project) {
  ${filters(menu('area', t('Área', 'Area'), areas) + menu('level', t('Experiencia', 'Experience'), levels) + `<label>${t('Buscar', 'Search')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>`)}
  <div class="topics">${list(
    topics,
-   (x) => `<details id="tema-${x.id}" data-entry data-area="${x.areas.join(' ')}" data-level="${x.level}">
+   (
+     x,
+   ) => `<details id="tema-${x.id}" data-entry data-area="${x.areas.join(' ')}" data-level="${x.level}">
  <summary>${icon(x.icon)}<span><small>${l(levels[x.level])}</small>${l(x.title)}</span>${icon('chevron-down')}</summary>
- <div class="inside"><p>${l(x.detail)}</p><div class="refs">${related(x.cases)}${list(x.certs, (key) => {
-   const course = courses.find((c) => c.id === key);
-   return more('#curso-' + key, course.provider + ' · ' + l(course.title));
- })}</div></div></details>`,
+ <div class="inside"><p>${l(x.detail)}</p><div class="refs">${skillMap[x.id] ? more(academyPath('read-' + skillMap[x.id], en), t('Leer en Academy', 'Read in Academy')) : ''}${related(x.cases)}${list(
+   x.certs,
+   (key) => {
+     const course = courses.find((c) => c.id === key);
+     return more('#curso-' + key, course.provider + ' · ' + l(course.title));
+   },
+ )}</div></div></details>`,
  )}</div>${empty}</section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
@@ -192,8 +212,8 @@ function render(en, id, project) {
     head,
     home,
     lang,
-    nav,
-    action,
+    nav: ac?.nav || nav,
+    action: ac?.action || action,
     brief,
     slides,
     dots,
@@ -203,10 +223,16 @@ function render(en, id, project) {
   };
   let html = template;
   if (id !== 'home')
-    html = html.replace(/<!-- home -->[\s\S]+?<!-- end-home -->/, project ? report(project) : profile);
+    html = html.replace(
+      /<!-- home -->[\s\S]+?<!-- end-home -->/,
+      () => ac?.body || (project ? report(project) : profile),
+    );
   html = html
     .replace(/\{\{(\w+)\}\}/g, (_, key) => parts[key])
-    .replace(/\s+data-en="([^"]+)"\s*>([^<]*)</g, (_, english, es) => '>' + t(es.trim(), english) + '<')
+    .replace(
+      /\s+data-en="([^"]+)"\s*>([^<]*)</g,
+      (_, english, es) => '>' + t(es.trim(), english) + '<',
+    )
     .replace(
       /aria-label="([^"]+)"\s+data-label="([^"]+)"/g,
       (_, es, english) => `aria-label="${t(es, english)}"`,
@@ -226,11 +252,12 @@ function render(en, id, project) {
 for (const en of [false, true]) {
   render(en, 'home');
   render(en, 'brief');
+  for (const id of academyIds) render(en, id);
   for (const p of projects) render(en, p.id, p);
 }
 writeFileSync(
   'dist/404.html',
-  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman</title><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
+  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman</title><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a class="button" href="/academy/">Academy</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
 );
 writeFileSync(
   'dist/sitemap.xml',

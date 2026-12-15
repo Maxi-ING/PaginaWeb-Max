@@ -1452,3 +1452,17 @@ figcaption a {
     box-shadow: 0 5px 16px #16465b16;
   }
 }
+// Academy comparte la barra y conserva todos los destinos del portafolio.
+@media(min-width:801px) {
+  .bar nav a[href$="/academy/"] {display:block;color:var(--accent)}
+  .bar {width:min(94%,1320px)}
+}
+@media(min-width:801px) and (max-width:1040px){
+  .bar nav{gap:9px}
+  .bar nav a{font-size:.81rem}
+  .bar .actions{gap:8px}
+}
+@media(min-width:1200px) and (max-width:1320px){
+  .bar nav{gap:15px}
+}
+@media(max-width:800px){html:not(.js) nav{flex-wrap:wrap}}

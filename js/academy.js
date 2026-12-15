@@ -1,0 +1,106 @@
+(() => {
+  const es = document.documentElement.lang === 'es';
+  const input = document.querySelector('.ac-search input');
+  const start = document.querySelector('[data-start]');
+  const panel = document.querySelector('[data-library]');
+  if (input)
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.target.closest('input,select,textarea')
+      ) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+  if (start) {
+    const go = () =>
+      location.assign(
+        start.dataset.start + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : ''),
+      );
+    start.querySelector('button').onclick = go;
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing) go();
+    });
+  }
+  if (panel) {
+    const controls = [...panel.querySelectorAll('input,select')];
+    const entries = [...panel.querySelectorAll('.ac-item')];
+    const normalize = (s) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[-_]/g, ' ');
+    const terms = entries.map((el) => normalize(el.textContent + ' ' + el.dataset.terms));
+    const more = panel.querySelector('[data-more]');
+    const status = panel.querySelector('output');
+    const batch = 9;
+    let limit = batch;
+    function update(push = true) {
+      const words = normalize(input.value.trim()).split(/\s+/);
+      let matches = 0;
+      entries.forEach((entry, i) => {
+        const match =
+          words.every((w) => terms[i].includes(w)) &&
+          controls.slice(1).every((c) => !c.value || entry.dataset[c.name].split(' ').includes(c.value));
+        entry.hidden = !match || ++matches > limit;
+      });
+      more.hidden = matches <= limit;
+      status.textContent =
+        (es ? 'Resultados' : 'Results') + ' · ' + Math.min(limit, matches) + ' / ' + matches;
+      panel.querySelector('[data-none]').hidden = matches > 0;
+      if (push) {
+        const url = new URL(location.href);
+        for (const c of controls)
+          c.value ? url.searchParams.set(c.name, c.value) : url.searchParams.delete(c.name);
+        if (limit > batch) url.searchParams.set('n', limit);
+        else url.searchParams.delete('n');
+        history.replaceState(null, '', url);
+      }
+    }
+    const params = new URLSearchParams(location.search);
+    for (const c of controls) c.value = params.get(c.name) || '';
+    limit = Math.min(entries.length, Math.max(batch, Math.floor(Number(params.get('n'))) || 0));
+    panel.addEventListener('input', () => {
+      limit = batch;
+      update();
+    });
+    panel.querySelector('[data-clear]').onclick = () => {
+      for (const c of controls) c.value = '';
+      limit = batch;
+      update();
+      input.focus();
+    };
+    more.onclick = () => {
+      const count = limit;
+      limit += batch;
+      update();
+      entries.filter((e) => !e.hidden)[count]?.focus();
+    };
+    update(false);
+    addEventListener('pageshow', () => update(false));
+  }
+  for (const btn of document.querySelectorAll('[data-copy]')) {
+    let timer;
+    btn.onclick = async () => {
+      const code = btn.closest('.ac-code').querySelector('code');
+      const label = btn.querySelector('span');
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        label.textContent = es ? 'Copiado' : 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        label.textContent = es ? 'Copia la selección' : 'Copy selection';
+      }
+      timer = setTimeout(() => (label.textContent = es ? 'Copiar' : 'Copy'), 2500);
+    };
+  }
+})();
