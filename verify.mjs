@@ -1,3 +1,4 @@
+import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { projects } from './content/projects.mjs';
@@ -5,7 +6,7 @@ import { topics, courses, areas, levels } from './content/learning.mjs';
 
 const read = (path) => readFileSync('dist/' + path, 'utf8');
 const files = readdirSync('dist', { recursive: true }).filter((x) => x.endsWith('index.html'));
-assert.equal(files.length, 2 * (2 + projects.length));
+assert.equal(files.length, 2 * (2 + projects.length + academyIds.length));
 const sitemap = read('sitemap.xml');
 const routes = new Set();
 let links = 0;
@@ -65,3 +66,45 @@ for (const project of projects) {
 }
 assert.ok(read('404.html').includes('noindex'));
 console.log(routes.size, 'routes and', links, 'local references verified');
+
+import { articles, byId, indicators, paths, stages } from './content/academy/index.mjs';
+import {
+  categories,
+  levels as difficulties,
+  problems,
+  skillMap,
+} from './content/academy/schema.mjs';
+import { sources } from './content/academy/sources.mjs';
+assert.equal(articles.length, byId.size);
+assert.equal(academyIds.length, new Set(academyIds).size);
+const bilingual = (pair) =>
+  assert.ok(pair.length === 2 && pair.every((s) => s.trim()), String(pair));
+for (const key of Object.keys(categories))
+  assert.ok(
+    articles.some((a) => a.area === key),
+    key,
+  );
+for (const a of articles) {
+  assert.match(a.id, /^[a-z0-9-]+$/);
+  assert.ok(categories[a.area] && difficulties[a.level] && problems[a.problem], a.id);
+  assert.ok(a.steps.length >= 2 && a.related.length >= 2 && a.refs.length, a.id);
+  for (const pair of [a.title, a.intro, ...a.steps, a.example, a.caution]) bilingual(pair);
+  for (const key of a.refs) assert.equal(new URL(sources[key][1]).protocol, 'https:');
+  for (const key of a.related) assert.ok(byId.has(key) && key !== a.id, key);
+  const visited = new Set();
+  let start = a;
+  while (start.level) {
+    assert.ok(!visited.has(start.id), 'Circular prerequisite: ' + start.id);
+    visited.add(start.id);
+    start = byId.get(start.related[0]);
+  }
+}
+for (const key of Object.values(skillMap)) assert.ok(byId.has(key), key);
+for (const row of [...paths, ...stages])
+  for (const key of row.at(-1).split(' ')) assert.ok(byId.has(key), key);
+for (const [key, ...values] of indicators) {
+  assert.equal(byId.get(key).area, 'negocio');
+  assert.equal(values.length, 5);
+  values.forEach(bilingual);
+}
+console.log(articles.length, 'articles,', paths.length, 'paths,', indicators.length, 'KPIs');

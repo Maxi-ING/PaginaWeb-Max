@@ -22,6 +22,18 @@
 
 NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial parte de Online Sales Dataset. La segmentación utiliza [Online Retail II de D. Chen](https://doi.org/10.24432/C5CG6D), bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las acciones comerciales propuestas quedan por probar.
 
+## Academy
+
+[Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
+
+Academy reúne 55 artículos en español e inglés. Puedes consultar una técnica, seguir una ruta profesional o comenzar con una pregunta de negocio. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
+
+- Para empezar, abre [SQL de uso frecuente](https://paginaweb-max.vercel.app/academy/sql/frecuentes/) o [Cómo elegir un gráfico](https://paginaweb-max.vercel.app/academy/tableau/graficos/).
+- Para practicar, reproduce el ranking de [funciones de ventana](https://paginaweb-max.vercel.app/academy/sql/ventanas/) y compara su resultado con la tabla. Consulta también la [guía SQL del autor](https://github.com/Maxi-ING/CodigoSQL-Indicaciones).
+- Para profundizar, explora [inteligencia temporal](https://paginaweb-max.vercel.app/academy/power-bi/tiempo/) o [sobreajuste y fuga de información](https://paginaweb-max.vercel.app/academy/ciencia/sobreajuste/).
+
+[Guía de mantenimiento y auditoría de Academy](docs/academy.md)
+
 ## Ejecución local
 
 Usa Node.js 24 y npm. Desde la raíz del repositorio ejecuta
@@ -37,6 +49,9 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 | Vista | Español | Inglés |
 | --- | --- | --- |
 | Inicio | `/` | `/en/` |
+| Academy | `/academy/` | `/en/academy/` |
+| Biblioteca | `/academy/biblioteca/` | `/en/academy/library/` |
+| Artículo | `/academy/sql/ventanas/` | `/en/academy/sql/ventanas/` |
 | Selección de talento | `/reclutador/` | `/en/recruiter/` |
 | Ficha | `/proyectos/etl/` | `/en/projects/etl/` |
 
@@ -50,9 +65,9 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 - [Estilos](scss/main.scss) y [comportamiento](js/main.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
 - [Pruebas](verify.mjs). `npm test` revisa sintaxis, compila, comprueba rutas, anclas, recursos, idioma, identificadores, CV y estructura de los casos. Ejecuta además `npm audit` y prueba los flujos principales en navegador antes de integrar.
 
-### Evolución prevista
+### Integración y evolución
 
-Portafolio es el área disponible. Academy podrá ampliar cada tema usando su identificador. Analytics podrá asociar informes al identificador del caso y su fuente. Los nuevos módulos podrán reutilizar la plantilla, los idiomas y los estilos. Conviene cargar imágenes e informes bajo demanda y revisar tamaño, licencias y privacidad antes de añadir datasets. Los enlaces públicos a estas áreas se incorporarán al existir contenido navegable.
+[Academy](academy.mjs) genera páginas a partir de [contenido estructurado](content/academy). Reutiliza la plantilla, la navegación y el pie del portafolio. [El esquema](content/academy/schema.mjs) relaciona las fichas de conocimientos con las lecturas. Analytics podrá relacionar un artículo con un informe a través del identificador del proyecto cuando estén publicados el informe y su fuente. Actualmente los enlaces conducen a los casos existentes.
 
 ## Entrega y Vercel
 
