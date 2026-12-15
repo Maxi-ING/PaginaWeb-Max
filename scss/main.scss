@@ -36,7 +36,7 @@ $small: 540px;
     --bg: #fff;
     --surface: #f1f8f8;
     --line: #d6e5e8;
-    --border: #a9c3cb;
+    --border: #67838f;
     --ink: var(--navy);
     --muted: #38566a;
     --accent: var(--blue);
@@ -376,8 +376,8 @@ h1 {
   @include row(22px);
   color: var(--muted);
   a {
-    @include row;
-    min-height: 38px;
+    @include row(8px);
+    min-height: 44px;
     justify-content: center;
   }
   a:hover {
@@ -390,7 +390,7 @@ h1 {
   }
 }
 .intro .social {
-  margin-top: 25px;
+  margin-top: 16px;
 }
 .location {
   @include row(7px);
@@ -413,8 +413,6 @@ h1 {
 .stage {
   position: relative;
   aspect-ratio: 1600/1128;
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s ease-out;
   touch-action: pan-y pinch-zoom;
   &::before {
     content: '';
@@ -493,7 +491,7 @@ h1 {
 .dots {
   @include row;
   button {
-    width: 24px;
+    width: 32px;
   }
   button::before {
     content: '';
@@ -771,6 +769,8 @@ footer {
   .wrap {
     width: min(89%, 625px);
   }
+  .js nav a { width: 100%; text-align: center; }
+  .js nav a:focus-visible { outline-offset: -4px; }
   .js .mobile-contact {
     display: block;
   }
@@ -811,7 +811,10 @@ footer {
     padding: 0;
   }
   html:not(.js) {
-    scroll-padding-top: 120px;
+    scroll-padding-top: 0;
+    header { position: static; }
+    .bar { height: auto; flex-wrap: wrap; padding-top: 12px; }
+    nav { position: static; order: 3; width: 100%; }
   }
   .hero {
     grid-template-columns: 1fr;
@@ -861,7 +864,7 @@ footer {
   }
   .tools ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     padding-block: 24px;
     gap: 22px 8px;
   }
@@ -902,7 +905,7 @@ footer {
     width: 90%;
   }
   .hero {
-    padding-top: 43px;
+    padding-top: 28px;
     gap: 26px;
     padding-bottom: 66px;
   }
@@ -911,6 +914,7 @@ footer {
     margin-top: 18px;
     text-wrap: pretty;
   }
+  .intro .social { margin-top: 10px; }
   .cta {
     gap: 10px;
   }
@@ -1234,6 +1238,12 @@ small,
   letter-spacing: -0.035em;
   margin-bottom: 15px;
 }
+.result b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
 .result {
   display: block;
   border-top: 1px solid var(--line);
@@ -1285,14 +1295,14 @@ figcaption {
   vertical-align: middle;
   margin-right: 10px;
 }
-.case-body aside {
+.case-body .sources {
   padding: 32px 0;
   border-top: 1px solid var(--line);
 }
-aside .text-link {
+.sources .text-link {
   padding-block: 8px;
 }
-aside h2:not(:first-child) {
+.sources h2:not(:first-child) {
   margin-top: 28px;
 }
 .report details,

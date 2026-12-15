@@ -3,6 +3,15 @@
   const input = document.querySelector('.ac-search input');
   const start = document.querySelector('[data-start]');
   const panel = document.querySelector('[data-library]');
+  // Recupera solo la consulta de la biblioteca local y conserva la ruta generada.
+  const back = document.querySelector('[data-return]');
+  if (back && document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname === back.pathname) {
+      back.search = from.search;
+      back.textContent = es ? 'Volver a resultados' : 'Back to results';
+    }
+  }
   if (input)
     document.addEventListener('keydown', (e) => {
       if (
@@ -28,6 +37,12 @@
   }
   if (panel) {
     const controls = [...panel.querySelectorAll('input,select')];
+    const filters = panel.querySelector('.ac-filter-box');
+    const active = panel.querySelector('[data-active]');
+    const narrow = matchMedia('(max-width: 610px)');
+    const adapt = () => { filters.open = !narrow.matches; };
+    adapt();
+    narrow.addEventListener('change', adapt);
     const entries = [...panel.querySelectorAll('.ac-item')];
     const normalize = (s) =>
       s
@@ -42,11 +57,13 @@
     let limit = batch;
     function update(push = true) {
       const words = normalize(input.value.trim()).split(/\s+/);
+      const selected = controls.slice(1).filter((c) => c.value);
+      active.textContent = selected.length ? '(' + selected.length + ')' : '';
       let matches = 0;
       entries.forEach((entry, i) => {
         const match =
           words.every((w) => terms[i].includes(w)) &&
-          controls.slice(1).every((c) => !c.value || entry.dataset[c.name].split(' ').includes(c.value));
+          selected.every((c) => entry.dataset[c.name].split(' ').includes(c.value));
         entry.hidden = !match || ++matches > limit;
       });
       more.hidden = matches <= limit;
@@ -63,7 +80,10 @@
       }
     }
     const params = new URLSearchParams(location.search);
-    for (const c of controls) c.value = params.get(c.name) || '';
+    for (const c of controls) {
+      c.value = params.get(c.name) || '';
+      if (c.tagName === 'SELECT' && c.selectedIndex < 0) c.selectedIndex = 0;
+    }
     limit = Math.min(entries.length, Math.max(batch, Math.floor(Number(params.get('n'))) || 0));
     panel.addEventListener('input', () => {
       limit = batch;
@@ -77,7 +97,7 @@
     };
     more.onclick = () => {
       const count = limit;
-      limit += batch;
+      limit = Math.min(limit + batch, entries.length);
       update();
       entries.filter((e) => !e.hidden)[count]?.focus();
     };

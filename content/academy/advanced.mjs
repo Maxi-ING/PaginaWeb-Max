@@ -44,7 +44,7 @@ export default [
     'et db star',
     'estrella etl databricks',
     'Warehouse, lake, mart y lakehouse|Warehouse, lake, mart and lakehouse',
-    'Un data warehouse integra historia para análisis. Un data lake conserva archivos de formatos diversos. Un lakehouse incorpora gestión de tablas y transacciones sobre el lago.|A data warehouse integrates history for analysis. A data lake stores files in multiple formats. A lakehouse adds table management and transactions over the lake.',
+    'Un data warehouse o almacén de datos reúne información histórica de varias fuentes para comparar periodos con las mismas reglas. Un data lake conserva archivos de formatos diversos. Un lakehouse incorpora gestión de tablas y transacciones sobre el lago.|A data warehouse combines historical records from multiple sources to compare periods under consistent rules. A data lake stores files in multiple formats. A lakehouse adds table management and transactions over the lake.',
     [
       'Identifica qué necesita conservarse en bruto y qué requiere reglas estables. Un data mart ofrece una vista especializada para un área.|Identify what needs raw retention and what needs stable rules. A data mart provides a specialized view for a department.',
       'Define claves, responsables y frescura del conjunto que consultará BI. Prueba que el detalle concilie con los agregados.|Define keys, owners and freshness for the BI dataset. Test detail against aggregates.',
