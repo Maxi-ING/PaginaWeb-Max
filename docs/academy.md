@@ -2,6 +2,8 @@
 
 [Explorar](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Portafolio](../README.md)
 
+La [revisión conjunta de diciembre](auditoria.md) actualiza el diagnóstico y las pruebas de la primera edición. La búsqueda incluye los nombres de los 13 indicadores en ambos idiomas. En teléfonos, abre **Filtros** para combinar criterios. La vuelta al listado recupera los parámetros si el navegador comunica la dirección de origen de la biblioteca local. El historial del navegador sigue disponible cuando se omite esa referencia.
+
 ## Contenido publicado
 
 La primera edición reúne 55 lecturas en español e inglés. Hay 15 básicas, 25 intermedias y 15 avanzadas. Los niveles miden la dificultad del contenido. Las competencias personales se documentan por separado en el portafolio.
