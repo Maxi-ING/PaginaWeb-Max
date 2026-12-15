@@ -108,3 +108,36 @@ for (const [key, ...values] of indicators) {
   values.forEach(bilingual);
 }
 console.log(articles.length, 'articles,', paths.length, 'paths,', indicators.length, 'KPIs');
+
+// La imagen social no usa src y queda fuera de las comprobaciones de enlaces.
+for (const file of files) {
+  const html = read(file);
+  const meta = (property) => html.match(new RegExp(`property="${property}" content="([^"]+)"`))?.[1];
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
+  assert.equal(meta('og:url'), canonical, file);
+  assert.ok(meta('og:title') && meta('og:description') && meta('og:image:alt'), file);
+  const image = new URL(meta('og:image'));
+  assert.equal(image.origin, new URL(canonical).origin);
+  assert.match(image.pathname, /^\/assets\/social\/[a-z-]+\.jpg$/);
+  assert.ok(readFileSync('dist' + image.pathname).readUInt16BE() === 0xffd8, file);
+  assert.doesNotMatch(html, /<script(?! src=)|\son\w+=|\sstyle="/i, file);
+  const isHome = ['index.html', 'en/index.html'].includes(file);
+  assert.equal(html.includes('/js/portfolio.js'), isHome, file);
+  if (!file.includes('academy/')) assert.doesNotMatch(html, /\/(js|css)\/academy\./);
+  const headings = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+  for (const [i, level] of headings.entries())
+    assert.ok(level <= (headings[i - 1] || 0) + 1, 'Heading order on ' + file);
+  for (const [, lang, href] of html.matchAll(/hreflang="(es|en)" href="([^"]+)"/g)) {
+    const other = read(new URL(href).pathname.slice(1) + 'index.html');
+    assert.ok(other.includes(`<html lang="${lang}">`) && other.includes(`href="${canonical}"`), file);
+  }
+}
+for (const project of projects) {
+  assert.ok(byId.has(project.lesson));
+  bilingual(project.technique);
+}
+for (const lang of ['academy/biblioteca/', 'en/academy/library/']) {
+  const library = read(lang + 'index.html');
+  for (const [, labels] of indicators)
+    assert.ok(labels.every((label) => library.includes(label)), labels.join(' / '));
+}

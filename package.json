@@ -5,10 +5,13 @@
   "description": "Portafolio bilingüe de análisis de datos y Business Intelligence de Max Huaman Tocto.",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node --check js/academy.js && node --check js/main.js && node --check js/theme.js && node --check build.mjs",
+    "check": "node --check js/academy.js && node --check js/main.js && node --check js/theme.js && node --check build.mjs && node --check js/portfolio.js && node --check academy.mjs",
     "test": "npm run check && npm run build && node verify.mjs"
   },
   "devDependencies": {
     "sass": "1.109.0"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
