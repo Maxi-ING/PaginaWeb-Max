@@ -1,3 +1,4 @@
+import { infoPages, photos } from './content/site-info.mjs';
 import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { topics, courses, areas, levels } from './content/learning.mjs';
 
 const read = (path) => readFileSync('dist/' + path, 'utf8');
 const files = readdirSync('dist', { recursive: true }).filter((x) => x.endsWith('index.html'));
-assert.equal(files.length, 2 * (2 + projects.length + academyIds.length));
+assert.equal(files.length, 2 * (2 + projects.length + academyIds.length + Object.keys(infoPages).length));
 const sitemap = read('sitemap.xml');
 const routes = new Set();
 let links = 0;
@@ -41,7 +42,18 @@ for (const file of files) {
   assert.ok(navigation.includes(switches[0]), file);
   assert.match(footer, lang === 'en' ? /Thank you for/ : /Gracias por/, file);
   assert.match(footer, /class="signature"/, file);
-  assert.deepEqual(targets(footer), [new URL('#arriba', url).href], file);
+  const notices = Object.values(infoPages).map((page) => home + page.paths[Number(lang === 'en')] + '/');
+  assert.deepEqual(targets(footer), ['#arriba', ...notices.filter((dest) => dest !== path)]
+    .map((dest) => new URL(dest, url).href), file);
+  assert.ok(footer.includes('© 2026 Max Huaman Tocto'), file);
+  if (path === home) {
+    assert.equal(header.match(/<nav[^>]*>([\s\S]+?)<\/nav>/)[1].match(/<a /g).length, 4);
+    assert.ok(html.indexOf('id="sobre-mi"') < html.indexOf('id="habilidades"'));
+    assert.equal(html.match(/class="photo"/g).length, photos.length);
+    for (const p of photos) assert.ok(html.includes(p.author) && html.includes('/assets/about/' + p.id + '.webp'));
+    assert.match(html, /href="#certificaciones"/);
+  }
+  if (path === notices[1]) for (const p of photos) assert.ok(html.includes(p.url));
   if (path === home || path === brief) {
     const contact = html.match(/<div class="social" id="contacto"[\s\S]*?id="notice"/)?.[0];
     assert.ok(contact, file);

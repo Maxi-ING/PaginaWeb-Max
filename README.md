@@ -11,10 +11,11 @@
 ## Cómo recorrer el portafolio
 
 - Para una revisión rápida, abre **Modo reclutador**. La vista reúne perfil, formación, resultados, credenciales, contacto y el CV del idioma elegido.
-- El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. Al final de cada página encontrarás un agradecimiento y el enlace **Volver arriba**.
+- El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. El pie conserva el agradecimiento y reúne el aviso de privacidad, los créditos y el enlace **Volver arriba**.
 - En **Proyectos** puedes filtrar por área. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
+- En **Sobre mí** aparece primero la conclusión, después el método y al final el ejemplo de NexaMart. Las fotografías ilustrativas tienen su propio carrusel con navegación manual y crédito visible.
 - En **Conocimientos** puedes buscar por término y combinar área con experiencia. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
-- En **Formación** los enlaces llevan a los certificados de finalización de Udemy y la insignia de curso de Cisco. Los gráficos de los proyectos conservan sus etiquetas originales en español.
+- El enlace a **Formación** está junto al título de Conocimientos. Los enlaces llevan a los certificados de finalización de Udemy y la insignia de curso de Cisco. Los gráficos de los proyectos conservan sus etiquetas originales en español.
 
 | Proyecto y evidencia | Resultado observado | Herramientas |
 | --- | --- | --- |
@@ -55,6 +56,8 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 | Academy | `/academy/` | `/en/academy/` |
 | Biblioteca | `/academy/biblioteca/` | `/en/academy/library/` |
 | Artículo | `/academy/sql/ventanas/` | `/en/academy/sql/ventanas/` |
+| Privacidad | `/privacidad/` | `/en/privacy/` |
+| Créditos | `/creditos/` | `/en/credits/` |
 | Selección de talento | `/reclutador/` | `/en/recruiter/` |
 | Ficha | `/proyectos/etl/` | `/en/projects/etl/` |
 
@@ -65,6 +68,8 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 - [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Guarda la captura WebP en `assets/projects` con el identificador del caso. Define dimensiones, títulos y ruta original en `image`. La portada, la galería y la ficha usan el mismo archivo. Para ETL se representa la hoja Resumen del libro original.
 - [Conocimientos y cursos](content/learning.mjs). Usa las claves de área, proyecto y curso para enlazar evidencia. El orden de los niveles se usa en los filtros. Para agregar una credencial, comprueba el titular, el emisor y la URL pública de verificación.
 - [Plantilla](index.html). Los textos breves usan `data-en` para la versión inglesa y `data-label` para etiquetas accesibles. Mantén estos atributos en elementos de texto simple. Las fichas y sus rutas se traducen durante la compilación. Introduce solo texto editorial de confianza y revisa los enlaces antes de publicar.
+- [Privacidad y créditos](content/site-info.mjs). El aviso describe preferencias locales, búsquedas, alojamiento y contacto por correo. Verifica los plazos, destinatarios y transferencias reales si cambia el servicio o se incorporan formularios o analítica. En Academy, el texto de una nueva búsqueda viaja en el fragmento `#q=`, visible en el historial y los enlaces compartidos. Se siguen aceptando enlaces antiguos con `?q=` y se normalizan al abrirlos.
+- Las fotos de Carlos Muza, Chris Ried y Luke Chesser se sirven localmente en WebP bajo la [licencia de Unsplash](https://unsplash.com/license). Los enlaces de cada foto están en los créditos. Geist y Fraunces se sirven desde `assets/fonts` con sus licencias OFL. Fraunces se optimizó para caracteres latinos con peso 450 y tamaño óptico 96.
 - [Estilos](scss/main.scss), [interacciones compartidas](js/main.js) y [portada](js/portfolio.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
 - [Pruebas](verify.mjs). `npm test` revisa sintaxis, compila, comprueba rutas, anclas, recursos, idioma, identificadores, CV y estructura de los casos. Ejecuta además `npm audit` y prueba los flujos principales en navegador antes de integrar.
 
@@ -88,4 +93,4 @@ No se necesitan secretos, base de datos ni funciones. Publica solo `dist`, mant�
 
 ## Créditos
 
-Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). [Geist](assets/fonts/OFL.txt), [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas pertenecen a sus titulares.
+Diseño y código propios inspirados en el [portafolio de Arian Cerna](https://github.com/ariancerna/portfolio). [Fraunces](assets/fonts/fraunces-OFL.txt), [Geist](assets/fonts/OFL.txt), [Lucide](assets/Lucide.txt) y [Simple Icons](assets/SimpleIcons.md) se sirven localmente. Las marcas pertenecen a sus titulares.

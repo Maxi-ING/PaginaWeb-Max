@@ -4,12 +4,16 @@
   const start = document.querySelector('[data-start]');
   const panel = document.querySelector('[data-library]');
   // Recupera solo la consulta de la biblioteca local y conserva la ruta generada.
+  // El fragmento viaja entre páginas del navegador, sin incluirlo en la petición HTTP.
+  const fragment = () => new URLSearchParams(location.hash.slice(1));
   const back = document.querySelector('[data-return]');
   if (back && document.referrer) {
     const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === back.pathname && from.search) {
+    const query = fragment().get('q');
+    if (from.origin === location.origin && from.pathname === back.pathname && (from.search || query)) {
       back.hidden = false;
       back.search = from.search;
+      if (query) back.hash = new URLSearchParams({ q: query });
       back.textContent = es ? 'Volver a resultados' : 'Back to results';
     }
   }
@@ -29,7 +33,7 @@
   if (start) {
     const go = () =>
       location.assign(
-        start.dataset.start + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : ''),
+        start.dataset.start + (input.value.trim() ? '#' + new URLSearchParams({ q: input.value.trim() }) : ''),
       );
     start.querySelector('button').onclick = go;
     input.addEventListener('keydown', (e) => {
@@ -73,16 +77,20 @@
       panel.querySelector('[data-none]').hidden = matches > 0;
       if (push) {
         const url = new URL(location.href);
-        for (const c of controls)
+        url.searchParams.delete('q');
+        url.hash = input.value ? new URLSearchParams({ q: input.value }) : '';
+        for (const c of controls.slice(1))
           c.value ? url.searchParams.set(c.name, c.value) : url.searchParams.delete(c.name);
         if (limit > batch) url.searchParams.set('n', limit);
         else url.searchParams.delete('n');
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', url);
       }
+      // El artículo puede ofrecer un regreso con la misma búsqueda, incluso tras recargar.
+      for (const entry of entries) entry.hash = input.value ? location.hash : '';
     }
     const params = new URLSearchParams(location.search);
     for (const c of controls) {
-      c.value = params.get(c.name) || '';
+      c.value = (c === input ? fragment().get('q') : null) ?? params.get(c.name) ?? '';
       if (c.tagName === 'SELECT' && c.selectedIndex < 0) c.selectedIndex = 0;
     }
     limit = Math.min(entries.length, Math.max(batch, Math.floor(Number(params.get('n'))) || 0));
@@ -102,7 +110,11 @@
       update();
       entries.filter((e) => !e.hidden)[count]?.focus();
     };
-    update(false);
+    update(params.has('q'));
+    addEventListener('hashchange', () => {
+      input.value = fragment().get('q') || '';
+      update(false);
+    });
     addEventListener('pageshow', () => update(false));
   }
   for (const btn of document.querySelectorAll('[data-copy]')) {
