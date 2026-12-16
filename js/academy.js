@@ -35,14 +35,48 @@
       if (e.key === 'Enter' && !e.isComposing) go();
     });
   }
+  const normalize = (s) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[-_]/g, ' ');
+  // Busca en el plan completo sin alterar la posición ni las bifurcaciones del mapa.
+  const hits = document.querySelector('.road-hits');
+  if (hits) {
+    const entries = [...document.querySelectorAll('.road-node')].map(node => ({
+      href: node.hash,
+      label: [...node.querySelectorAll('.road-title b, .road-title strong')].map(el => el.textContent).join(' · '),
+      visible: normalize(node.innerText),
+      terms: normalize(document.getElementById(node.hash.slice(1)).dataset.search),
+    }));
+    const list = hits.querySelector('div');
+    function findSteps() {
+      const query = normalize(input.value.trim());
+      hits.hidden = !query;
+      list.replaceChildren();
+      if (!query) return;
+      const terms = query.split(/\s+/);
+      const matches = entries.filter(entry => terms.every(word => entry.terms.includes(word)));
+      matches.sort((a, b) => Number(b.visible.includes(query)) - Number(a.visible.includes(query)));
+      hits.querySelector('p').textContent = matches.length
+        ? (es ? 'Pasos encontrados · ' : 'Matching steps · ') + matches.length
+        : es ? 'Sin resultados. Prueba otro tema.' : 'No results. Try another topic.';
+      for (const { href, label } of matches) {
+        const anchor = document.createElement('a');
+        anchor.href = href;
+        anchor.textContent = label;
+        list.append(anchor);
+      }
+    }
+    input.addEventListener('input', findSteps);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing) list.firstElementChild?.click();
+    });
+    addEventListener('pageshow', findSteps);
+  }
   if (panel) {
     const entries = [...panel.querySelectorAll('.ac-item')];
-    const normalize = (s) =>
-      s
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[-_]/g, ' ');
     const terms = entries.map((el) => normalize(el.textContent + ' ' + el.dataset.terms));
     function search() {
       const words = normalize(input.value.trim()).split(/\s+/);
