@@ -12,7 +12,7 @@
 
 - Para una revisión rápida, abre **Modo reclutador**. La vista reúne perfil, formación, resultados, credenciales, contacto y el CV del idioma elegido.
 - El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. El pie conserva el agradecimiento y reúne el aviso de privacidad, los créditos y el enlace **Volver arriba**.
-- En **Herramientas**, las tecnologías se agrupan por tarea. La marca ✓ identifica las que usé en proyectos o cursos. Las demás son referencias para explorar.
+- En **Herramientas**, las tecnologías se agrupan por tarea. Selecciona una para ver su objetivo. Power Apps y Power Automate enlazan a sus ejemplos en Academy.
 - En **Proyectos**, cada fila abre un caso. La captura aparece al pasar el cursor o al enfocar la fila con el teclado. En pantallas táctiles queda visible. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
 - En **Sobre mí** aparece primero la conclusión, después el método y al final el ejemplo de NexaMart. Las fotografías ilustrativas tienen su propio carrusel con navegación manual y crédito visible.
 - En **Conocimientos** puedes buscar por palabras, incluso sin tildes. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
@@ -31,9 +31,10 @@ NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial p
 
 [Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
 
-Academy reúne 55 artículos en español e inglés. Puedes consultar una técnica, seguir una ruta profesional o comenzar con una pregunta de negocio. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
+Academy reúne 60 artículos en español e inglés. Puedes consultar una técnica, seguir una ruta profesional o comenzar con una pregunta de negocio. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
 
 - Para empezar, abre [SQL de uso frecuente](https://paginaweb-max.vercel.app/academy/sql/frecuentes/) o [Cómo elegir un gráfico](https://paginaweb-max.vercel.app/academy/tableau/graficos/).
+- Para automatizar una revisión de inventario, empieza con [Power Apps](https://paginaweb-max.vercel.app/academy/automatizacion/power-apps/) y continúa con [Power Automate](https://paginaweb-max.vercel.app/academy/automatizacion/power-automate/).
 - Para practicar, reproduce el ranking de [funciones de ventana](https://paginaweb-max.vercel.app/academy/sql/ventanas/) y compara su resultado con la tabla. Consulta también la [guía SQL del autor](https://github.com/Maxi-ING/CodigoSQL-Indicaciones).
 - Para profundizar, explora [inteligencia temporal](https://paginaweb-max.vercel.app/academy/power-bi/tiempo/) o [sobreajuste y fuga de información](https://paginaweb-max.vercel.app/academy/ciencia/sobreajuste/).
 
@@ -68,7 +69,7 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 
 - [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Guarda la captura WebP en `assets/projects` con el identificador del caso. Define dimensiones, títulos y ruta original en `image`. La portada, la galería y la ficha usan el mismo archivo. Para ETL se representa la hoja Resumen del libro original.
 - [Conocimientos y cursos](content/learning.mjs). Usa las claves de área, proyecto y curso para enlazar evidencia. Para agregar una credencial, comprueba el titular, el emisor y la URL pública de verificación.
-- [Herramientas](content/tools.mjs). Añade cada tecnología una vez en `toolGroups`. Marca el cuarto campo como `true` solo si existe evidencia en proyectos o formación. Los símbolos de [tools.svg](assets/tools.svg) combinan pictogramas propios con iconos locales de Simple Icons bajo CC0.
+- [Herramientas](content/tools.mjs). Añade cada tecnología una vez en `toolGroups`. El cuarto campo contiene el objetivo en español e inglés. El quinto, opcional, enlaza una lección de Academy. Los símbolos de [tools.svg](assets/tools.svg) combinan pictogramas propios con iconos locales de Simple Icons bajo CC0.
 - [Plantilla](index.html). Los textos breves usan `data-en` para la versión inglesa y `data-label` para etiquetas accesibles. Mantén estos atributos en elementos de texto simple. Las fichas y sus rutas se traducen durante la compilación. Introduce solo texto editorial de confianza y revisa los enlaces antes de publicar.
 - [Privacidad y créditos](content/site-info.mjs). El aviso describe preferencias locales, búsquedas, alojamiento y contacto por correo. Verifica los plazos, destinatarios y transferencias reales si cambia el servicio o se incorporan formularios o analítica. En Academy, el texto de una nueva búsqueda viaja en el fragmento `#q=`, visible en el historial y los enlaces compartidos. Se siguen aceptando enlaces antiguos con `?q=` y se normalizan al abrirlos.
 - Las fotos de Carlos Muza, Chris Ried y Luke Chesser se sirven localmente en WebP bajo la [licencia de Unsplash](https://unsplash.com/license). Los enlaces de cada foto están en los créditos. Geist y Fraunces se sirven desde `assets/fonts` con sus licencias OFL. Fraunces se optimizó para caracteres latinos con peso 450 y tamaño óptico 96.

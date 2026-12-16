@@ -296,7 +296,7 @@ function render(en, id, project) {
     action,
     slides,
     dots,
-    tools: toolBand(t),
+    tools: toolBand(t, (key) => academyPath('read-' + key, en)),
     gallery,
     skills,
     courses: training,

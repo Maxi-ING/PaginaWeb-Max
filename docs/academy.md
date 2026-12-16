@@ -6,7 +6,7 @@ La [revisión conjunta de diciembre](auditoria.md) actualiza el diagnóstico y l
 
 ## Contenido publicado
 
-La primera edición reúne 55 lecturas en español e inglés. Hay 15 básicas, 25 intermedias y 15 avanzadas. Los niveles miden la dificultad del contenido. Las competencias personales se documentan por separado en el portafolio.
+Academy reúne 60 lecturas en español e inglés. Hay 17 básicas, 27 intermedias y 16 avanzadas. Los niveles miden la dificultad del contenido. Las competencias personales se documentan por separado en el portafolio.
 
 | Área | Lecturas | Aplicaciones |
 | --- | ---: | --- |
@@ -21,9 +21,11 @@ La primera edición reúne 55 lecturas en español e inglés. Hay 15 básicas, 2
 | Calidad y gobierno | 3 | Faltantes, linaje y responsabilidades |
 | Ingeniería | 3 | Roles, ETL, ELT y almacenamiento |
 | Plataformas | 4 | Spark, Databricks, Snowflake y Fabric |
+| Apps y automatización | 2 | Registrar incidencias con Power Apps y gestionar aprobaciones con Power Automate |
+| IA para analistas | 3 | Resumir resultados con modelos de lenguaje, diseñar instrucciones y revisar casos con agentes |
 | Ciencia de datos | 5 | Selección de modelos, alertas, clustering, sobreajuste y pronósticos |
 
-El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precaución de uso. El glosario organiza definiciones por título. El mapa conecta diez áreas con cinco perfiles que comparten fundamentos y admiten recorridos paralelos. Incluye Data Analyst, Business Intelligence Analyst, Business Analyst, Data Engineer y Data Scientist.
+El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precaución de uso. El glosario organiza definiciones por título. El [mapa](../content/academy/roadmap.mjs) organiza el aprendizaje en cuatro fases con objetivos y enlaces. Las bifurcaciones permiten elegir una herramienta. Debajo se conservan doce bloques temáticos y cinco perfiles. Incluye Data Analyst, Business Intelligence Analyst, Business Analyst, Data Engineer y Data Scientist.
 
 ## Arquitectura y mantenimiento
 
