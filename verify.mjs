@@ -1,12 +1,14 @@
+import { infoPages, photos } from './content/site-info.mjs';
 import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { toolGroups } from './content/tools.mjs';
 import { projects } from './content/projects.mjs';
 import { topics, courses, areas, levels } from './content/learning.mjs';
 
 const read = (path) => readFileSync('dist/' + path, 'utf8');
 const files = readdirSync('dist', { recursive: true }).filter((x) => x.endsWith('index.html'));
-assert.equal(files.length, 2 * (2 + projects.length + academyIds.length));
+assert.equal(files.length, 2 * (2 + projects.length + academyIds.length + Object.keys(infoPages).length));
 const sitemap = read('sitemap.xml');
 const routes = new Set();
 let links = 0;
@@ -17,6 +19,11 @@ for (const file of files) {
   assert.ok(html.includes(`<html lang="${lang}">`), file);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, file);
   assert.doesNotMatch(html, /undefined|\{\{|\bdata-en=|\bdata-label=/);
+  assert.doesNotMatch(html, /<select\b|data-filter|data-clear|data-more|[?&](area|level|problem|tools)=/, file);
+  if (html.includes('data-library')) {
+    assert.equal(html.match(/class="ac-item"/g).length, articles.length);
+    assert.equal(html.match(/type="search"/g).length, 1);
+  }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, 'Duplicate ID on ' + path);
   const url = html.match(/rel="canonical" href="([^"]+)"/)[1];
@@ -41,7 +48,18 @@ for (const file of files) {
   assert.ok(navigation.includes(switches[0]), file);
   assert.match(footer, lang === 'en' ? /Thank you for/ : /Gracias por/, file);
   assert.match(footer, /class="signature"/, file);
-  assert.deepEqual(targets(footer), [new URL('#arriba', url).href], file);
+  const notices = Object.values(infoPages).map((page) => home + page.paths[Number(lang === 'en')] + '/');
+  assert.deepEqual(targets(footer), ['#arriba', ...notices.filter((dest) => dest !== path)]
+    .map((dest) => new URL(dest, url).href), file);
+  assert.ok(footer.includes('© 2026 Max Huaman Tocto'), file);
+  if (path === home) {
+    assert.equal(header.match(/<nav[^>]*>([\s\S]+?)<\/nav>/)[1].match(/<a /g).length, 4);
+    assert.ok(html.indexOf('id="sobre-mi"') < html.indexOf('id="habilidades"'));
+    assert.equal(html.match(/class="photo"/g).length, photos.length);
+    for (const p of photos) assert.ok(html.includes(p.author) && html.includes('/assets/about/' + p.id + '.webp'));
+    assert.match(html, /href="#certificaciones"/);
+  }
+  if (path === notices[1]) for (const p of photos) assert.ok(html.includes(p.url));
   if (path === home || path === brief) {
     const contact = html.match(/<div class="social" id="contacto"[\s\S]*?id="notice"/)?.[0];
     assert.ok(contact, file);
@@ -75,7 +93,31 @@ for (const file of files) {
     }
   }
   if (path === '/' || path === '/en/') {
-    assert.equal(html.match(/<details /g).length, topics.length);
+    assert.equal(html.match(/<details /g).length, topics.length + courses.length);
+    const tools = toolGroups.flatMap(group => group.tools);
+    assert.equal(new Set(tools.map(([name]) => name)).size, tools.length);
+    const band = html.match(/<section class="tools"[\s\S]*?<\/section>/)[0];
+    assert.equal(band.match(/class="tool-row"/g).length, toolGroups.length);
+    assert.equal(band.match(/<li>/g).length, tools.length);
+    assert.doesNotMatch(band, /data-pause|data-expand|tool-track|<button/);
+    for (const { id, title, tools: entries } of toolGroups) {
+      assert.ok(entries.length && band.includes(`aria-labelledby="group-${id}"`));
+      assert.ok(band.includes(title[Number(lang === 'en')]));
+    }
+    const platforms = toolGroups.find(g => g.id === 'cloud').tools;
+    for (const key of ['Databricks', 'Apache Spark', 'Snowflake'])
+      assert.ok(platforms.some(([name]) => name === key));
+    for (const [name, symbol, color, used] of tools) {
+      assert.equal(typeof used, 'boolean');
+      const label = symbol === 'm' ? (lang === 'en' ? 'M language' : 'Lenguaje M') : name;
+      const marker = `href="/assets/tools.svg#${symbol}"/></svg>${label}`;
+      assert.ok(band.includes(marker), name);
+      assert.equal(band.split(marker)[1].split('</li>')[0].includes('#i-check'), used, name);
+      assert.match(color, /^[0-9a-f]{6}$/);
+    }
+    assert.equal(html.match(/type="search"/g).length, 1);
+    assert.equal(html.match(/class="issuer /g).length, new Set(courses.map(c => c.provider)).size);
+    for (const course of courses) assert.ok(ids.includes('curso-' + course.id));
     assert.equal(html.match(/class="project"/g).length, projects.length);
     for (const c of courses) assert.ok(html.includes(c.url));
   }

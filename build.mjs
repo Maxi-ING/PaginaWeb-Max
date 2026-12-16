@@ -1,9 +1,11 @@
+import { infoPages, photos, siteInfo } from './content/site-info.mjs';
 import { academyIds, academyPage, academyPath } from './academy.mjs';
 import { skillMap } from './content/academy/schema.mjs';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { compile } from 'sass';
 import { projects } from './content/projects.mjs';
-import { areas, courses, topics, levels } from './content/learning.mjs';
+import { toolBand, logoMark } from './content/tools.mjs';
+import { courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -27,6 +29,7 @@ const route = (id, en) => {
   const home = en ? '/en/' : '/';
   if (academyIds.includes(id)) return academyPath(id, en);
   if (id === 'home') return home;
+  if (infoPages[id]) return home + infoPages[id].paths[Number(en)] + '/';
   if (id === 'brief') return home + (en ? 'recruiter/' : 'reclutador/');
 
   return home + (en ? 'projects/' : 'proyectos/') + id + '/';
@@ -43,7 +46,8 @@ function render(en, id, project) {
   const view = t('Modo reclutador', 'Recruiter view');
   const portfolio = t('Portafolio', 'Portfolio');
   const ac = academyIds.includes(id) ? academyPage(id, en, { icon, escape, route }) : null;
-  const title = ac
+  const info = infoPages[id];
+  const title = info ? l(info.title) + ' | Max Huaman Tocto' : ac
     ? ac.title +
       (id === 'academy' ? ' · Data Analytics & BI' : ' | Academy') +
       ' | Max Huaman Tocto'
@@ -54,7 +58,11 @@ function render(en, id, project) {
           : t('Analista de Datos', 'Data Analyst')) + ' | Max Huaman Tocto';
   const headline = (p) =>
     p.id === 'etl' ? l(p.metric) + ' ' + l(p.label) : t('El ', '') + l(p.metric) + ' ' + l(p.label);
-  const description = ac
+  const description = info
+    ? (id === 'privacy'
+      ? t('Cómo se gestionan tus preferencias, búsquedas y mensajes en el portafolio y Academy.', 'How preferences, searches and messages are handled on this portfolio and Academy.')
+      : t('Fuentes, fotografías y licencias del portafolio de Max Huaman Tocto.', 'Sources, photographs and licenses for Max Huaman Tocto’s portfolio.'))
+    : ac
     ? ac.description
     : project
       ? headline(project)
@@ -74,7 +82,8 @@ function render(en, id, project) {
   const preview = ac ? 'academy' : project?.id || 'portfolio';
   const localized = en && ['ventas', 'clientes', 'etl'].includes(preview) ? '-en' : '';
   const previewAlt = ac ? 'Academy · Max Huaman Tocto' : project ? l(project.image.title) : 'Max Huaman Tocto · Data Analytics & BI';
-  const head = `${pageAssets}<title>${escape(title)}</title>
+  const font = id === 'home' ? '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>' : '';
+  const head = `${font}${pageAssets}<title>${escape(title)}</title>
  <meta name="description" content="${escape(description)}">
  <meta property="og:title" content="${escape(title)}">
  <meta property="og:description" content="${escape(description)}">
@@ -106,14 +115,30 @@ function render(en, id, project) {
     ['#resultados', 'Proyectos y formación', 'Projects and training'],
   ] : [
     [home + '#proyectos', 'Proyectos', 'Projects'],
+    [home + '#sobre-mi', 'Sobre mí', 'About'],
     [home + '#habilidades', 'Conocimientos', 'Skills'],
     [route('academy', en), 'Academy', 'Academy'],
-    [home + '#sobre-mi', 'Sobre mí', 'About'],
-    [home + '#certificaciones', 'Formación', 'Training'],
-    [home + '#contacto', 'Contacto', 'Contact'],
   ];
   const nav = list(links, ([href, es, english]) => `<a href="${href}">${t(es, english)}</a>`);
   const email = 'htmaximo3904@gmail.com';
+  const legal = `<div class="wrap legal">
+    <span>© 2026 Max Huaman Tocto · ${t('Contenido propio', 'Original content')}</span>
+    ${list(Object.entries(infoPages), ([key, page]) => key === id
+      ? `<span aria-current="page">${l(page.title)}</span>`
+      : `<a href="${route(key, en)}">${l(page.title)}</a>`)}
+  </div>`;
+  const album = `<figure class="album" role="group" aria-label="${t('Fotografías ilustrativas de tecnología', 'Illustrative technology photos')}">
+    <div class="photo-stage">${list(photos, (p, i) => `<div class="photo" ${i ? 'hidden' : ''}>
+      <img loading="lazy" decoding="async" src="/assets/about/${p.id}.webp" width="940" height="${i ? 627 : 670}" alt="${l(p.alt)}">
+    </div>`)}</div>
+    <div class="print-detail" aria-hidden="true"><img loading="lazy" src="/assets/about/${photos[1].id}.webp" alt="" width="940" height="627"></div>
+    <figcaption>
+      <button class="enhance" data-prev aria-label="${t('Foto anterior', 'Previous photo')}">${icon('chevron-left')}</button>
+      <span aria-live="polite" aria-atomic="true">${list(photos, (p, i) =>
+        `<span class="byline" ${i ? 'hidden' : ''}>${i + 1} / ${photos.length} · ${t('Foto de', 'Photo by')} ${p.author}</span>`)}</span>
+      <button class="enhance" data-next aria-label="${t('Foto siguiente', 'Next photo')}">${icon('chevron-right')}</button>
+    </figcaption>
+  </figure>`;
   const contact = `<div class="social" id="contacto" role="group" aria-label="${t('Contacto', 'Contact')}">
     <div class="email">
       <a href="mailto:${email}">${email}</a>
@@ -144,11 +169,6 @@ function render(en, id, project) {
       const p = projects.find((x) => x.id === key);
       return more(caseUrl(p), l(p.title));
     });
-  const menu = (name, label, items) =>
-    `<label>${label}<select name="${name}"><option value="">${t('Todo', 'All')}</option>${list(Object.entries(items), ([key, value]) => `<option value="${key}">${l(value)}</option>`)}</select></label>`;
-  const filters = (controls) =>
-    `<div class="filters enhance">${controls}<output aria-live="polite"></output></div>`;
-  const empty = `<div class="empty" hidden><p>${t('No hay coincidencias con esos filtros.', 'No items match those filters.')}</p><button class="reset text-link">${t('Ver todo', 'Clear filters')} ${icon('arrow-up-right')}</button></div>`;
   const heading = (txt) => `<h2>${txt}<em>.</em></h2>`;
   const imageUrl = (p) => '/assets/projects/' + p.id + '.webp';
   const poster = (p, priority = false) =>
@@ -170,25 +190,27 @@ function render(en, id, project) {
     projects,
     (p, i) => `<button aria-label="${l(p.title)}" aria-pressed="${!i}"></button>`,
   );
-  const gallery = `<section class="wrap section" id="proyectos" data-filter>
+  const gallery = `<section class="wrap section" id="proyectos">
  <div class="section-top">${heading(t('Proyectos destacados', 'Featured projects'))}${more('https://github.com/Maxi-ING?tab=repositories', t('Ver todo en GitHub', 'All repositories'))}</div>
- ${filters(menu('area', t('Área', 'Area'), { bi: areas.bi, quality: areas.quality, analysis: areas.analysis }))}
- <div class="grid">${list(
+ <div class="project-list">${list(
    projects,
-   (p) => `<article class="project" data-entry data-area="${p.area}">
- <a href="${caseUrl(p)}"><div class="poster">${delayed(p)}</div>
- <div class="caption"><div><p class="stack">${l(areas[p.area])} · ${p.stack}</p><h3>${l(p.title)}</h3></div>${icon('arrow-up-right')}</div>
- <p>${headline(p)}</p></a></article>`,
- )}</div>${empty}</section>`;
-  const skills = `<section class="wrap section" id="habilidades" data-filter>
- ${heading(t('Tecnologías y conocimientos', 'Technology and skills'))}
+   (p) => `<article class="project" data-case="${p.id}">
+ <a href="${caseUrl(p)}">
+ <div><h3>${l(p.title)}</h3><p class="stack">${p.stack}</p></div>
+ <div class="poster" aria-hidden="true">${delayed(p)}</div>
+ <p class="finding"><strong>${l(p.metric)}</strong> ${l(p.label)}</p>${icon('arrow-up-right')}
+ </a></article>`,
+ )}</div></section>`;
+  const skills = `<section class="wrap section" id="habilidades">
+ <div class="section-top">${heading(t('Tecnologías y conocimientos', 'Technology and skills'))}
+ <a class="text-link" href="#certificaciones">${t('Formación y certificados', 'Courses and credentials')} ${icon('arrow-down')}</a></div>
  <p class="lead">${t('Explora lo que aplico, lo que estudié y hacia dónde quiero crecer. Abre cada tema para ver un ejemplo.', 'Explore what I use, what I studied and what I plan to learn. Open a topic for an example.')}</p>
- ${filters(menu('area', t('Área', 'Area'), areas) + menu('level', t('Experiencia', 'Experience'), levels) + `<label>${t('Buscar', 'Search')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>`)}
+ <label class="skill-search enhance">${t('Buscar en conocimientos', 'Search skills')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>
  <div class="topics">${list(
    topics,
    (
      x,
-   ) => `<details id="tema-${x.id}" data-entry data-area="${x.areas.join(' ')}" data-level="${x.level}">
+   ) => `<details id="tema-${x.id}" data-level="${x.level}">
  <summary>${icon(x.icon)}<span><small>${l(levels[x.level])}</small>${l(x.title)}</span>${icon('chevron-down')}</summary>
  <div class="inside"><p>${l(x.detail)}</p><div class="refs">${skillMap[x.id] ? more(academyPath('read-' + skillMap[x.id], en), t('Leer en Academy', 'Read in Academy')) : ''}${related(x.cases)}${list(
    x.certs,
@@ -197,17 +219,21 @@ function render(en, id, project) {
      return more('#curso-' + key, course.provider + ' · ' + l(course.title));
    },
  )}</div></div></details>`,
- )}</div>${empty}</section>`;
+ )}</div><p class="empty" hidden>${t('Sin resultados. Prueba otra palabra.', 'No results. Try a different word.')}</p></section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
- <p class="lead">${t('Abre la credencial original para verificar el curso y su emisor.', 'Open the original credential to verify the course and issuer.')}</p>
- <div class="records">${list(
-   courses,
-   (c) => `<article id="curso-${c.id}">
- <small>${icon('award')} ${c.provider} · ${c.id === 'cisco' ? t('Insignia de curso', 'Course badge') : t('Certificado de finalización', 'Completion certificate')}</small>
- <h3>${l(c.title)}</h3><p>${l(c.detail)}</p>
- <div class="refs">${related(c.cases)}</div>${more(c.url, t('Ver credencial', 'View credential'))}</article>`,
- )}</div></section>`;
+ <p class="lead">${t('Abre un curso para ver qué aprendí y en qué proyectos lo apliqué.', 'Open a course to see what I learned and where I applied it.')}</p>
+ ${list(Object.entries(Object.groupBy(courses, (c) => c.provider)), ([provider, items]) => {
+   const brand = { 'Cisco Networking Academy': 'cisco', Udemy: 'udemy' }[provider];
+   return `<section class="issuer ${brand || 'other'}">
+   <h3>${brand ? logoMark(brand) : icon('award')}${provider}</h3>
+   <div>${list(items, (c) => `<div class="credential">
+   <details id="curso-${c.id}">
+   <summary>${l(c.title)}${icon('chevron-down')}</summary>
+   <div class="course-body"><p>${l(c.detail)}</p><div class="refs">${related(c.cases)}</div></div>
+   </details><a class="text-link" href="${c.url}">${c.id === 'cisco' ? t('Ver insignia', 'View badge') : t('Ver certificado', 'View certificate')}<span class="sr"> · ${l(c.title)}</span>${icon('arrow-up-right')}</a>
+   </div>`)}</div></section>`;
+ })}</section>`;
   const profile = `<section class="wrap section short"><p class="eyebrow">${view} · Lima, ${t('Perú', 'Peru')}</p>
  <h1>Max Huaman Tocto<span>${t('Analista de Datos', 'Data Analyst')} · BI</span></h1>
  <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
@@ -259,6 +285,8 @@ function render(en, id, project) {
   }
   const parts = {
     head,
+    album,
+    legal,
     brand,
     contact,
     thanks,
@@ -268,6 +296,7 @@ function render(en, id, project) {
     action,
     slides,
     dots,
+    tools: toolBand(t),
     gallery,
     skills,
     courses: training,
@@ -276,7 +305,7 @@ function render(en, id, project) {
   if (id !== 'home')
     html = html.replace(
       /<!-- home -->[\s\S]+?<!-- end-home -->/,
-      () => ac?.body || (project ? report(project) : profile),
+      () => info ? siteInfo(id, t, email) : ac?.body || (project ? report(project) : profile),
     );
   html = html
     .replace(/\{\{(\w+)\}\}/g, (_, key) => parts[key])
@@ -303,6 +332,7 @@ function render(en, id, project) {
 for (const en of [false, true]) {
   render(en, 'home');
   render(en, 'brief');
+  for (const id of Object.keys(infoPages)) render(en, id);
   for (const id of academyIds) render(en, id);
   for (const p of projects) render(en, p.id, p);
 }

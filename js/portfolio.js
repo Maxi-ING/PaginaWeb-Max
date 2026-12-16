@@ -17,54 +17,75 @@ if ('IntersectionObserver' in window) {
   all('.poster').forEach((poster) => observer.observe(poster));
 } else all('.poster').forEach(loadPoster);
 
-// La navegación es manual para que el lector pueda examinar cada gráfico.
-const slides = all('.slide');
-const dots = all('.dots button');
-const stage = $('.stage');
-if (stage) {
+// Ambos carruseles son manuales. Cada uno limita eventos y estado a su contenedor.
+function carousel(box, items, stage, previous, next, onChange) {
   let index = 0;
-  function showSlide(next) {
-    index = (next + slides.length) % slides.length;
-    loadPoster(slides[index]);
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== index;
-      slide.classList.toggle('changed', i === index);
-      dots[i].setAttribute('aria-pressed', String(i === index));
+  function show(value) {
+    index = (value + items.length) % items.length;
+    loadPoster(items[index]);
+    items.forEach((item, i) => {
+      item.hidden = i !== index;
+      item.classList.toggle('changed', i === index);
     });
-    $('.controls .sr').textContent = dots[index].getAttribute('aria-label');
+    onChange(index);
   }
-  $('#prev').addEventListener('click', () => showSlide(index - 1));
-  $('#next').addEventListener('click', () => showSlide(index + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
-  $('.showcase').addEventListener('keydown', (event) => {
+  previous.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  const dots = [...box.querySelectorAll('.dots button')];
+  dots.forEach((dot, i) => dot.onclick = () => show(i));
+  box.addEventListener('keydown', (event) => {
     if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
     event.preventDefault();
-    showSlide(index + (event.key === 'ArrowRight' ? 1 : -1));
-    dots[index].focus({ preventScroll: true });
+    show(index + (event.key === 'ArrowRight' ? 1 : -1));
+    dots[index]?.focus({ preventScroll: true });
   });
   let start, swiped = false;
   stage.addEventListener('click', (event) => {
     if (swiped && event.detail) event.preventDefault();
     swiped = false;
   });
-  stage.addEventListener('pointerdown', (e) => {
+  stage.addEventListener('pointerdown', (event) => {
     swiped = false;
-    if (e.pointerType === 'touch') start = [e.clientX, e.clientY];
+    if (event.isPrimary && event.pointerType === 'touch') {
+      start = [event.clientX, event.clientY];
+      // No capturar el toque de un enlace, para conservar el clic al tocarlo.
+      if (!event.target.closest('a')) stage.setPointerCapture(event.pointerId);
+    }
   });
-  stage.addEventListener('pointercancel', () => {
-    start = null;
-  });
-  stage.addEventListener('pointerup', (e) => {
-    if (!start) return;
-    const dx = e.clientX - start[0],
-      dy = e.clientY - start[1];
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('pointerup', (event) => {
+    if (!start || !event.isPrimary) return;
+    const dx = event.clientX - start[0], dy = event.clientY - start[1];
     start = null;
     if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) {
       swiped = true;
-      showSlide(index + (dx < 0 ? 1 : -1));
+      show(index + (dx < 0 ? 1 : -1));
     }
   });
 }
+const dots = all('.dots button');
+carousel($('.showcase'), all('.slide'), $('.stage'), $('#prev'), $('#next'), (index) => {
+  dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
+  $('.controls .sr').textContent = dots[index].getAttribute('aria-label');
+});
+const photos = all('.photo');
+carousel($('.album'), photos, $('.photo-stage'), $('[data-prev]'), $('[data-next]'), (index) => {
+  all('.byline').forEach((label, i) => label.hidden = i !== index);
+  $('.print-detail img').src = photos[(index + 1) % photos.length].querySelector('img').src;
+});
+
+// La página siempre es legible sin JS y sin esperar al observador.
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const visible = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      visible.unobserve(entry.target);
+    }
+  }, { threshold: 0.06 });
+  all('.section-top, .story-copy, .album, #certificaciones > h2').forEach(el => visible.observe(el));
+}
+
 // El fondo se actualiza al cambiar de tema o de tamaño.
 const canvas = $('canvas');
 function drawWave() {
@@ -109,39 +130,26 @@ const simplify = (value) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
-for (const panel of all('[data-filter]')) {
-  const controls = [...panel.querySelectorAll('select')];
-  const entries = [...panel.querySelectorAll('[data-entry]')];
-  const search = panel.querySelector('input');
-  const count = panel.querySelector('output');
-  function apply() {
-    const query = simplify(search?.value || '');
-    let n = 0;
-    for (const entry of entries) {
-      entry.hidden =
-        (query && !simplify(entry.textContent).includes(query)) ||
-        controls.some((c) => c.value && !entry.dataset[c.name].split(' ').includes(c.value));
-      if (!entry.hidden) n++;
-    }
-    count.textContent =
-      (root.lang === 'es' ? 'Resultados' : 'Results') + ' · ' + n + ' / ' + entries.length;
-    panel.querySelector('.empty').hidden = n > 0;
+const skillSearch = $('#habilidades input');
+const topics = all('.topics details');
+function searchSkills() {
+  const words = simplify(skillSearch.value).split(/\s+/);
+  for (const topic of topics) {
+    const terms = simplify(topic.textContent);
+    topic.hidden = !words.every((word) => terms.includes(word));
   }
-  panel.addEventListener('change', apply);
-  search?.addEventListener('input', apply);
-  addEventListener('pageshow', apply);
-  panel.querySelector('.reset').onclick = () => {
-    controls.forEach((c) => (c.value = ''));
-    if (search) search.value = '';
-    apply();
-    controls[0].focus();
-  };
-  apply();
+  $('#habilidades .empty').hidden = topics.some((topic) => !topic.hidden);
 }
+skillSearch.addEventListener('input', searchSkills);
+addEventListener('pageshow', searchSkills);
+
 function revealTopic() {
   const topic = document.getElementById(location.hash.slice(1));
   if (!topic?.matches('details')) return;
-  if (topic.hidden) topic.closest('[data-filter]').querySelector('.reset').click();
+  if (topic.hidden) {
+    skillSearch.value = '';
+    searchSkills();
+  }
   topic.open = true;
   topic.scrollIntoView({ block: 'start' });
 }

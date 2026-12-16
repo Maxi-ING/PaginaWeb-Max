@@ -45,8 +45,8 @@ export function academyPage(id, en, { icon, escape, route }) {
       'Explore data analytics and business intelligence through examples, queries and business decisions.',
     ),
     biblioteca: t(
-      'Busca por concepto o combina filtros para resolver una pregunta de negocio.',
-      'Search by concept or combine filters to answer a business question.',
+      'Busca un concepto, una herramienta o una pregunta de negocio.',
+      'Search for a concept, tool or business question.',
     ),
     roadmap: t(
       'Elige un perfil o recorre las áreas en paralelo. Todos comparten criterios de calidad, lectura de datos y comunicación.',
@@ -97,29 +97,23 @@ export function academyPage(id, en, { icon, escape, route }) {
     <section class="ac-section"><h2>${t('De la pregunta al caso', 'From question to case')}</h2><div class="ac-grid">${many(
       [
         ['ventas', 'ventas', '¿Por qué cambia el ticket?|Why does order value change?'],
-        ['clientes', 'clientes', '¿Quién vuelve a comprar?|Who buys again?'],
-        ['calidad', 'etl', '¿Qué ventas entran al reporte?|Which sales belong in the report?'],
+        ['rfm', 'clientes', '¿Quién vuelve a comprar?|Who buys again?'],
+        ['power-query', 'etl', '¿Qué ventas entran al reporte?|Which sales belong in the report?'],
       ],
-      ([problem, key, q]) =>
-        `<div class="ac-tile"><h3>${tr(q)}</h3>${link(url('biblioteca') + '?problem=' + problem, t('Consultar artículos', 'Browse articles'))}${link(route(key, en), l(projects.find((p) => p.id === key).title))}</div>`,
+      ([topic, key, q]) =>
+        `<div class="ac-tile"><h3>${tr(q)}</h3>${link(read(topic), t('Leer la técnica', 'Read the method'))}${link(route(key, en), l(projects.find((p) => p.id === key).title))}</div>`,
     )}</div></section>
     <p class="ac-note">${t('Los niveles indican la dificultad de lectura. Consulta la experiencia y formación de Max en el portafolio.', 'Levels describe reading difficulty. See the portfolio for Max’s experience and training.')}</p>`;
   }
   function library() {
-    const select = (key, label, entries) =>
-      `<label>${label}<select name="${key}"><option value="">${t('Todo', 'All')}</option>${many(entries, ([k, v]) => `<option value="${k}">${v}</option>`)}</select></label>`;
-    const options = (obj) => Object.entries(obj).map(([k, v]) => [k, l(v)]);
     const indicatorTerms = (area) => indicators
       .filter(([key]) => key === area)
       .flatMap(([, term]) => ['KPI', 'KPIs', 'indicador', 'indicadores', 'metrics', ...term]);
-    const tech = [...new Set(articles.flatMap((a) => a.tools))].sort().map((k) => [k, name(k)]);
     return `<div data-library>${search(t('Buscar un tema o KPI', 'Search a topic or KPI'))}
-    <details class="ac-filter-box enhance" open><summary>${t('Filtros', 'Filters')} <span data-active></span>${icon('chevron-down')}</summary><div class="ac-options">${select('area', t('Área', 'Area'), options(categories))}${select('tools', t('Tecnología', 'Technology'), tech)}${select('level', t('Nivel', 'Level'), options(levels))}${select('problem', t('Problema de negocio', 'Business problem'), options(problems))}</div></details>
-    <div class="ac-row enhance"><output aria-live="polite"></output><button data-clear>${t('Limpiar filtros', 'Clear filters')}</button></div>
     <div class="ac-kpi-link">${link(url('kpis'), t('Consultar los ' + indicators.length + ' indicadores (KPIs)', 'Browse all ' + indicators.length + ' KPIs'))}</div>
-    <p hidden data-none>${t('Sin resultados. Prueba otro término o quita un filtro.', 'No results. Try another term or remove a filter.')}</p>
-    ${many(articles, (a) => `<a class="ac-item" href="${read(a.id)}" data-area="${a.area}" data-level="${a.level}" data-tools="${a.tools.join(' ')}" data-problem="${a.problem}" data-terms="${escape([a.id, ...a.title, ...indicatorTerms(a.id), ...a.tools.map(name), l(problems[a.problem]), ...a.steps.map(l), l(a.example), l(a.caution), ...(a.code || [])].join(' ').replaceAll('\n', ' '))}"><div>${meta(a)}<h2>${l(a.title)}</h2><p>${l(a.intro)}</p></div>${icon('chevron-right')}</a>`)}
-    <button class="button enhance" data-more>${t('Mostrar más', 'Show more')}</button></div>`;
+    <p hidden data-none>${t('Sin resultados. Prueba otro término.', 'No results. Try another term.')}</p>
+    ${many(articles, (a) => `<a class="ac-item" href="${read(a.id)}" data-terms="${escape([a.id, ...a.title, ...indicatorTerms(a.id), ...a.tools.map(name), l(problems[a.problem]), ...a.steps.map(l), l(a.example), l(a.caution), ...(a.code || [])].join(' ').replaceAll('\n', ' '))}"><div>${meta(a)}<h2>${l(a.title)}</h2><p>${l(a.intro)}</p></div>${icon('chevron-right')}</a>`)}
+</div>`;
   }
   function roadmap() {
     return `<section class="ac-section"><h2>${t('Base común', 'Shared foundation')}</h2><p>${t('Empieza por estos cinco temas. Después elige un perfil y sigue sus lecturas en orden para resolver el reto propuesto.', 'Start with these five topics. Then choose a role and follow its readings in order to tackle the suggested task.')}</p><div class="ac-links">${links('roles consultas dispersion faltantes narrativa')}</div>
@@ -203,7 +197,7 @@ export function academyPage(id, en, { icon, escape, route }) {
           ? lesson(article)
           : header +
             (group.length
-              ? `<div class="ac-links">${link(url('biblioteca') + '?area=' + id, t('Filtrar en biblioteca', 'Filter in library'))}${id === 'negocio' ? link(url('kpis'), l(pages.kpis)) : ''}</div>` +
+              ? (id === 'negocio' ? `<div class="ac-links">${link(url('kpis'), l(pages.kpis))}</div>` : '') +
                 tiles(group.map((a) => a.id))
               : `<p class="ac-intro">${intro[id]}</p>` + views[id]()));
   return {

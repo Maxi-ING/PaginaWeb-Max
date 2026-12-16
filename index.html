@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1c242b" />
+    <meta name="theme-color" content="#15232d" />
     <link rel="icon" href="/assets/max.svg" />
     <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/js/theme.js"></script>
@@ -112,39 +112,14 @@
           </div>
         </div>
       </section>
-      <div class="tools">
-        <ul class="wrap">
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-database" /></svg>SQL
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-powerbi" /></svg>Power BI
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-python" /></svg>Python
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-excel" /></svg>Excel
-          </li>
-        </ul>
-      </div>
+      {{tools}}
       {{gallery}}
-      {{skills}}
-      <section id="sobre-mi" class="wrap section grid">
-        <div>
-          <h2><span data-en="About me">Sobre mí</span><em>.</em></h2>
-          <p
-            data-en="I’m Max Huaman Tocto. Since 2023 I’ve been studying at Universidad Tecnológica del Perú, focusing on data analytics and business intelligence."
-          >
-            Soy Max Huaman Tocto. Desde 2023 estudio en la Universidad Tecnológica del Perú y me enfoco en análisis de datos e inteligencia de negocios.
-          </p>
-          <p
-            data-en="I like to start with a specific question. If one store outsells another, does it receive more orders or sell higher-value products? My projects show how I check each answer and what I would investigate next."
-          >
-            Me gusta partir de una pregunta concreta. Si una tienda vende más que otra, ¿recibe más pedidos
-            o vende productos de mayor valor? En mis proyectos explico cómo compruebo cada respuesta y qué
-            revisaría después.
-          </p>
+      <section id="sobre-mi" class="wrap section story" aria-labelledby="bio">
+        <div class="story-copy">
+          <h2 id="bio"><span data-en="About me">Sobre mí</span><em>.</em></h2>
+          <p class="story-point" data-en="I explain what drives sales and what to check next.">Explico qué impulsa las ventas y qué conviene revisar después.</p>
+          <p data-en="I’m Max Huaman Tocto. I’ve been studying Systems and Computer Engineering at Universidad Tecnológica del Perú since 2023. I check the records, compare results and explain what could change a decision.">Soy Max Huaman Tocto. Desde 2023 estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Valido los registros, comparo resultados y explico qué podría cambiar una decisión.</p>
+          <p data-en="Why did Singapore outsell Sydney in NexaMart? In this simulated case, each store had 37 sports purchases. I found the difference in order values and returns. Before changing the range, I’d compare the models sold and units per order.">¿Por qué vendió más Singapur que Sídney en NexaMart? En este caso simulado, ambas tiendas tuvieron 37 compras deportivas. La diferencia estuvo en el importe por compra y las devoluciones. Antes de cambiar el surtido, compararía los modelos vendidos y las unidades por pedido.</p>
           <a
             href="https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862"
             class="text-link"
@@ -153,12 +128,9 @@
             ><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg
           ></a>
         </div>
-        <div class="about-plan">
-          <h3 data-en="How I work">Cómo trabajo</h3>
-          <p data-en="I check the source, look for missing values and compare my calculations with the original records. I document what can be concluded and which decisions still need a test.">Reviso la fuente, busco datos faltantes y contrasto mis cálculos con los registros originales. Documento qué se puede concluir y qué decisiones necesitan una prueba.</p>
-          <p data-en="My next step in data science is to test how well a model estimates demand using months it has never seen.">Mi siguiente paso en ciencia de datos es evaluar qué tan bien un modelo estima la demanda en meses que nunca ha visto.</p>
-        </div>
+        {{album}}
       </section>
+      {{skills}}
       {{courses}}
       <!-- end-home -->
     </main>
@@ -180,6 +152,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
         </a>
       </div>
+      {{legal}}
     </footer>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>

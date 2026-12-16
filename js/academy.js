@@ -3,15 +3,14 @@
   const input = document.querySelector('.ac-search input');
   const start = document.querySelector('[data-start]');
   const panel = document.querySelector('[data-library]');
-  // Recupera solo la consulta de la biblioteca local y conserva la ruta generada.
+  // El texto solo se añade al fragmento de la ruta local generada para el idioma actual.
+  const fragment = () => new URLSearchParams(location.hash.slice(1));
   const back = document.querySelector('[data-return]');
-  if (back && document.referrer) {
-    const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === back.pathname && from.search) {
-      back.hidden = false;
-      back.search = from.search;
-      back.textContent = es ? 'Volver a resultados' : 'Back to results';
-    }
+  const query = fragment().get('q');
+  if (back && query) {
+    back.hidden = false;
+    back.hash = new URLSearchParams({ q: query });
+    back.textContent = es ? 'Volver a resultados' : 'Back to results';
   }
   if (input)
     document.addEventListener('keydown', (e) => {
@@ -20,7 +19,7 @@
         !e.ctrlKey &&
         !e.metaKey &&
         !e.altKey &&
-        !e.target.closest('input,select,textarea')
+        !e.target.closest('input,textarea')
       ) {
         e.preventDefault();
         input.focus();
@@ -29,7 +28,7 @@
   if (start) {
     const go = () =>
       location.assign(
-        start.dataset.start + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : ''),
+        start.dataset.start + (input.value.trim() ? '#' + new URLSearchParams({ q: input.value.trim() }) : ''),
       );
     start.querySelector('button').onclick = go;
     input.addEventListener('keydown', (e) => {
@@ -37,13 +36,6 @@
     });
   }
   if (panel) {
-    const controls = [...panel.querySelectorAll('input,select')];
-    const filters = panel.querySelector('.ac-filter-box');
-    const active = panel.querySelector('[data-active]');
-    const narrow = matchMedia('(max-width: 610px)');
-    const adapt = () => { filters.open = !narrow.matches; };
-    adapt();
-    narrow.addEventListener('change', adapt);
     const entries = [...panel.querySelectorAll('.ac-item')];
     const normalize = (s) =>
       s
@@ -52,58 +44,27 @@
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[-_]/g, ' ');
     const terms = entries.map((el) => normalize(el.textContent + ' ' + el.dataset.terms));
-    const more = panel.querySelector('[data-more]');
-    const status = panel.querySelector('output');
-    const batch = 9;
-    let limit = batch;
-    function update(push = true) {
+    function search() {
       const words = normalize(input.value.trim()).split(/\s+/);
-      const selected = controls.slice(1).filter((c) => c.value);
-      active.textContent = selected.length ? '(' + selected.length + ')' : '';
-      let matches = 0;
       entries.forEach((entry, i) => {
-        const match =
-          words.every((w) => terms[i].includes(w)) &&
-          selected.every((c) => entry.dataset[c.name].split(' ').includes(c.value));
-        entry.hidden = !match || ++matches > limit;
+        entry.hidden = !words.every((word) => terms[i].includes(word));
       });
-      more.hidden = matches <= limit;
-      status.textContent =
-        (es ? 'Resultados' : 'Results') + ' · ' + Math.min(limit, matches) + ' / ' + matches;
-      panel.querySelector('[data-none]').hidden = matches > 0;
-      if (push) {
-        const url = new URL(location.href);
-        for (const c of controls)
-          c.value ? url.searchParams.set(c.name, c.value) : url.searchParams.delete(c.name);
-        if (limit > batch) url.searchParams.set('n', limit);
-        else url.searchParams.delete('n');
-        history.replaceState(null, '', url);
-      }
+      panel.querySelector('[data-none]').hidden = entries.some((entry) => !entry.hidden);
+
+      const url = new URL(location.href);
+      for (const key of ['q', 'n', 'area', 'level', 'tools', 'problem']) url.searchParams.delete(key);
+      url.hash = input.value ? new URLSearchParams({ q: input.value }) : '';
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      for (const entry of entries) entry.hash = url.hash;
     }
-    const params = new URLSearchParams(location.search);
-    for (const c of controls) {
-      c.value = params.get(c.name) || '';
-      if (c.tagName === 'SELECT' && c.selectedIndex < 0) c.selectedIndex = 0;
+    function restore() {
+      input.value = fragment().get('q') ?? new URLSearchParams(location.search).get('q') ?? '';
+      search();
     }
-    limit = Math.min(entries.length, Math.max(batch, Math.floor(Number(params.get('n'))) || 0));
-    panel.addEventListener('input', () => {
-      limit = batch;
-      update();
-    });
-    panel.querySelector('[data-clear]').onclick = () => {
-      for (const c of controls) c.value = '';
-      limit = batch;
-      update();
-      input.focus();
-    };
-    more.onclick = () => {
-      const count = limit;
-      limit = Math.min(limit + batch, entries.length);
-      update();
-      entries.filter((e) => !e.hidden)[count]?.focus();
-    };
-    update(false);
-    addEventListener('pageshow', () => update(false));
+    input.addEventListener('input', search);
+    addEventListener('hashchange', restore);
+    addEventListener('pageshow', restore);
+    restore();
   }
   for (const btn of document.querySelectorAll('[data-copy]')) {
     let timer;

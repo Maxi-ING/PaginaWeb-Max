@@ -1,0 +1,260 @@
+// Directorio estático. Los iconos distinguen las tareas y el texto identifica cada tecnología.
+.tools {
+  padding-block: clamp(32px, 4vw, 64px);
+  background: color-mix(in srgb, var(--surface) 48%, var(--bg));
+  border-block: 1px solid var(--line);
+
+  .tool-heading, .tool-heading p, h3, ul, li {
+    display: flex;
+    align-items: center;
+  }
+  .tool-heading {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 22px;
+    h2 {
+      font: 450 clamp(2.25rem, 3.3vw, 3rem)/1.14 Fraunces, Georgia, serif;
+      letter-spacing: -.045em;
+    }
+    p { font-size: .93rem; gap: 7px; }
+  }
+  .tool-row {
+    --tint: var(--accent);
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+    &[data-group='charts'], &[data-group='science'] { --tint: var(--lilac); }
+    &[data-group='model'], &[data-group='dev'] { --tint: var(--coral); }
+    &[data-group='cloud'], &[data-group='query'] { --tint: #73bfee; }
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 570;
+    line-height: 1.35;
+    letter-spacing: -.018em;
+    gap: 11px;
+    padding-block: 12px;
+
+    .icon {
+      width: 31px;
+      height: 31px;
+      border-radius: 7px;
+      padding: 6px;
+      color: var(--tint);
+      background: color-mix(in srgb, currentColor 13%, transparent);
+    }
+  }
+  ul {
+    border-left: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 7px 9px;
+    padding: 12px 0 12px clamp(16px, 2vw, 32px);
+  }
+  li {
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -.012em;
+    background: color-mix(in srgb, var(--tint) 9%, var(--bg));
+  }
+  .mark { width: 19px; height: 19px; flex: none; }
+  .checked { color: var(--accent); width: 15px; height: 15px; stroke-width: 2.7; }
+}
+:root:not([data-theme='light']) .tools .mark { filter: brightness(1.38) saturate(.88); }
+:root[data-theme='light'] .tools :is([data-group='cloud'], [data-group='query']) { --tint: #146a9d; }
+
+@media (min-width: 901px) and (max-width: 1239px) {
+  .tools {
+    .tool-row { grid-template-columns: 13.5rem minmax(0, 1fr); }
+    h3 { font-size: .96rem; gap: 8px; }
+    ul { gap: 7px; padding-left: 14px; }
+    li { font-size: .9rem; padding-inline: 8px; gap: 5px; }
+    .mark { width: 17px; height: 17px; }
+  }
+}
+@media (max-width: 900px) {
+  .tools {
+    .tool-row { grid-template-columns: 1fr; padding: 15px 0; gap: 10px; }
+    h3 { padding: 0; }
+    ul { border: none; padding: 0; gap: 7px; }
+    li { padding: 5px 8px; font-size: .9rem; gap: 6px; }
+    .mark { width: 17px; height: 17px; }
+  }
+}
+
+// Un único destino por fila. El hallazgo y su contexto permanecen visibles.
+.project-list {
+  margin-top: clamp(28px, 3vw, 50px);
+  border-top: 1px solid var(--border);
+}
+.project {
+  border-bottom: 1px solid var(--border);
+  --tone: var(--accent);
+  &[data-case='ventas'] { --tone: var(--lilac); }
+  &[data-case='etl'] { --tone: var(--coral); }
+  &[data-case='clientes'] { --tone: var(--status); }
+  a {
+    display: grid;
+    grid-template-columns: 1.18fr .82fr 1fr auto;
+    align-items: center;
+    gap: clamp(14px, 2vw, 32px);
+    padding-block: clamp(23px, 1.9vw, 32px);
+    position: relative;
+    isolation: isolate;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 -3%;
+      z-index: -1;
+      background: radial-gradient(ellipse at 44% 50%, color-mix(in srgb, var(--tone) 18%, transparent), transparent 69%);
+      opacity: 0;
+      transition: opacity .32s;
+    }
+  }
+  h3 {
+    font: 450 clamp(2rem, 3.23vw, 3.15rem)/1.04 Fraunces, Georgia, serif;
+    letter-spacing: -.036em;
+    text-wrap: balance;
+    transition: color .25s;
+  }
+  .stack {
+    margin-top: 12px;
+    font-size: .92rem;
+    font-weight: 500;
+  }
+  .finding {
+    font-size: clamp(1rem, 1.2vw, 1.14rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+    strong { color: var(--tone); font-weight: 680; white-space: nowrap; }
+  }
+  .icon {
+    width: 32px;
+    height: 32px;
+    color: var(--tone);
+  }
+  .poster {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: 0 10px 26px var(--shadow);
+    overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: contain; }
+  }
+  a:is(:hover, :focus-visible) {
+    &::before { opacity: 1; }
+    h3 { color: var(--tone); }
+    .icon { transform: translate(3px,-3px); }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+  .project {
+    .poster {
+      opacity: 0;
+      transform: translateY(9px) scale(.92);
+      transition: opacity .27s, transform .36s cubic-bezier(.2,.74,.3,1);
+    }
+    a:is(:hover, :focus-visible) .poster {
+      opacity: 1;
+      transform: scale(1.06) rotate(-2deg);
+    }
+  }
+}
+@media (max-width: 960px) {
+  .project {
+    a { grid-template-columns: 1fr 34% auto; }
+    .poster { grid-column: 2; grid-row: 1 / 3; }
+    .finding { grid-row: 2; }
+    .icon { grid-column: 3; grid-row: 1 / 3; }
+  }
+}
+@media (max-width: 620px) {
+  .project {
+    a { grid-template-columns: 1fr auto; gap: 15px; }
+    h3 { font-size: clamp(1.8rem, 7.5vw, 2.25rem); }
+    .icon { grid-column: 2; grid-row: 1; align-self: start; }
+    .stack { margin-top: 7px; }
+    .poster { grid-column: 1 / -1; grid-row: 3; }
+    .finding { grid-column: 1 / -1; }
+  }
+}
+.skill-search {
+  display: grid;
+  gap: 6px;
+  margin-block: 24px;
+  color: var(--muted);
+  font-size: .95rem;
+  input[type='search'] { width: min(100%, 27rem); font-size: 1rem; }
+}
+
+// Cada institución ocupa un bloque. Se puede verificar el certificado aun con el curso cerrado.
+.issuer {
+  --tone: var(--accent);
+  &.cisco { --tone: #69cfed; }
+  &.udemy { --tone: var(--lilac); }
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: clamp(22px, 3vw, 48px);
+  border-left: 3px solid var(--tone);
+  padding: 6px clamp(18px, 2.2vw, 34px);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--tone) 10%, transparent), transparent 72%);
+  h3 {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    align-self: start;
+    min-height: 86px;
+    font-size: 1.36rem;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .mark { width: 42px; height: 42px; color: var(--tone); flex: none; }
+  &.udemy .mark { width: 32px; height: 32px; }
+}
+:root[data-theme='light'] .issuer.cisco { --tone: #096c8e; }
+.credential {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 10rem;
+  gap: 28px;
+  + .credential { border-top: 1px solid var(--line); }
+  details { border: none; border-radius: 0; background: none; }
+  summary {
+    min-height: 86px;
+    padding: 18px 0;
+    border-radius: 0;
+    &:hover { color: var(--tone); }
+  }
+  summary .icon, > .text-link .icon:last-child, > .text-link { color: var(--tone); }
+  > .text-link {
+    margin: 21px 0;
+    min-height: 44px;
+    justify-self: end;
+    &:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+  .course-body { padding-bottom: 24px; font-size: 1rem; }
+}
+@media (max-width: 900px) {
+  .issuer {
+    grid-template-columns: 1fr;
+    gap: 0;
+    h3 { min-height: 72px; border-bottom: 1px solid var(--line); }
+  }
+}
+@media (max-width: 620px) {
+  .credential {
+    grid-template-columns: 1fr;
+    gap: 0;
+    summary { min-height: 60px; padding: 16px 0 8px; }
+    .course-body { padding: 6px 0; }
+    > .text-link { margin: 0 0 8px; justify-self: start; }
+  }
+}
