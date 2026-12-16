@@ -142,8 +142,8 @@ for (const project of projects) {
 assert.ok(read('404.html').includes('noindex'));
 console.log(routes.size, 'routes and', links, 'local references verified');
 
-import { phases } from './content/academy/roadmap.mjs';
-import { articles, byId, indicators, paths, stages } from './content/academy/index.mjs';
+import { phases, rows, steps, stepFor, review } from './content/academy/roadmap.mjs';
+import { articles, byId, indicators, paths } from './content/academy/index.mjs';
 import {
   categories,
   levels as difficulties,
@@ -156,14 +156,45 @@ assert.equal(academyIds.length, new Set(academyIds).size);
 const bilingual = (pair) =>
   assert.ok(pair.length === 2 && pair.every((s) => s.trim()), String(pair));
 assert.equal(phases.length, 4);
+// Each reading, tool and case has one primary home. Branches are alternatives,
+// so a prerequisite must be earlier within the same step or in a shared row.
+const ordered = list => list.slice().sort();
+assert.deepEqual(ordered(steps.flatMap(s => s.readings)), ordered([...byId.keys()]));
+const catalog = toolGroups.flatMap(g => g.tools);
+assert.deepEqual(ordered(steps.flatMap(s => s.tools)), ordered(catalog.map(t => t[0])));
+assert.deepEqual(ordered(steps.map(s => s.project).filter(Boolean)), ordered(projects.map(p => p.id)));
+const rank = item => rows.findIndex(row => row.includes(item));
+assert.equal(rank(stepFor.get('power-apps')) + 1, rank(stepFor.get('power-automate')));
+for (const step of steps) {
+  for (const text of [step.goal, step.practice]) bilingual(text.split('|'));
+  for (const key of review[step.id] || []) {
+    assert.ok(stepFor.has(key) && rank(stepFor.get(key)) < rank(step), 'Review for ' + step.id);
+  }
+  for (const [i, id] of step.readings.entries()) {
+    const a = byId.get(id);
+    if (!a.level) continue;
+    const prev = stepFor.get(a.related[0]);
+    assert.ok(prev === step ? step.readings.indexOf(a.related[0]) < i :
+      rank(prev) < rank(step) && rows[rank(prev)].length === 1, 'Prerequisite for ' + id);
+  }
+}
 for (const [lang, prefix] of ['', 'en/'].entries()) {
   const page = read(prefix + 'academy/roadmap/index.html');
+  assert.equal(page.match(/class="road-node"/g).length, steps.length);
+  assert.equal(page.match(/class="road-guide"/g).length, steps.length);
   for (const phase of phases) {
     assert.ok(page.includes('id="' + phase.id + '"'));
-    assert.ok(phase.goal.split('|')[lang] && page.includes(phase.goal.split('|')[lang]));
-    for (const [key, , , goal, type] of phase.rows.flat()) {
-      assert.ok(goal.split('|')[lang] && page.includes(goal.split('|')[lang]));
-      assert.ok(type === 'case' ? projects.some(p => p.id === key) : byId.has(key), key);
+    assert.ok(page.includes(phase.goal.split('|')[lang]));
+    for (const item of phase.rows.flat()) {
+      const block = page.split('id="paso-' + item.id + '"')[1].split('</section>')[0];
+      assert.ok(page.includes('href="#paso-' + item.id + '"'));
+      assert.ok(block.includes(item.goal.split('|')[lang]) && block.includes(item.practice.split('|')[lang]));
+      for (const key of item.tools) assert.ok(block.includes(catalog.find(t => t[0] === key)[3][lang]), key);
+      for (const key of item.readings) {
+        const path = prefix + 'academy/' + byId.get(key).area + '/' + key + '/';
+        assert.ok(block.includes('href="/' + path + '"'), key);
+        assert.ok(read(path + 'index.html').includes('/roadmap/#paso-' + item.id + '"'), key);
+      }
     }
   }
   for (const id of ['power-apps', 'power-automate']) {
@@ -192,8 +223,14 @@ for (const a of articles) {
   }
 }
 for (const key of Object.values(skillMap)) assert.ok(byId.has(key), key);
-for (const row of [...paths, ...stages])
-  for (const key of row.at(-1).split(' ')) assert.ok(byId.has(key), key);
+for (const [role, , keys] of paths) {
+  const seen = new Set();
+  for (const key of keys.split(' ')) {
+    const article = byId.get(key);
+    assert.ok(article && (!article.level || seen.has(article.related[0])), role + ' · ' + key);
+    seen.add(key);
+  }
+}
 for (const [key, ...values] of indicators) {
   assert.equal(byId.get(key).area, 'negocio');
   assert.equal(values.length, 5);

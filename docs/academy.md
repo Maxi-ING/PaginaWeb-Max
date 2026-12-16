@@ -25,7 +25,20 @@ Academy reúne 60 lecturas en español e inglés. Hay 17 básicas, 27 intermedia
 | IA para analistas | 3 | Resumir resultados con modelos de lenguaje, diseñar instrucciones y revisar casos con agentes |
 | Ciencia de datos | 5 | Selección de modelos, alertas, clustering, sobreajuste y pronósticos |
 
-El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precaución de uso. El glosario organiza definiciones por título. El [mapa](../content/academy/roadmap.mjs) organiza el aprendizaje en cuatro fases con objetivos y enlaces. Las bifurcaciones permiten elegir una herramienta. Debajo se conservan doce bloques temáticos y cinco perfiles. Incluye Data Analyst, Business Intelligence Analyst, Business Analyst, Data Engineer y Data Scientist.
+El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precaución de uso. El glosario organiza definiciones por título.
+
+## Ruta del analista
+
+El [mapa](https://paginaweb-max.vercel.app/academy/roadmap/) organiza las 60 lecturas y las 41 herramientas del portafolio en 20 pasos. Los pasos 10 y 18 ofrecen dos alternativas cada uno. Puedes avanzar por una de ellas y volver a la otra después. Cada opción muestra un objetivo, las lecturas en orden y una práctica para comprobar lo aprendido. Cuando corresponde, incluye las herramientas, los repasos, un proyecto o el catálogo de KPIs.
+
+| Fase | Pasos | Práctica |
+| --- | --- | --- |
+| Fundamentos | 01–05 | Define el indicador, valida los pedidos y reproduce el total de una hoja de cálculo con SQL. |
+| Análisis y BI | 06–10 | Explora datos con Python, elige un gráfico y construye el modelo. Practica con Power BI o Tableau. |
+| Proyectos | 11–15 | Analiza margen y retención. Registra diferencias de inventario en Power Apps, gestiona su revisión con Power Automate y comunica una recomendación. |
+| Especialización | 16–20 | Automatiza una carga y estudia la nube con Snowflake o Databricks. Para ciencia de datos o IA puedes ir directamente a los pasos 19 o 20 y revisar sus fundamentos. |
+
+Los enlaces a pasos usan fragmentos estables. Por ejemplo, [el paso de Power Apps](https://paginaweb-max.vercel.app/academy/roadmap/#paso-power-apps) lleva a inventario y a la captura de incidencias. La ficha siguiente usa el mismo registro. El umbral de cinco unidades pertenece al ejercicio. Cada lectura permite volver a su paso. El buscador local acepta temas y herramientas. Sin JavaScript se puede navegar desde el mapa y seguir los enlaces de cada paso. Las cinco rutas por perfil ofrecen selecciones más cortas.
 
 ## Arquitectura y mantenimiento
 
@@ -41,7 +54,7 @@ El portafolio enlaza lecturas desde 14 fichas de conocimientos. Academy devuelve
 2. Para una nueva área añade su clave a [schema.mjs](../content/academy/schema.mjs) con nombres ES y EN, icono de la plantilla y, cuando corresponda, identificadores de proyecto y curso existentes. Usa `section(clave)` para crear artículos.
 3. Toma [ventanas](../content/academy/sql.mjs) como ejemplo. Define una clave única, nivel 0, 1 o 2, tecnologías separadas por espacios, problema, fuentes y lecturas relacionadas. La primera relación de una lectura intermedia o avanzada sirve de requisito sugerido y debe conducir a un fundamento.
 4. Escribe título, definición, pasos, caso y precaución. Separa español e inglés con una barra vertical. Los nombres invariantes pueden compartirse. Los campos opcionales son `code`, `result`, `table`, `flow` y `bars`. En `code` especifica lenguaje, código y, si cambia, versión inglesa. Una tabla incluye tres encabezados y filas de tres celdas. El generador presupone contenido editorial de confianza.
-5. Registra nombre y URL HTTPS en [sources.mjs](../content/academy/sources.mjs). Actualiza `skillMap`, `paths`, `stages` o `indicators` según corresponda. El glosario, las categorías, la biblioteca y el sitemap se generan automáticamente.
+5. Registra nombre y URL HTTPS en [sources.mjs](../content/academy/sources.mjs). Asigna la lectura a un único paso en [roadmap.mjs](../content/academy/roadmap.mjs). Actualiza `skillMap`, `paths`, `review` o `indicators` según corresponda. En el mapa usa el nombre exacto de cada herramienta del directorio para compartir su objetivo e icono. Las pruebas comprueban cobertura, requisitos previos, enlaces de regreso y traducciones. El glosario, las categorías, la biblioteca y el sitemap se generan automáticamente.
 6. Sigue la [ejecución local](../README.md#ejecución-local) con Node 24. Ejecuta `npm ci`, `npm test` y `npm audit`. Comprueba la ruta en ambos idiomas, revisa fuentes y reproduce ejemplos. Edita las fuentes y vuelve a generar `dist`.
 7. Abre una rama desde `dev`, revisa el PR y su vista previa, integra a `dev` y publica mediante PR a `main`. [Vercel](../vercel.json) ejecuta `npm run build` y sirve `dist`. Comprueba `VERCEL_PROJECT_PRODUCTION_URL` o configura `SITE_URL` con el origen público HTTPS.
 

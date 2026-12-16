@@ -31,10 +31,10 @@ NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial p
 
 [Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
 
-Academy reúne 60 artículos en español e inglés. Puedes consultar una técnica, seguir una ruta profesional o comenzar con una pregunta de negocio. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
+El mapa de Academy organiza las 41 herramientas y los 60 artículos en 20 pasos con ejercicios. Puedes buscar un tema, seguir una de las cinco rutas profesionales o avanzar desde la primera pregunta de negocio hasta la especialización. Cada lectura te lleva de vuelta a su paso. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
 
 - Para empezar, abre [SQL de uso frecuente](https://paginaweb-max.vercel.app/academy/sql/frecuentes/) o [Cómo elegir un gráfico](https://paginaweb-max.vercel.app/academy/tableau/graficos/).
-- Para automatizar una revisión de inventario, empieza con [Power Apps](https://paginaweb-max.vercel.app/academy/automatizacion/power-apps/) y continúa con [Power Automate](https://paginaweb-max.vercel.app/academy/automatizacion/power-automate/).
+- Para automatizar una revisión de inventario, define primero qué cantidades comparar. En el [paso 13](https://paginaweb-max.vercel.app/academy/roadmap/#paso-power-apps) registra la diferencia con Power Apps. En el [paso 14](https://paginaweb-max.vercel.app/academy/roadmap/#paso-power-automate) usa Power Automate para enviarla a revisión.
 - Para practicar, reproduce el ranking de [funciones de ventana](https://paginaweb-max.vercel.app/academy/sql/ventanas/) y compara su resultado con la tabla. Consulta también la [guía SQL del autor](https://github.com/Maxi-ING/CodigoSQL-Indicaciones).
 - Para profundizar, explora [inteligencia temporal](https://paginaweb-max.vercel.app/academy/power-bi/tiempo/) o [sobreajuste y fuga de información](https://paginaweb-max.vercel.app/academy/ciencia/sobreajuste/).
 

@@ -6,45 +6,31 @@ import advanced from './advanced.mjs';
 import { pair } from './schema.mjs';
 export const articles = [...sql, ...tools, ...analysis, ...advanced, ...applied];
 export const byId = new Map(articles.map((a) => [a.id, a]));
-export const stages = [
-  ['Fundamentos de datos|Data fundamentals', 'Define la pregunta y revisa qué datos faltan.|Define the question and check for missing data.', 'roles faltantes'],
-  ['SQL y bases de datos|SQL and databases', 'Combina tablas y calcula resultados por grupo.|Join tables and calculate results by group.', 'consultas joins ventanas'],
-  ['Excel y estadística|Excel and statistics', 'Resume una muestra y mide su variabilidad.|Summarize a sample and measure its variability.', 'busquedas tablas-dinamicas dispersion muestreo'],
-  ['Python y exploración|Python and exploration', 'Examina distribuciones y detecta excepciones.|Inspect distributions and detect exceptions.', 'python pandas eda'],
-  ['Business Intelligence', 'Construye un panel con medidas coherentes.|Build a dashboard with consistent metrics.', 'estrella power-query medidas graficos'],
-  ['Análisis de negocio|Business analytics', 'Relaciona los indicadores con una decisión.|Connect metrics to a decision.', 'ventas clientes finanzas logistica'],
-  ['Calidad y comunicación|Quality and communication', 'Documenta el origen de las cifras y explica el hallazgo.|Trace the figures and explain the finding.', 'linaje gobierno narrativa minto'],
-  ['Ingeniería de datos|Data engineering', 'Construye un proceso de carga repetible.|Build a repeatable data pipeline.', 'etl api almacen'],
-  ['Tecnologías modernas|Modern platforms', 'Elige dónde almacenar y procesar datos a escala.|Choose where to store and process data at scale.', 'spark databricks snowflake fabric'],
-  ['Ciencia de datos|Data science', 'Evalúa modelos con datos reservados para pruebas.|Evaluate models on held-out data.', 'prediccion clasificacion clustering sobreajuste pronostico'],
-  ['Apps y automatización|Apps and automation', 'Registra un caso y coordina su revisión.|Record a case and route it for review.', 'power-apps power-automate'],
-  ['IA para analistas|AI for analysts', 'Contrasta el texto generado con la evidencia.|Check generated text against the evidence.', 'llm prompts agentes'],
-];
 export const paths = [
   [
     'Data Analyst',
     'Explica una variación comercial y comprueba si la mezcla de clientes cambió.|Explain a sales change and check whether customer mix shifted.',
-    'tablas-dinamicas ventanas pandas cohortes pareto',
+    'ventas busquedas tablas-dinamicas consultas joins ventanas python pandas eda clientes cohortes mece pareto',
   ],
   [
     'Business Intelligence Analyst',
     'Entrega un modelo reutilizable con medidas, permisos y fecha de corte.|Deliver a reusable model with measures, permissions and cutoff.',
-    'estrella power-query medidas tiempo rls',
+    'consultas joins estrella power-query medidas tiempo rls narrativa',
   ],
   [
     'Business Analyst',
     'Delimita un problema de proceso y recomienda una acción con impacto medible.|Scope a process issue and recommend an action with measurable impact.',
-    'mece causa finanzas escenarios minto power-apps power-automate',
+    'ventas busquedas dispersion mece pareto causa finanzas escenarios logistica power-apps power-automate minto',
   ],
   [
     'Data Engineer',
     'Diseña una carga repetible y demuestra que los totales se conservan.|Design a repeatable load and demonstrate that totals reconcile.',
-    'integridad etl api almacen spark databricks',
+    'faltantes linaje consultas integridad estrella python pandas api etl almacen spark databricks',
   ],
   [
     'Data Scientist',
     'Evalúa una predicción con datos separados y comunica su incertidumbre.|Evaluate a prediction on held-out data and communicate uncertainty.',
-    'python intervalo regresion prediccion sobreajuste pronostico',
+    'dispersion muestreo intervalo regresion python pandas eda prediccion clasificacion sobreajuste pronostico',
   ],
 ];
 export const indicators = [
