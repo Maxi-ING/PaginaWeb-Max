@@ -7,7 +7,8 @@
   const back = document.querySelector('[data-return]');
   if (back && document.referrer) {
     const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === back.pathname) {
+    if (from.origin === location.origin && from.pathname === back.pathname && from.search) {
+      back.hidden = false;
       back.search = from.search;
       back.textContent = es ? 'Volver a resultados' : 'Back to results';
     }

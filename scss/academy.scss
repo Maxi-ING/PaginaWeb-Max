@@ -299,8 +299,14 @@
     align-items: center;
     flex-wrap: wrap;
     a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 40px;
       color: var(--accent);
     }
+    a:hover { text-decoration: underline; }
+    [data-return]:not([hidden]) + a { border-left: 1px solid var(--line); padding-left: 12px; }
   }
   &-note {
     font-size: 0.93rem;
@@ -722,10 +728,5 @@
       padding: 9px 20px;
       color: var(--accent);
     }
-  }
-}
-@media (min-width: 801px) and (max-width: 930px) {
-  .bar .head-link {
-    display: flex;
   }
 }

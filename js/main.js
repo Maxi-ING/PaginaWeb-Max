@@ -67,7 +67,8 @@ document.addEventListener('keydown', (event) => {
 
 const anchors = all('nav a').filter(
   (link) =>
-    link.pathname === location.pathname && link.hash && document.getElementById(link.hash.slice(1)),
+    link.pathname === location.pathname && link.hash && link.hash !== '#contacto' &&
+    document.getElementById(link.hash.slice(1)),
 );
 const sections = anchors.map((link) => $(link.hash));
 function markSection() {
@@ -80,14 +81,14 @@ function markSection() {
     else link.removeAttribute('aria-current');
   });
 }
-if (sections.length > 1) {
+if (sections.length) {
   addEventListener('scroll', markSection, { passive: true });
   addEventListener('resize', markSection);
   markSection();
 }
 
 let reset;
-$('#copy').addEventListener('click', async () => {
+$('#copy')?.addEventListener('click', async () => {
   const email = $('.email a');
   const message = $('#notice');
   const es = root.lang === 'es';

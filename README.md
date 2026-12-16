@@ -11,6 +11,7 @@
 ## Cómo recorrer el portafolio
 
 - Para una revisión rápida, abre **Modo reclutador**. La vista reúne perfil, formación, resultados, credenciales, contacto y el CV del idioma elegido.
+- El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. Al final de cada página encontrarás un agradecimiento y el enlace **Volver arriba**.
 - En **Proyectos** puedes filtrar por área. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
 - En **Conocimientos** puedes buscar por término y combinar área con experiencia. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
 - En **Formación** los enlaces llevan a los certificados de finalización de Udemy y la insignia de curso de Cisco. Los gráficos de los proyectos conservan sus etiquetas originales en español.

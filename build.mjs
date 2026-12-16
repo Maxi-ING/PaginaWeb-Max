@@ -41,7 +41,7 @@ function render(en, id, project) {
     path = route(id, en);
   const cv = '/assets/Max-Huaman-CV' + t('', '-EN') + '.pdf';
   const view = t('Modo reclutador', 'Recruiter view');
-  const portfolio = t('Portafolio completo', 'Full portfolio');
+  const portfolio = t('Portafolio', 'Portfolio');
   const ac = academyIds.includes(id) ? academyPage(id, en, { icon, escape, route }) : null;
   const title = ac
     ? ac.title +
@@ -91,23 +91,51 @@ function render(en, id, project) {
  <link rel="canonical" href="${origin + path}">
  <link rel="alternate" hreflang="es" href="${origin + route(id, false)}">
  <link rel="alternate" hreflang="en" href="${origin + route(id, true)}">`;
-  const links = [
-    ['inicio', 'Inicio', 'Home'],
-    ['proyectos', 'Proyectos', 'Projects'],
-    ['habilidades', 'Conocimientos', 'Skills'],
-    ['academy', 'Academy', 'Academy'],
-    ['sobre-mi', 'Sobre mí', 'About'],
-    ['certificaciones', 'Formación', 'Training'],
-    ['contacto', 'Contacto', 'Contact'],
+  const isBrief = id === 'brief';
+  const returnHome = isBrief || ac;
+  const logo = '<img src="/assets/max.svg" width="43" height="33" alt=""><span>Max HT</span>';
+  const brand = returnHome
+    ? `<span class="brand">${logo}</span>`
+    : `<a href="${home}#inicio" class="brand" aria-label="${t('Max HT · Inicio', 'Max HT · Home')}">${logo}</a>`;
+  // Un solo control para cambiar de vista, también cuando el menú está abierto.
+  const action = returnHome
+    ? `<a class="button head-link" href="${home}">${icon('chevron-left')} ${portfolio}</a>`
+    : `<a class="button head-link" href="${brief}">${view} ${icon('arrow-up-right')}</a>`;
+  const links = isBrief ? [
+    ['#contacto', 'Contacto', 'Contact'],
+    ['#resultados', 'Proyectos y formación', 'Projects and training'],
+  ] : [
+    [home + '#proyectos', 'Proyectos', 'Projects'],
+    [home + '#habilidades', 'Conocimientos', 'Skills'],
+    [route('academy', en), 'Academy', 'Academy'],
+    [home + '#sobre-mi', 'Sobre mí', 'About'],
+    [home + '#certificaciones', 'Formación', 'Training'],
+    [home + '#contacto', 'Contacto', 'Contact'],
   ];
-  const nav =
-    list(
-      links,
-      ([hash, es, english]) =>
-        `<a href="${hash === 'academy' ? route('academy', en) : (hash === 'contacto' ? '' : home) + '#' + hash}">${t(es, english)}</a>`,
-    ) +
-    `<a class="mobile-contact" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view}</a>`;
-  const action = `<a class="button head-link" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view} ${icon('arrow-up-right')}</a>`;
+  const nav = list(links, ([href, es, english]) => `<a href="${href}">${t(es, english)}</a>`);
+  const email = 'htmaximo3904@gmail.com';
+  const contact = `<div class="social" id="contacto" role="group" aria-label="${t('Contacto', 'Contact')}">
+    <div class="email">
+      <a href="mailto:${email}">${email}</a>
+      <button class="enhance" id="copy" aria-label="${t('Copiar correo', 'Copy email')}">${icon('copy')}${icon('check')}</button>
+    </div>
+    <div class="profiles">
+      <a href="https://www.linkedin.com/in/max-huaman-data/" aria-label="LinkedIn" title="LinkedIn">${icon('linkedin')}</a>
+      <a href="https://github.com/Maxi-ING" aria-label="GitHub" title="GitHub">${icon('github')}</a>
+    </div>
+    <span id="notice" role="status"></span>
+  </div>`;
+  const thanks = ac
+    ? t('Gracias por aprender conmigo', 'Thank you for learning with me')
+    : t('Gracias por tu tiempo', 'Thank you for your time');
+  const message = ac
+    ? t('Me alegra que hayas pasado por Academy. Espero que alguno de estos ejemplos te sirva en tu próximo análisis.',
+        'I’m glad you stopped by Academy. I hope you find an example here that helps with your next analysis.')
+    : project
+      ? t('Aprecio que te hayas tomado el tiempo de explorar este proyecto y conocer cómo llegué a mis conclusiones.',
+          'I appreciate you taking the time to explore this project and see how I reached my conclusions.')
+      : t('Me alegra que hayas llegado hasta aquí. Aprecio que hayas dedicado parte de tu día a conocer mi trabajo.',
+          'I’m glad you made it this far. I appreciate you taking a moment out of your day to get to know my work.');
   const caseUrl = (p) => route(p.id, en);
   const more = (href, text) =>
     `<a class="text-link" href="${href}">${text} ${icon('arrow-up-right')}</a>`;
@@ -184,11 +212,11 @@ function render(en, id, project) {
  <h1>Max Huaman Tocto<span>${t('Analista de Datos', 'Data Analyst')} · BI</span></h1>
  <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
  <div class="cta"><a class="button primary" href="${cv}" download>${icon('download')} ${t('Descargar CV', 'Download CV')}</a>
- <a class="button" href="#contacto">${t('Contacto', 'Contact')}</a></div>
- <div class="brief-grid"><div><h2>${t('Resultados destacados', 'Selected results')}</h2>
+ ${contact}</div>
+ <div class="brief-grid" id="resultados"><div><h2>${t('Resultados destacados', 'Selected results')}</h2>
  ${list(projects, (p) => `<a class="result" href="${caseUrl(p)}"><b>${l(p.title)} ${icon('arrow-up-right')}</b><p>${headline(p)}</p></a>`)}</div>
  <div><h2>${t('Formación complementaria', 'Course credentials')}</h2>${list(courses, (c) => `<a class="result" href="${c.url}"><small>${c.provider} · ${c.id === 'cisco' ? t('Insignia', 'Badge') : t('Curso finalizado', 'Course completed')}</small>${l(c.title)} ${icon('arrow-up-right')}</a>`)}
- ${more(home, portfolio)}</div></div></section>`;
+ </div></div></section>`;
 
   function report(p) {
     const repo = 'https://github.com/Maxi-ING/' + p.repo + '/';
@@ -213,7 +241,6 @@ function render(en, id, project) {
       ? `<div class="sample">${list([t('Antes', 'Before'), t('Después', 'After')], (label, i) => `<div><small>${label}</small><p>${l(p.change.slice(i * 2))}</p></div>`)}</div>`
       : '';
     return `<article class="wrap section report">
- ${more(home + '#proyectos', t('Todos los proyectos', 'All projects'))}
  <div class="split"><div><p class="eyebrow">${p.stack}</p><h1>${l(p.title)}</h1>
  <p class="metric"><strong>${l(p.metric)}</strong> ${l(p.label)}</p></div>
  <figure><a href="${imageUrl(p)}">${poster(p, true)}</a><figcaption>${l(p.image.title)} · <a href="${repo}blob/main/${p.image.source}">${t('Ver original', 'View original')}</a></figcaption></figure></div>
@@ -232,11 +259,13 @@ function render(en, id, project) {
   }
   const parts = {
     head,
-    home,
+    brand,
+    contact,
+    thanks,
+    message,
     lang,
     nav: ac?.nav || nav,
-    action: ac?.action || action,
-    brief,
+    action,
     slides,
     dots,
     gallery,
