@@ -27,6 +27,12 @@ Academy reúne 60 lecturas en español e inglés. Hay 17 básicas, 27 intermedia
 
 El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precaución de uso. El glosario organiza definiciones por título.
 
+## Temas
+
+[Temas](https://paginaweb-max.vercel.app/academy/temas/) y [Topics](https://paginaweb-max.vercel.app/en/academy/topics/) agrupan 90 fichas en ocho categorías. El [módulo del catálogo](../content/academy/topics.mjs) combina 17 conceptos, 60 lecturas y 13 indicadores. Las fichas destacan la definición y un ejemplo. El glosario sigue ordenado por título y la biblioteca conserva las lecturas completas.
+
+El menú muestra Temas. La página de fórmulas conserva las direcciones `/academy/kpis/` y `/en/academy/kpis/` y sus anclas de negocio. El buscador local conserva categoría, consulta y cantidad visible en el fragmento de la URL. Sin JavaScript, las 90 fichas están disponibles en una sola página.
+
 ## Ruta del analista
 
 El [mapa](https://paginaweb-max.vercel.app/academy/roadmap/) organiza las 60 lecturas y las 41 herramientas del portafolio en 20 pasos. Los pasos 10 y 18 ofrecen dos alternativas cada uno. Puedes avanzar por una de ellas y volver a la otra después. Cada opción muestra un objetivo, las lecturas en orden y una práctica para comprobar lo aprendido. Cuando corresponde, incluye las herramientas, los repasos, un proyecto o el catálogo de KPIs.

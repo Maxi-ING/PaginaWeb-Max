@@ -29,7 +29,9 @@ NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial p
 
 ## Academy
 
-[Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
+[Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [Temas](https://paginaweb-max.vercel.app/academy/temas/) · [Fórmulas de KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
+
+En **Temas** puedes buscar definiciones y ejemplos por categoría. Las primeras fichas explican qué es un KPI, cómo usar la pirámide de Minto y qué hace un analista de datos. El enlace a fórmulas conserva los 13 indicadores.
 
 El mapa de Academy organiza las 41 herramientas y los 60 artículos en 20 pasos con ejercicios. Puedes buscar un tema, seguir una de las cinco rutas profesionales o avanzar desde la primera pregunta de negocio hasta la especialización. Cada lectura te lleva de vuelta a su paso. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
 
