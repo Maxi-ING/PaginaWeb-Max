@@ -14,7 +14,7 @@
 - El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. El pie conserva el agradecimiento y reúne el aviso de privacidad, los créditos y el enlace **Volver arriba**.
 - En **Herramientas**, las tecnologías se agrupan por tarea. Selecciona una para ver su objetivo. Power Apps y Power Automate enlazan a sus ejemplos en Academy.
 - En **Proyectos**, cada fila abre un caso. La captura aparece al pasar el cursor o al enfocar la fila con el teclado. En pantallas táctiles queda visible. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
-- En **Sobre mí** aparece primero la conclusión, después el método y al final el ejemplo de NexaMart. Las fotografías ilustrativas tienen su propio carrusel con navegación manual y crédito visible.
+- En **Sobre mí** cuento cómo investigué una diferencia de ventas entre dos tiendas de NexaMart con el mismo número de compras deportivas. Las fotografías ilustrativas tienen su propio carrusel con navegación manual y crédito visible.
 - En **Conocimientos** puedes buscar por palabras, incluso sin tildes. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
 - El enlace a **Formación** está junto al título de Conocimientos. Los cursos se agrupan por institución. Abre el título para leer el detalle o usa el enlace directo para verificar el certificado o la insignia. Los gráficos de los proyectos conservan sus etiquetas originales en español.
 

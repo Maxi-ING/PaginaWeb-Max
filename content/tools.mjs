@@ -209,7 +209,7 @@ export function toolBand(t, read) {
   </div>`;
   return `<section class="tools" id="herramientas" aria-labelledby="tool-title"><div class="wrap">
     <div class="tool-heading">
-      <h2 id="tool-title">${t('Herramientas', 'Tools')}<em>.</em></h2>
+      <h2 id="tool-title">${t('Herramientas', 'Tools')}</h2>
       <p class="enhance">${t('Elige una herramienta para ver su objetivo.', 'Choose a tool to see its purpose.')}</p>
     </div>
     ${toolGroups.map(row).join('')}

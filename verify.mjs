@@ -95,6 +95,17 @@ for (const file of files) {
   }
   if (path === '/' || path === '/en/') {
     assert.equal(html.match(/<details /g).length, topics.length + courses.length);
+    const intro = html.match(/<div class="intro">([\s\S]*?)<div class="cta">/)[1];
+    assert.match(intro, /^\s*<h1 id="nombre">/);
+    assert.match(intro, lang === 'es' ? /Busco prácticas/ : /internship/);
+    const controls = html.match(/<div class="dots">([\s\S]*?)<\/div>/)[1];
+    const buttons = [...controls.matchAll(/<button aria-label="([^"]+)" aria-pressed="(true|false)">(\d+)<\/button>/g)];
+    assert.equal(buttons.length, projects.length);
+    buttons.forEach(([, label, pressed, number], i) => {
+      assert.equal(Number(number), i + 1);
+      assert.ok(label.startsWith(number) && label.includes(projects[i].title[Number(lang === 'en')]));
+      assert.equal(pressed, String(i === 0));
+    });
     const tools = toolGroups.flatMap(group => group.tools);
     assert.equal(new Set(tools.map(([name]) => name)).size, tools.length);
     const band = html.match(/<section class="tools"[\s\S]*?<\/section>/)[0];

@@ -86,44 +86,6 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   all('.section-top, .story-copy, .album, #certificaciones > h2').forEach(el => visible.observe(el));
 }
 
-// El fondo se actualiza al cambiar de tema o de tamaño.
-const canvas = $('canvas');
-function drawWave() {
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const w = canvas.clientWidth,
-    h = canvas.clientHeight;
-  const ratio = Math.min(devicePixelRatio, 2);
-  canvas.width = w * ratio;
-  canvas.height = h * ratio;
-  ctx.scale(ratio, ratio);
-  const small = w <= 800;
-  ctx.fillStyle = getComputedStyle(root).getPropertyValue('--accent').trim();
-  const gap = small ? 6 : 8;
-  const columns = Math.ceil(w / gap);
-  const lines = small ? 23 : 36;
-  const depth = small ? h * 0.16 : h * 0.32;
-  for (let line = 0; line < lines; line++) {
-    const v = line / lines;
-    for (let col = 0; col <= columns; col++) {
-      const u = col / columns;
-      const wave = Math.sin(8 * u + v * 2.6 - 0.3) * 0.47 + Math.cos(u * 13 - v * 2) * 0.23;
-      const x = w * u;
-      const y = h * (small ? 0.79 : 0.67) + depth * (wave + (v - 0.5) * 0.95);
-      const visibility = small ? 0.58 : Math.max(0, Math.min(1, (u - 0.423) * 5.0));
-      const alpha = (0.18 + 0.46 * Math.pow(1 - v, 2)) * visibility;
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.arc(x, y, small ? 0.73 : 0.94, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-}
-root.addEventListener('themechange', drawWave);
-if (canvas && 'ResizeObserver' in window) new ResizeObserver(drawWave).observe(canvas);
-else drawWave();
-
 const simplify = (value) =>
   value
     .toLowerCase()

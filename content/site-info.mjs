@@ -56,5 +56,5 @@ export function siteInfo(id, t, email) {
       'Local fonts <a href="/assets/fonts/fraunces-OFL.txt">Fraunces</a> and <a href="/assets/fonts/OFL.txt">Geist</a> use the SIL Open Font License 1.1. Icons from <a href="/assets/Lucide.txt">Lucide</a> and <a href="/assets/SimpleIcons.md">Simple Icons</a>. Trademarks belong to their respective owners.',
     )),
   ];
-  return `<article class="wrap section info-page"><p class="eyebrow">Max Huaman Tocto · ${t('15 de diciembre de 2026', 'December 15, 2026')}</p><h1>${t(...infoPages[id].title)}<em>.</em></h1>${content.join('')}</article>`;
+  return `<article class="wrap section info-page"><p class="eyebrow">Max Huaman Tocto · ${t('15 de diciembre de 2026', 'December 15, 2026')}</p><h1>${t(...infoPages[id].title)}</h1>${content.join('')}</article>`;
 }
