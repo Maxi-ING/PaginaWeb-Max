@@ -49,9 +49,9 @@ export const indicators = [
     'ventas',
     'Ticket promedio|Average order value',
     'Importe neto por pedido válido|Net value per valid order',
-    'Ventas netas / pedidos|Net sales / orders',
+    'Ventas netas / pedidos válidos distintos|Net sales / distinct valid orders',
     '2160 / 120 = S/ 18',
-    'Compara cestas por canal. Deduplica pedidos con varias líneas.|Compare baskets by channel. Deduplicate multi-line orders.',
+    'Suma los importes de todas las líneas válidas y cuenta cada pedido una sola vez.|Sum all valid line amounts and count each order once.',
   ],
   [
     'ventas',
@@ -66,7 +66,7 @@ export const indicators = [
     'Margen bruto|Gross margin',
     'Parte que queda tras el costo de venta|Share left after cost of goods sold',
     '(Ventas − costo) / ventas|(Sales − cost) / sales',
-    '(400 − 350) / 400 = 12.5%',
+    '(400 − 350) / 400 = 12,5 %|12.5%',
     'Revisa precios. Faltan gastos operativos para llegar al resultado operativo.|Review pricing. Operating expenses still need to be deducted.',
   ],
   [
@@ -82,7 +82,7 @@ export const indicators = [
     'Razón corriente|Current ratio',
     'Cobertura de obligaciones de corto plazo|Short-term liability coverage',
     'Activo corriente / pasivo corriente|Current assets / current liabilities',
-    '150 / 100 = 1.5×',
+    '150 / 100 = 1,5×|1.5×',
     'Hay 1,5 por cada 1 exigible. Revisa la facilidad de convertir activos en caja.|There is 1.5 per 1 due. Review how readily assets convert to cash.',
   ],
   [
@@ -99,7 +99,7 @@ export const indicators = [
     'Beneficio final por cada sol de venta|Net profit per currency unit of revenue',
     'Utilidad neta / ventas netas|Net income / net sales',
     '15 / 300 = 5%',
-    'Quedan 5 por cada 100. Aísla efectos extraordinarios para comparar.|5 remains per 100. Isolate exceptional effects when comparing.',
+    'Quedan 5 por cada 100. Aísla efectos extraordinarios para comparar.|5 of every 100 remain. Isolate exceptional effects when comparing.',
   ],
   [
     'logistica',
@@ -113,7 +113,7 @@ export const indicators = [
     'logistica',
     'OTIF',
     'Entregas completas y puntuales|On-time, in-full orders',
-    'Pedidos conformes / pedidos con vencimiento|Compliant orders / orders due',
+    'Pedidos completos y puntuales / pedidos que vencían en el periodo|On-time, complete orders / orders due in the period',
     '82 / 100 = 82%',
     '18 fallaron al menos una condición. Fija tolerancias antes de medir.|18 failed at least one condition. Set tolerances in advance.',
   ],

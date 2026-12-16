@@ -6,10 +6,13 @@ import { projects } from './content/projects.mjs';
 import { areas, courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
-const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const fallback = process.env.VERCEL ? 'https://paginaweb-max.vercel.app' : 'http://localhost:4173';
 const origin = new URL(
-  process.env.SITE_URL || (domain ? 'https://' + domain : 'http://localhost:4173'),
+  process.env.SITE_URL || (domain ? 'https://' + domain : fallback),
 ).origin;
+if (!origin.startsWith('https://') && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))
+  throw Error('SITE_URL must be HTTPS or local');
 const urls = [];
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/css', { recursive: true });
@@ -38,7 +41,7 @@ function render(en, id, project) {
     path = route(id, en);
   const cv = '/assets/Max-Huaman-CV' + t('', '-EN') + '.pdf';
   const view = t('Modo reclutador', 'Recruiter view');
-  const portfolio = t('Portafolio completo', 'Full portfolio');
+  const portfolio = t('Portafolio', 'Portfolio');
   const ac = academyIds.includes(id) ? academyPage(id, en, { icon, escape, route }) : null;
   const title = ac
     ? ac.title +
@@ -64,35 +67,75 @@ function render(en, id, project) {
             'Analista de datos en Lima. Explora cómo uso SQL, Power BI, Excel y Python para analizar ventas, retención y calidad de datos.',
             'Data analyst in Lima. Explore how I use SQL, Power BI, Excel and Python to analyze sales, retention and data quality.',
           );
-  const head = `${ac ? '<link rel="stylesheet" href="/css/academy.css"><script src="/js/academy.js" defer></script>' : ''}<title>${escape(title)}</title>
+  const pageAssets = ac
+    ? '<link rel="stylesheet" href="/css/academy.css">' +
+      (ac.interactive ? '<script src="/js/academy.js" defer></script>' : '')
+    : id === 'home' ? '<script src="/js/portfolio.js" defer></script>' : '';
+  const preview = ac ? 'academy' : project?.id || 'portfolio';
+  const localized = en && ['ventas', 'clientes', 'etl'].includes(preview) ? '-en' : '';
+  const previewAlt = ac ? 'Academy · Max Huaman Tocto' : project ? l(project.image.title) : 'Max Huaman Tocto · Data Analytics & BI';
+  const head = `${pageAssets}<title>${escape(title)}</title>
  <meta name="description" content="${escape(description)}">
  <meta property="og:title" content="${escape(title)}">
  <meta property="og:description" content="${escape(description)}">
  <meta property="og:type" content="${project || id.startsWith('read-') ? 'article' : 'website'}">
  <meta property="og:locale" content="${t('es_PE', 'en_US')}">
- <meta property="og:image" content="${origin}/assets/${ac ? 'academy.svg' : 'projects/' + (project?.id || 'nexamart') + '.webp'}">
+ <meta property="og:site_name" content="Max Huaman Tocto">
+ <meta property="og:image" content="${origin}/assets/social/${preview}${localized}.jpg">
+ <meta property="og:image:alt" content="${escape(previewAlt)}">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:type" content="image/jpeg">
  <meta name="twitter:card" content="summary_large_image">
  <meta property="og:url" content="${origin + path}">
  <link rel="canonical" href="${origin + path}">
  <link rel="alternate" hreflang="es" href="${origin + route(id, false)}">
  <link rel="alternate" hreflang="en" href="${origin + route(id, true)}">`;
-  const links = [
-    ['inicio', 'Inicio', 'Home'],
-    ['proyectos', 'Proyectos', 'Projects'],
-    ['habilidades', 'Conocimientos', 'Skills'],
-    ['academy', 'Academy', 'Academy'],
-    ['sobre-mi', 'Sobre mí', 'About'],
-    ['certificaciones', 'Formación', 'Training'],
-    ['contacto', 'Contacto', 'Contact'],
+  const isBrief = id === 'brief';
+  const returnHome = isBrief || ac;
+  const logo = '<img src="/assets/max.svg" width="43" height="33" alt=""><span>Max HT</span>';
+  const brand = returnHome
+    ? `<span class="brand">${logo}</span>`
+    : `<a href="${home}#inicio" class="brand" aria-label="${t('Max HT · Inicio', 'Max HT · Home')}">${logo}</a>`;
+  // Un solo control para cambiar de vista, también cuando el menú está abierto.
+  const action = returnHome
+    ? `<a class="button head-link" href="${home}">${icon('chevron-left')} ${portfolio}</a>`
+    : `<a class="button head-link" href="${brief}">${view} ${icon('arrow-up-right')}</a>`;
+  const links = isBrief ? [
+    ['#contacto', 'Contacto', 'Contact'],
+    ['#resultados', 'Proyectos y formación', 'Projects and training'],
+  ] : [
+    [home + '#proyectos', 'Proyectos', 'Projects'],
+    [home + '#habilidades', 'Conocimientos', 'Skills'],
+    [route('academy', en), 'Academy', 'Academy'],
+    [home + '#sobre-mi', 'Sobre mí', 'About'],
+    [home + '#certificaciones', 'Formación', 'Training'],
+    [home + '#contacto', 'Contacto', 'Contact'],
   ];
-  const nav =
-    list(
-      links,
-      ([hash, es, english]) =>
-        `<a href="${hash === 'academy' ? route('academy', en) : (hash === 'contacto' ? '' : home) + '#' + hash}">${t(es, english)}</a>`,
-    ) +
-    `<a class="mobile-contact" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view}</a>`;
-  const action = `<a class="button head-link" href="${id === 'brief' ? home : brief}">${id === 'brief' ? portfolio : view} ${icon('arrow-up-right')}</a>`;
+  const nav = list(links, ([href, es, english]) => `<a href="${href}">${t(es, english)}</a>`);
+  const email = 'htmaximo3904@gmail.com';
+  const contact = `<div class="social" id="contacto" role="group" aria-label="${t('Contacto', 'Contact')}">
+    <div class="email">
+      <a href="mailto:${email}">${email}</a>
+      <button class="enhance" id="copy" aria-label="${t('Copiar correo', 'Copy email')}">${icon('copy')}${icon('check')}</button>
+    </div>
+    <div class="profiles">
+      <a href="https://www.linkedin.com/in/max-huaman-data/" aria-label="LinkedIn" title="LinkedIn">${icon('linkedin')}</a>
+      <a href="https://github.com/Maxi-ING" aria-label="GitHub" title="GitHub">${icon('github')}</a>
+    </div>
+    <span id="notice" role="status"></span>
+  </div>`;
+  const thanks = ac
+    ? t('Gracias por aprender conmigo', 'Thank you for learning with me')
+    : t('Gracias por tu tiempo', 'Thank you for your time');
+  const message = ac
+    ? t('Me alegra que hayas pasado por Academy. Espero que alguno de estos ejemplos te sirva en tu próximo análisis.',
+        'I’m glad you stopped by Academy. I hope you find an example here that helps with your next analysis.')
+    : project
+      ? t('Aprecio que te hayas tomado el tiempo de explorar este proyecto y conocer cómo llegué a mis conclusiones.',
+          'I appreciate you taking the time to explore this project and see how I reached my conclusions.')
+      : t('Me alegra que hayas llegado hasta aquí. Aprecio que hayas dedicado parte de tu día a conocer mi trabajo.',
+          'I’m glad you made it this far. I appreciate you taking a moment out of your day to get to know my work.');
   const caseUrl = (p) => route(p.id, en);
   const more = (href, text) =>
     `<a class="text-link" href="${href}">${text} ${icon('arrow-up-right')}</a>`;
@@ -110,11 +153,16 @@ function render(en, id, project) {
   const imageUrl = (p) => '/assets/projects/' + p.id + '.webp';
   const poster = (p, priority = false) =>
     `<img src="${imageUrl(p)}" width="${p.image.width}" height="${p.image.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${l(p.image.title)}">`;
+  // Aplazar imágenes fuera de pantalla y conservar una versión sin JavaScript.
+  const delayed = (p) => {
+    const image = poster(p);
+    return `<template data-poster>${image}</template><noscript>${image}</noscript>`;
+  };
   const slides = list(
     projects,
     (p, i) =>
       `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}>
-       <span class="screen">${poster(p, i === 0)}</span>
+       <span class="screen">${i ? delayed(p) : poster(p, true)}</span>
        <span class="screen-label">${l(p.title)} ${icon('arrow-up-right')}</span>
      </a>`,
   );
@@ -128,7 +176,7 @@ function render(en, id, project) {
  <div class="grid">${list(
    projects,
    (p) => `<article class="project" data-entry data-area="${p.area}">
- <a href="${caseUrl(p)}"><div class="poster">${poster(p)}</div>
+ <a href="${caseUrl(p)}"><div class="poster">${delayed(p)}</div>
  <div class="caption"><div><p class="stack">${l(areas[p.area])} · ${p.stack}</p><h3>${l(p.title)}</h3></div>${icon('arrow-up-right')}</div>
  <p>${headline(p)}</p></a></article>`,
  )}</div>${empty}</section>`;
@@ -152,7 +200,7 @@ function render(en, id, project) {
  )}</div>${empty}</section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
- <p class="lead">${t('Cada enlace abre la credencial original del curso.', 'Each link opens the original course credential.')}</p>
+ <p class="lead">${t('Abre la credencial original para verificar el curso y su emisor.', 'Open the original credential to verify the course and issuer.')}</p>
  <div class="records">${list(
    courses,
    (c) => `<article id="curso-${c.id}">
@@ -164,11 +212,11 @@ function render(en, id, project) {
  <h1>Max Huaman Tocto<span>${t('Analista de Datos', 'Data Analyst')} · BI</span></h1>
  <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
  <div class="cta"><a class="button primary" href="${cv}" download>${icon('download')} ${t('Descargar CV', 'Download CV')}</a>
- <a class="button" href="#contacto">${t('Contacto', 'Contact')}</a>${more('https://github.com/Maxi-ING', 'GitHub')}</div>
- <div class="brief-grid"><div><h2>${t('Resultados destacados', 'Selected results')}</h2>
+ ${contact}</div>
+ <div class="brief-grid" id="resultados"><div><h2>${t('Resultados destacados', 'Selected results')}</h2>
  ${list(projects, (p) => `<a class="result" href="${caseUrl(p)}"><b>${l(p.title)} ${icon('arrow-up-right')}</b><p>${headline(p)}</p></a>`)}</div>
- <div><h2>${t('Formación complementaria', 'Course credentials')}</h2>${list(courses, (c) => `<a class="result" href="${c.url}"><small>${c.provider}</small>${l(c.title)} ${icon('arrow-up-right')}</a>`)}
- ${more(home, portfolio)}</div></div></section>`;
+ <div><h2>${t('Formación complementaria', 'Course credentials')}</h2>${list(courses, (c) => `<a class="result" href="${c.url}"><small>${c.provider} · ${c.id === 'cisco' ? t('Insignia', 'Badge') : t('Curso finalizado', 'Course completed')}</small>${l(c.title)} ${icon('arrow-up-right')}</a>`)}
+ </div></div></section>`;
 
   function report(p) {
     const repo = 'https://github.com/Maxi-ING/' + p.repo + '/';
@@ -193,28 +241,31 @@ function render(en, id, project) {
       ? `<div class="sample">${list([t('Antes', 'Before'), t('Después', 'After')], (label, i) => `<div><small>${label}</small><p>${l(p.change.slice(i * 2))}</p></div>`)}</div>`
       : '';
     return `<article class="wrap section report">
- ${more(home + '#proyectos', t('Todos los proyectos', 'All projects'))}
  <div class="split"><div><p class="eyebrow">${p.stack}</p><h1>${l(p.title)}</h1>
  <p class="metric"><strong>${l(p.metric)}</strong> ${l(p.label)}</p></div>
  <figure><a href="${imageUrl(p)}">${poster(p, true)}</a><figcaption>${l(p.image.title)} · <a href="${repo}blob/main/${p.image.source}">${t('Ver original', 'View original')}</a></figcaption></figure></div>
  <div class="case-body"><div>
  ${list(p.steps, (pair, i) => `<section><h2><small>0${i + 1}</small> ${l(labels[i])}</h2><p>${l(pair)}</p>${i === 2 ? sample + fields : ''}</section>`)}
- </div><aside><h2>${t('Fuentes', 'Sources')}</h2>
+ </div><div class="sources"><h2>${t('Fuentes', 'Sources')}</h2>
  ${more(repo, 'GitHub') + more('https://flower-jasmine-a3b.notion.site/' + p.notion, 'Notion') + more(p.data.startsWith('https') ? p.data : repo + p.data, t('Datos', 'Data')) + more(repo + p.proof, t('Ver evidencia', 'View evidence'))}
+ <h2>${t('Técnica en Academy', 'Technique in Academy')}</h2>
+ ${more(academyPath('read-' + p.lesson, en), l(p.technique))}
  <h2>${t('Conocimientos', 'Skills')}</h2>
  ${list(
    topics.filter((x) => x.cases.includes(p.id)),
    (x) => more(home + '#tema-' + x.id, l(x.title)),
  )}
- </aside></div></article>`;
+ </div></div></article>`;
   }
   const parts = {
     head,
-    home,
+    brand,
+    contact,
+    thanks,
+    message,
     lang,
     nav: ac?.nav || nav,
-    action: ac?.action || action,
-    brief,
+    action,
     slides,
     dots,
     gallery,
@@ -257,7 +308,7 @@ for (const en of [false, true]) {
 }
 writeFileSync(
   'dist/404.html',
-  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman</title><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a class="button" href="/academy/">Academy</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
+  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman</title><script src="/js/theme.js"></script><link rel="icon" href="/assets/max.svg"><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span><span lang="en">Page not found</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a class="button" href="/academy/">Academy</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
 );
 writeFileSync(
   'dist/sitemap.xml',

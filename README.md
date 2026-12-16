@@ -6,9 +6,12 @@
 
 <p align="center"><img src="assets/projects/nexamart.webp" width="680" alt="Resumen ejecutivo original de NexaMart"></p>
 
+[Auditoría integral y comparativa visual del 14 de diciembre de 2026](docs/auditoria.md)
+
 ## Cómo recorrer el portafolio
 
 - Para una revisión rápida, abre **Modo reclutador**. La vista reúne perfil, formación, resultados, credenciales, contacto y el CV del idioma elegido.
+- El correo, LinkedIn y GitHub están junto al CV en la portada y en la vista de reclutador. Desde esa vista y desde Academy, el botón **Portafolio** de la cabecera permite volver al inicio. Al final de cada página encontrarás un agradecimiento y el enlace **Volver arriba**.
 - En **Proyectos** puedes filtrar por área. Cada ficha empieza por el hallazgo e incluye contexto, pregunta, método, resultados, recomendación, diccionario de campos y cálculo de un indicador.
 - En **Conocimientos** puedes buscar por término y combinar área con experiencia. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
 - En **Formación** los enlaces llevan a los certificados de finalización de Udemy y la insignia de curso de Cisco. Los gráficos de los proyectos conservan sus etiquetas originales en español.
@@ -62,8 +65,12 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 - [Proyectos](content/projects.mjs). Añade un identificador estable, los textos en pares español e inglés, las fuentes, cinco apartados, campos y un indicador. Incluye el ejemplo de transformación cuando esté documentado. Guarda la captura WebP en `assets/projects` con el identificador del caso. Define dimensiones, títulos y ruta original en `image`. La portada, la galería y la ficha usan el mismo archivo. Para ETL se representa la hoja Resumen del libro original.
 - [Conocimientos y cursos](content/learning.mjs). Usa las claves de área, proyecto y curso para enlazar evidencia. El orden de los niveles se usa en los filtros. Para agregar una credencial, comprueba el titular, el emisor y la URL pública de verificación.
 - [Plantilla](index.html). Los textos breves usan `data-en` para la versión inglesa y `data-label` para etiquetas accesibles. Mantén estos atributos en elementos de texto simple. Las fichas y sus rutas se traducen durante la compilación. Introduce solo texto editorial de confianza y revisa los enlaces antes de publicar.
-- [Estilos](scss/main.scss) y [comportamiento](js/main.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
+- [Estilos](scss/main.scss), [interacciones compartidas](js/main.js) y [portada](js/portfolio.js). Conserva las variables de color para ambos temas, el foco, el acceso por teclado y la preferencia de movimiento reducido.
 - [Pruebas](verify.mjs). `npm test` revisa sintaxis, compila, comprueba rutas, anclas, recursos, idioma, identificadores, CV y estructura de los casos. Ejecuta además `npm audit` y prueba los flujos principales en navegador antes de integrar.
+
+- **Carga de recursos.** El carrusel carga cada captura al activarla. En la galería, `IntersectionObserver` anticipa la carga a 160 px de la ventana. El HTML alternativo mantiene las imágenes disponibles sin JavaScript. Los estilos de Academy se sirven únicamente en sus rutas.
+- **Proyectos y enlaces compartidos.** Asocia `lesson` al identificador de una lectura existente y traduce `technique`. Mantén una captura real del caso y una vista previa JPEG de 1200 × 630 en [assets/social](assets/social). Las miniaturas de las fichas deben corresponder a la fuente y conservar sus cifras. Revisa los archivos ingleses cuando el título requiera traducción.
+- **Pruebas adicionales.** La validación automática incluye correspondencia de idiomas, jerarquía de encabezados, cabeceras sociales, existencia de JPEG, nombres de indicadores y separación de scripts. Las pruebas en navegador y sus límites están en el [informe](docs/auditoria.md).
 
 ### Integración y evolución
 
@@ -71,9 +78,9 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 
 ## Entrega y Vercel
 
-Cada cambio parte de `dev` en una rama `feature/*`. Abre un pull request hacia `dev` con el alcance y las pruebas. Repite las comprobaciones integradas y prepara un pull request de `dev` a `main` para publicar.
+Cada cambio parte de `dev` en una rama `feature/*` o `fix/*`. Abre un pull request hacia `dev` con el alcance y las pruebas. Repite las comprobaciones integradas y prepara un pull request de `dev` a `main` para publicar.
 
-[vercel.json](vercel.json) configura un proyecto estático sin framework, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. La rama de producción es `main`. Verifica que Vercel use Node.js 24 y que exponga `VERCEL_PROJECT_PRODUCTION_URL`. Para otro alojamiento define `SITE_URL` con el origen público HTTPS antes de compilar. Sin dominio configurado, la compilación local usa localhost.
+[vercel.json](vercel.json) configura un proyecto estático sin framework, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. La rama de producción es `main`. Verifica que Vercel use Node.js 24 y que exponga `VERCEL_PROJECT_PRODUCTION_URL`. Para otro alojamiento define `SITE_URL` con el origen público HTTPS antes de compilar. Sin dominio configurado, la compilación local usa localhost y Vercel conserva el dominio público del proyecto. Al cambiar de dominio, revisa también el valor de respaldo en `build.mjs`.
 
 No se necesitan secretos, base de datos ni funciones. Publica solo `dist`, mantén los archivos de entorno fuera de Git y revisa los PDF antes de sustituirlos. Tras publicar, comprueba ambas portadas, una recarga de ficha, los CV, una ruta inexistente y el origen de `sitemap.xml`.
 

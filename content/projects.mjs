@@ -2,6 +2,8 @@
 export const projects = [
   {
     id: 'nexamart',
+    lesson: 'ventas',
+    technique: ['Descomponer las ventas', 'Breaking down sales'],
     image: {
       width: 1277,
       height: 717,
@@ -17,8 +19,8 @@ export const projects = [
     stack: 'MySQL · Power BI · DAX',
     metric: ['65,46 %', '65.46%'],
     label: [
-      'de la brecha de ventas netas corresponde a Sports & Fitness.',
-      'of the net sales gap comes from Sports & Fitness.',
+      'de la diferencia de ventas netas entre Singapur y Sídney proviene de artículos deportivos.',
+      'of the net sales gap between Singapore and Sydney comes from Sports & Fitness.',
     ],
     steps: [
       [
@@ -57,6 +59,8 @@ export const projects = [
   },
   {
     id: 'ventas',
+    lesson: 'medidas',
+    technique: ['Medidas en DAX', 'DAX measures'],
     image: {
       width: 1322,
       height: 740,
@@ -113,6 +117,8 @@ export const projects = [
   },
   {
     id: 'etl',
+    lesson: 'power-query',
+    technique: ['Transformaciones con Power Query', 'Power Query transformations'],
     image: {
       width: 1598,
       height: 510,
@@ -176,6 +182,8 @@ export const projects = [
   },
   {
     id: 'clientes',
+    lesson: 'rfm',
+    technique: ['Segmentación RFM', 'RFM segmentation'],
     image: {
       width: 1938,
       height: 706,

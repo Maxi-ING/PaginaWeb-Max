@@ -209,7 +209,7 @@ print(len(orders), sum(orders.values()))`,
     'm pl',
     'estrella faltantes linaje',
     'Power Query y lenguaje M|Power Query and the M language',
-    'M describe una transformación como expresiones enlazadas. Power Query ejecuta esos pasos cada vez que se actualiza el origen.|M describes a transformation as linked expressions. Power Query executes the steps each time the source refreshes.',
+    'M es el lenguaje de Power Query. Permite encadenar pasos de limpieza, como convertir precios de texto a números. Power Query ejecuta esos pasos cada vez que se actualiza el origen.|M is the language of Power Query. It connects cleaning steps such as converting text prices into numbers. Power Query executes the steps each time the source refreshes.',
     [
       'En una consulta en blanco abre el editor avanzado. let nombra cada paso y la expresión tras in elige el resultado.|Open the advanced editor on a blank query. let names each step and the expression after in selects the result.',
       'Indica el idioma de los números antes de convertir texto. Separa errores y conserva el valor original para revisar.|Specify number culture before converting text. Separate errors and keep original values for review.',
@@ -237,7 +237,7 @@ in
     'dax pl',
     'estrella tiempo ventas',
     'DAX y contexto de filtro|DAX and filter context',
-    'Una columna calculada en un modelo importado se evalúa por fila al procesar datos. Una medida se evalúa para los filtros de cada celda del informe.|A calculated column in an import model evaluates per row during processing. A measure evaluates in the filters of each report cell.',
+    'DAX es el lenguaje de fórmulas de Power BI y Power Pivot. Una medida recalcula un indicador, como el margen, según los filtros de cada celda. En un modelo importado, una columna calculada se evalúa por fila al procesar los datos.|DAX is the formula language of Power BI and Power Pivot. Measures recalculate metrics such as margin under each cell’s filters. In an imported model, calculated columns are evaluated row by row during processing.',
     [
       'Crea una tabla Sales con columnas Revenue y Cost. Agrega filas (100,80) y (300,270). Define cada medida por separado.|Create Sales with Revenue and Cost columns. Add rows (100,80) and (300,270). Define each measure separately.',
       'La selección del usuario modifica el contexto de filtro. SUMX recorre las filas visibles y evalúa la resta en el contexto de cada fila.|A selection changes filter context. SUMX iterates visible rows and evaluates the difference in each row context.',
@@ -269,14 +269,17 @@ Margin = DIVIDE([Profit], [Revenue total])`,
       'Filtra por mes desde Calendar. Desplaza el conjunto seleccionado un año y calcula la variación sobre la base previa.|Filter by month from Calendar. Shift the selected set back one year and calculate change over the prior base.',
     ],
     'Con la medida Revenue total, enero de 120 frente a 100 del año previo produce 20 %. Si enero sigue abierto, compara hasta el mismo día.|With the Revenue total measure, January at 120 against 100 last year yields 20%. For an open January compare through the same day.',
-    'Una base nula o cero deja la tasa sin definir. Para un calendario fiscal de semanas compara periodos de negocio explícitos.|A missing or zero base prevents a meaningful rate. For a week-based fiscal calendar match explicit business periods.',
+    'Si faltan ventas del periodo actual, la medida devuelve un valor en blanco. Una base nula o cero también deja la tasa sin definir. Para un calendario fiscal de semanas compara periodos de negocio explícitos.|The measure returns a blank when current sales are missing or the previous base is missing or zero. For a week-based fiscal calendar match explicit business periods.',
     {
       code: [
         'DAX',
         `Prior year = CALCULATE([Revenue total],
   SAMEPERIODLASTYEAR('Calendar'[Date]))
 
-Growth = DIVIDE([Revenue total] - [Prior year], [Prior year])`,
+Growth = IF(
+  NOT ISBLANK([Revenue total]),
+  DIVIDE([Revenue total] - [Prior year], [Prior year])
+)`,
       ],
     },
   ),

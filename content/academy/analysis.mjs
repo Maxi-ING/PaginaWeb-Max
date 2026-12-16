@@ -12,7 +12,7 @@ export default [
     'stat',
     'eda muestreo graficos',
     'Media, mediana y dispersión|Mean, median and spread',
-    'La media reparte el total entre observaciones. La mediana es el centro de los valores ordenados. La dispersión describe cuánto varían.|The mean shares the total across observations. The median is the middle of the sorted values. Spread describes how much they vary.',
+    'La media reparte el total entre observaciones. La mediana es el valor central al ordenar los datos o el promedio de los dos centrales si hay una cantidad par. La dispersión describe cuánto varían.|The mean shares the total across observations. The median is the middle sorted value or the mean of the two middle values for an even count. Spread describes how much they vary.',
     [
       'Ordena tiempos y observa la forma de la distribución. Una cola larga hacia la derecha eleva la media.|Sort times and inspect the distribution. A long right tail pulls the mean up.',
       'Usa el rango intercuartílico (Q3 − Q1) para describir la mitad central. La desviación estándar da más peso a las diferencias grandes respecto de la media.|Use the interquartile range (Q3 − Q1) to describe the middle half. Standard deviation gives more weight to large deviations from the mean.',
@@ -60,7 +60,7 @@ export default [
     'ci stat',
     'intervalo muestreo cohortes',
     'Pruebas de hipótesis y A/B|Hypothesis tests and A/B experiments',
-    'Una prueba A/B asigna al azar dos variantes. La hipótesis nula propone aquí igual conversión. El valor p mide cuán extremos serían los datos bajo esa hipótesis y el modelo.|An A/B test randomly assigns two variants. Here the null hypothesis specifies equal conversion. The p-value measures how extreme the data would be under that hypothesis and model.',
+    'Una prueba A/B asigna al azar dos variantes. La hipótesis nula propone aquí igual conversión. El valor p es la probabilidad de observar un estadístico tan extremo como el obtenido o más, si se cumplen la hipótesis nula y los supuestos del modelo.|An A/B test randomly assigns two variants. Here the null hypothesis specifies equal conversion. The p-value is the probability of observing a test statistic at least as extreme as the one obtained, assuming the null hypothesis and model assumptions hold.',
     [
       'Elige métrica, efecto mínimo útil, tamaño de muestra y regla de cierre antes de iniciar. Asigna por cliente y mide una conversión por cliente.|Choose metric, minimum useful effect, sample size and stopping rule in advance. Assign by customer and measure one conversion per customer.',
       'Calcula diferencia B − A y su intervalo. Para muestras independientes grandes usa error estándar √(pA(1−pA)/nA + pB(1−pB)/nB). Contrasta el cero y el umbral comercial.|Compute B − A and its interval. For large independent samples use standard error √(pA(1−pA)/nA + pB(1−pB)/nB). Compare with zero and the business threshold.',

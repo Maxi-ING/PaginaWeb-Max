@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {{head}}
     <meta name="theme-color" content="#1c242b" />
     <link rel="icon" href="/assets/max.svg" />
     <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="/css/main.css" />
     <script src="/js/main.js" defer></script>
+    {{head}}
   </head>
-  <body>
+  <body id="arriba">
     <a class="skip" href="#contenido"><span data-en="Skip to content">Saltar al contenido</span></a>
     <header>
       <div class="wrap bar">
-        <a href="{{home}}#inicio" class="brand"><img src="/assets/max.svg" width="43" height="33" alt="" />Max HT</a>
+        {{brand}}
         <nav id="links" aria-label="Principal" data-label="Main">
           {{nav}}
         </nav>
@@ -76,14 +76,10 @@
           <div class="intro">
             <div class="status">
               <span data-en="Available for internships">Disponible para prácticas</span>
+              <span class="location" data-en="Lima, Peru">Lima, Perú</span>
             </div>
             <h1 id="nombre">Max Huaman<span data-en="Data Analyst">Analista de Datos</span></h1>
-            <p
-              data-en="I analyze sales and customer behavior with SQL, Power BI and Python. I turn my findings into clear business recommendations."
-            >
-              Analizo ventas y clientes con SQL, Power&nbsp;BI y Python. Convierto los resultados en
-              recomendaciones claras para el negocio.
-            </p>
+            <p data-en="I study Systems and Computer Engineering at UTP. I use SQL, Power BI and Python to understand sales trends and why customers return.">Estudio Ingeniería de Sistemas e Informática en la UTP. Con SQL, Power BI y Python analizo qué impulsa las ventas y qué clientes vuelven a comprar.</p>
             <div class="cta">
               <a class="button primary" href="#proyectos"
                 ><span data-en="View projects">Ver proyectos</span
@@ -94,19 +90,7 @@
                 ><span data-en="Download CV">Descargar CV</span></a
               >
             </div>
-            <a class="recruit-small text-link" href="{{brief}}"><span data-en="Recruiter view">Modo reclutador</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <div class="social">
-              <a href="https://github.com/Maxi-ING" aria-label="GitHub" title="GitHub"
-                ><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a
-              ><a href="https://www.linkedin.com/in/max-huaman-data/" aria-label="LinkedIn" title="LinkedIn"
-                ><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a
-              ><a href="mailto:htmaximo3904@gmail.com" aria-label="Email" title="Email"
-                ><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></a
-              ><span class="location"
-                ><svg class="icon" aria-hidden="true"><use href="#i-map-pin" /></svg
-                ><span data-en="Lima, Peru">Lima, Perú</span></span
-              >
-            </div>
+            {{contact}}
           </div>
           <div
             class="showcase"
@@ -142,12 +126,6 @@
           <li>
             <svg class="icon" aria-hidden="true"><use href="#i-excel" /></svg>Excel
           </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-postgresql" /></svg>PostgreSQL
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-tableau" /></svg>Tableau
-          </li>
         </ul>
       </div>
       {{gallery}}
@@ -156,10 +134,9 @@
         <div>
           <h2><span data-en="About me">Sobre mí</span><em>.</em></h2>
           <p
-            data-en="I’m Max Huaman Tocto. I’ve been studying Systems and Computer Engineering at Universidad Tecnológica del Perú since 2023, with a focus on data analytics and business intelligence."
+            data-en="I’m Max Huaman Tocto. Since 2023 I’ve been studying at Universidad Tecnológica del Perú, focusing on data analytics and business intelligence."
           >
-            Soy Max Huaman Tocto, estudiante de Ingeniería de Sistemas e Informática en la Universidad
-            Tecnológica del Perú desde 2023. Me especializo en análisis de datos e inteligencia de negocios.
+            Soy Max Huaman Tocto. Desde 2023 estudio en la Universidad Tecnológica del Perú y me enfoco en análisis de datos e inteligencia de negocios.
           </p>
           <p
             data-en="I like to start with a specific question. If one store outsells another, does it receive more orders or sell higher-value products? My projects show how I check each answer and what I would investigate next."
@@ -185,41 +162,23 @@
       {{courses}}
       <!-- end-home -->
     </main>
-    <footer id="contacto">
+    <footer>
       <div class="wrap" id="pie">
-        <div>
-          <h2><span data-en="Let’s talk">Hablemos</span><em>.</em></h2>
-          <p
-            data-en="I’m looking for internships and entry-level data analyst roles on business intelligence teams."
-          >
-            Busco prácticas y oportunidades como analista de datos en equipos de Business Intelligence.
-          </p>
-        </div>
-        <div>
-          <div class="email">
-            <a href="mailto:htmaximo3904@gmail.com"
-              >htmaximo3904@gmail.com<svg class="icon" aria-hidden="true">
-                <use href="#i-arrow-up-right" /></svg
-            ></a>
-            <button class="enhance" id="copy" aria-label="Copiar correo" data-label="Copy email">
-              <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg
-              ><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-            </button>
-          </div>
-          <p id="notice" role="status"></p>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/max-huaman-data/">
-              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn
-            </a>
-            <a href="https://github.com/Maxi-ING">
-              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub
-            </a>
-            <a href="#" class="text-link">
-              <span data-en="Back to top">Volver arriba</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
-            </a>
+        <div class="thanks">
+          <h2>{{thanks}}<em>.</em></h2>
+          <p>{{message}}</p>
+          <div class="signature">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M15 28C11 25 3 19 3 13.5a6 6 0 0 1 12-1 6 6 0 0 1 12 1C27 19 19 25 15 28Z" />
+              <path d="M21 4V1.5M26 6l2-2M29 10l2-.5" />
+            </svg>
+            Max Huaman Tocto
           </div>
         </div>
+        <a href="#arriba" class="text-link back-top">
+          <span data-en="Back to top">Volver arriba</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+        </a>
       </div>
     </footer>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -237,10 +196,6 @@
             stroke="none"
             d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.65c0-1.3-.12-2.37-1.56-2.37-1.52 0-1.81 1.17-1.81 2.35V19H9.7V9.5h2.82v1.29h.05a3.15 3.15 0 0 1 2.84-1.56c3.04 0 3.59 1.99 3.59 4.57Z"
           />
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24">
-          <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-          <rect x="2" y="4" width="20" height="16" rx="2" />
         </symbol>
         <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
           <path d="M7 7h10v10" />
@@ -330,12 +285,6 @@
           <path d="M12 15V3" />
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <path d="m7 10 5 5 5-5" />
-        </symbol>
-        <symbol id="i-map-pin" viewBox="0 0 24 24">
-          <path
-            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-          />
-          <circle cx="12" cy="10" r="3" />
         </symbol>
         <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
         <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
