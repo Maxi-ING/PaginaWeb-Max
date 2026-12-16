@@ -21,6 +21,35 @@ for (const file of files) {
   assert.equal(ids.length, new Set(ids).size, 'Duplicate ID on ' + path);
   const url = html.match(/rel="canonical" href="([^"]+)"/)[1];
   assert.equal(new URL(url).pathname, path);
+
+  // Evita que el menú compacto añada otra salida al cambiar de vista.
+  const home = lang === 'en' ? '/en/' : '/';
+  const brief = lang === 'en' ? '/en/recruiter/' : '/reclutador/';
+  const header = html.match(/<header>[\s\S]*?<\/header>/)[0];
+  const footer = html.match(/<footer>[\s\S]*?<\/footer>/)[0];
+  const targets = (block) =>
+    [...block.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => new URL(m[1], url).href);
+  const navigation = targets(header);
+  assert.equal(new Set(navigation).size, navigation.length, file);
+  const destination = path === brief || path.includes('/academy/') ? home : brief;
+  const switches = targets(html).filter((href) => {
+    const link = new URL(href);
+    return link.origin === new URL(url).origin && link.pathname === destination &&
+      (!link.hash || link.hash === '#inicio');
+  });
+  assert.equal(switches.length, 1, 'View switch on ' + path);
+  assert.ok(navigation.includes(switches[0]), file);
+  assert.match(footer, lang === 'en' ? /Thank you for/ : /Gracias por/, file);
+  assert.match(footer, /class="signature"/, file);
+  assert.deepEqual(targets(footer), [new URL('#arriba', url).href], file);
+  if (path === home || path === brief) {
+    const contact = html.match(/<div class="social" id="contacto"[\s\S]*?id="notice"/)?.[0];
+    assert.ok(contact, file);
+    assert.match(contact, /id="copy"/, file);
+    assert.match(contact, /href="mailto:/, file);
+    assert.ok(targets(contact).includes('https://www.linkedin.com/in/max-huaman-data/'), file);
+    assert.ok(targets(contact).includes('https://github.com/Maxi-ING'), file);
+  }
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
   assert.ok(!routes.has(url));
   routes.add(url);

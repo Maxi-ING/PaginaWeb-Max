@@ -68,14 +68,14 @@ export function academyPage(id, en, { icon, escape, route }) {
     `<a class="ac-link" href="${href}">${label} ${icon('arrow-up-right')}</a>`;
   const links = (keys) =>
     many(Array.isArray(keys) ? keys : keys.split(' '), (key) => link(read(key), l(byId.get(key).title)));
-  const nav =
-    many(
-      Object.keys(pages),
-      (key) =>
-        `<a href="${url(key)}"${id === key ? ' aria-current="page"' : ''}>${key === 'roadmap' ? 'Roadmap' : key === 'kpis' ? 'KPIs' : l(pages[key])}</a>`,
-    ) + `<a class="mobile-contact" href="${route('home', en)}">${t('Portafolio', 'Portfolio')}</a>`;
-  const action = `<a class="button head-link" href="${route('home', en)}">${t('Portafolio', 'Portfolio')} ${icon('arrow-up-right')}</a>`;
-  const crumb = `<div class="ac-crumb"><a href="${url('academy')}">Academy</a> / ${article ? `<a data-return href="${url('biblioteca')}">${l(pages.biblioteca)}</a> / ` : ''}${article ? `<a href="${url(article.area)}">${l(categories[article.area])}</a>` : group.length ? link(url('biblioteca'), l(pages.biblioteca)) : title}</div>`;
+  const nav = many(
+    Object.keys(pages),
+    (key) =>
+      `<a href="${url(key)}"${id === key ? ' aria-current="page"' : ''}>${key === 'roadmap' ? 'Roadmap' : key === 'kpis' ? 'KPIs' : l(pages[key])}</a>`,
+  );
+  const crumb = article
+    ? `<div class="ac-crumb"><a data-return hidden href="${url('biblioteca')}">${l(pages.biblioteca)}</a><a href="${url(article.area)}">${icon('chevron-left')}${l(categories[article.area])}</a></div>`
+    : '';
   const header = `<h1>${title}<em>.</em></h1>`;
   const meta = (a) => `<span class="ac-meta">${l(categories[a.area])} · ${l(levels[a.level])}</span>`;
   const tileHeading = group.length ? 'h2' : 'h3';
@@ -90,7 +90,7 @@ export function academyPage(id, en, { icon, escape, route }) {
     return `<section class="ac-hero"><div><div class="ac-label"><b></b>${t('Biblioteca de datos', 'Data library')}</div>${header}
     <p>${intro.academy}</p>
     <div data-start="${url('biblioteca')}">${search(t('Buscar SQL, DAX, cohortes…', 'Search SQL, DAX, cohorts…'), true)}</div>
-    <div class="ac-quick">${link(url('biblioteca'), t('Ver los ' + articles.length + ' artículos', 'All ' + articles.length + ' articles'))}${link(url('roadmap'), t('Elegir una ruta', 'Explore paths'))}</div></div>
+    <div class="ac-quick"><span>${articles.length} ${t('artículos', 'articles')}</span><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
     <img class="ac-art" alt="" width="520" height="360" src="/assets/academy.svg"></section>
     <section class="ac-section"><div class="ac-row"><h2>${t('Lecturas recomendadas', 'Recommended reading')}</h2></div>${tiles(['graficos', 'ventanas', 'databricks'])}</section>
     <section class="ac-section" id="areas"><h2>${t('Explora por área', 'Explore by area')}</h2><div class="ac-grid">${many(Object.entries(categories), ([key, c]) => `<a class="ac-cat" href="${url(key)}">${icon(c[2])}<span>${l(c)}<small>${articles.filter((a) => a.area === key).length} ${t('artículos', 'articles')}</small></span>${icon('chevron-right')}</a>`)}</div></section>
@@ -159,7 +159,7 @@ export function academyPage(id, en, { icon, escape, route }) {
       [
         'related',
         t('Lecturas relacionadas', 'Related reading'),
-        `<div class="ac-links">${links(a.related)}</div>`,
+        `<div class="ac-links">${links(a.level ? a.related.slice(1) : a.related)}</div>`,
       ],
       [
         'sources',
@@ -192,7 +192,7 @@ export function academyPage(id, en, { icon, escape, route }) {
     ${a.level ? `<div class="ac-before">${t('Antes de empezar', 'Before you start')} · ${links(a.related[0])}</div>` : ''}
     <details class="ac-toc"><summary>${t('En este artículo', 'In this article')}${icon('chevron-down')}</summary>${index}</details>
     ${many(parts, ([key, label, body]) => `<section id="${key}"><h2>${label}</h2>${body}</section>`)}
-    </article><aside aria-label="${t('Índice', 'Contents')}"><strong>${t('En este artículo', 'In this article')}</strong>${index}${link(url('biblioteca'), t('Buscar otro tema', 'Find another topic'))}</aside></div>`;
+    </article><aside aria-label="${t('Índice', 'Contents')}"><strong>${t('En este artículo', 'In this article')}</strong>${index}</aside></div>`;
   }
   const views = { academy: home, biblioteca: library, roadmap, glosario: glossary, kpis };
   const body =
@@ -211,7 +211,6 @@ export function academyPage(id, en, { icon, escape, route }) {
     interactive: Boolean(article || id === 'academy' || id === 'biblioteca'),
     description,
     nav,
-    action,
     body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : ''}">${body}</div>`,
   };
 }
