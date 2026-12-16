@@ -2,7 +2,7 @@ import { infoPages, photos } from './content/site-info.mjs';
 import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { practice, explore } from './content/tools.mjs';
+import { toolGroups } from './content/tools.mjs';
 import { projects } from './content/projects.mjs';
 import { topics, courses, areas, levels } from './content/learning.mjs';
 
@@ -94,11 +94,25 @@ for (const file of files) {
   }
   if (path === '/' || path === '/en/') {
     assert.equal(html.match(/<details /g).length, topics.length + courses.length);
-    assert.equal(html.match(/class="tool-track"/g).length, 2);
-    const tools = [...practice, ...explore];
+    const tools = toolGroups.flatMap(group => group.tools);
     assert.equal(new Set(tools.map(([name]) => name)).size, tools.length);
-    for (const [name, symbol, color] of tools) {
-      assert.ok(html.includes(`href="/assets/tools.svg#${symbol}"/></svg>${name}</li>`), name);
+    const band = html.match(/<section class="tools"[\s\S]*?<\/section>/)[0];
+    assert.equal(band.match(/class="tool-row"/g).length, toolGroups.length);
+    assert.equal(band.match(/<li>/g).length, tools.length);
+    assert.doesNotMatch(band, /data-pause|data-expand|tool-track|<button/);
+    for (const { id, title, tools: entries } of toolGroups) {
+      assert.ok(entries.length && band.includes(`aria-labelledby="group-${id}"`));
+      assert.ok(band.includes(title[Number(lang === 'en')]));
+    }
+    const platforms = toolGroups.find(g => g.id === 'cloud').tools;
+    for (const key of ['Databricks', 'Apache Spark', 'Snowflake'])
+      assert.ok(platforms.some(([name]) => name === key));
+    for (const [name, symbol, color, used] of tools) {
+      assert.equal(typeof used, 'boolean');
+      const label = symbol === 'm' ? (lang === 'en' ? 'M language' : 'Lenguaje M') : name;
+      const marker = `href="/assets/tools.svg#${symbol}"/></svg>${label}`;
+      assert.ok(band.includes(marker), name);
+      assert.equal(band.split(marker)[1].split('</li>')[0].includes('#i-check'), used, name);
       assert.match(color, /^[0-9a-f]{6}$/);
     }
     assert.equal(html.match(/type="search"/g).length, 1);
