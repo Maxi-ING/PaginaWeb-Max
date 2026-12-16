@@ -1,4 +1,5 @@
 import { infoPages, photos } from './content/site-info.mjs';
+import { topics as topicCards, groups as topicGroups } from './content/academy/topics.mjs';
 import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -155,6 +156,30 @@ assert.equal(articles.length, byId.size);
 assert.equal(academyIds.length, new Set(academyIds).size);
 const bilingual = (pair) =>
   assert.ok(pair.length === 2 && pair.every((s) => s.trim()), String(pair));
+assert.equal(new Set(topicCards.map(item => item.id)).size, topicCards.length);
+assert.equal(topicCards.filter(item => item.formula).length, indicators.length);
+for (const a of articles) assert.ok(topicCards.some(item => item.id === a.id), a.id);
+for (const item of topicCards) {
+  assert.ok(topicGroups[item.group], item.id);
+  if (item.reading) assert.ok(byId.has(item.reading));
+  for (const value of [item.title, item.definition, item.example]) bilingual(value);
+}
+for (const [i, prefix] of ['', 'en/'].entries()) {
+  const path = prefix + 'academy/' + (i ? 'topics' : 'temas') + '/';
+  const catalog = read(path + 'index.html');
+  assert.equal(catalog.match(/class="topic-card"/g).length, topicCards.length);
+  assert.match(catalog, /key performance indicator/i);
+  for (const key of ['kpi', 'minto', 'data-analyst', 'business-analyst', 'bi-analyst', 'data-engineer', 'data-scientist'])
+    assert.ok(catalog.includes('id="tema-' + key + '"'), key);
+  for (const file of files.filter(f => f.startsWith(prefix + 'academy/'))) {
+    const nav = read(file).match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.ok(nav.includes('href="/' + path + '"'), file);
+    assert.ok(!nav.includes('/academy/kpis/'), file);
+  }
+  const formulas = read(prefix + 'academy/kpis/index.html');
+  for (const [, label] of indicators) assert.ok(formulas.includes(label[i]));
+}
+console.log(topicCards.length, 'topics,', Object.keys(topicGroups).length, 'categories per language');
 assert.equal(phases.length, 4);
 // Each reading, tool and case has one primary home. Branches are alternatives,
 // so a prerequisite must be earlier within the same step or in a shared row.

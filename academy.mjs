@@ -1,3 +1,4 @@
+import { topics, groups } from './content/academy/topics.mjs';
 import { phases, rows, steps, stepFor, review } from './content/academy/roadmap.mjs';
 import { toolGroups, logoMark } from './content/tools.mjs';
 const toolIndex = new Map(toolGroups.flatMap(group => group.tools).map(tool => [tool[0], tool]));
@@ -11,9 +12,10 @@ const pages = {
   biblioteca: ['Biblioteca', 'Library'],
   roadmap: ['Ruta del analista de datos', 'Data analyst roadmap'],
   glosario: ['Glosario', 'Glossary'],
-  kpis: ['Catálogo de KPIs', 'KPI catalog'],
+  temas: ['Temas', 'Topics'],
+  kpis: ['Fórmulas de KPIs', 'KPI formulas'],
 };
-const routes = { biblioteca: 'library', glosario: 'glossary', kpis: 'kpis', roadmap: 'roadmap' };
+const routes = { biblioteca: 'library', glosario: 'glossary', temas: 'topics', kpis: 'kpis', roadmap: 'roadmap' };
 export const academyIds = [
   ...Object.keys(pages),
   ...Object.keys(categories),
@@ -59,9 +61,10 @@ export function academyPage(id, en, { icon, escape, route }) {
       'Consulta una definición y abre su artículo para ver el ejemplo y sus límites.',
       'Look up a definition and open its article for an example and limitations.',
     ),
+    temas: t('Conceptos de análisis de datos explicados con ejemplos de negocio.', 'Data analytics concepts explained through business examples.'),
     kpis: t(
-      'Un KPI es un indicador clave para seguir un objetivo. Usa el mismo periodo, moneda y población en cada comparación.',
-      'A KPI is a key performance indicator for tracking a goal. Match period, currency and population in each comparison.',
+      'Un KPI (Key Performance Indicator) mide el avance hacia un objetivo. Usa el mismo periodo, moneda y población en cada comparación.',
+      'A key performance indicator (KPI) tracks progress toward a goal. Match period, currency and population in each comparison.',
     ),
   };
   const desc =
@@ -72,11 +75,13 @@ export function academyPage(id, en, { icon, escape, route }) {
   const links = (keys) =>
     many(Array.isArray(keys) ? keys : keys.split(' '), (key) => link(read(key), l(byId.get(key).title)));
   const nav = many(
-    Object.keys(pages),
+    Object.keys(pages).filter(key => key !== 'kpis'),
     (key) =>
-      `<a href="${url(key)}"${id === key ? ' aria-current="page"' : ''}>${key === 'roadmap' ? 'Roadmap' : key === 'kpis' ? 'KPIs' : l(pages[key])}</a>`,
+      `<a href="${url(key)}"${(id === 'kpis' ? 'temas' : id) === key ? ' aria-current="page"' : ''}>${key === 'roadmap' ? 'Roadmap' : l(pages[key])}</a>`,
   );
-  const crumb = article
+  const crumb = id === 'kpis'
+    ? `<div class="ac-crumb"><a href="${url('temas')}">${icon('chevron-left')}${t('Volver a Temas', 'Back to Topics')}</a></div>`
+    : article
     ? `<div class="ac-crumb"><a data-return hidden href="${url('biblioteca')}">${l(pages.biblioteca)}</a><a href="${url(article.area)}">${icon('chevron-left')}${l(categories[article.area])}</a></div>`
     : '';
   const header = `<h1>${title}<em>.</em></h1>`;
@@ -205,7 +210,49 @@ export function academyPage(id, en, { icon, escape, route }) {
   function glossary() {
     const items = [...articles].sort((a, b) => l(a.title).localeCompare(l(b.title), t('es', 'en')));
     const groups = Object.groupBy(items, (a) => l(a.title)[0].normalize('NFD')[0].toUpperCase());
-    return `<div class="ac-links">${links('medidas etl rfm almacen')}${link(url('kpis'), l(pages.kpis))}</div><div class="ac-letters">${many(Object.keys(groups), (k) => `<a href="#letter-${k}">${k}</a>`)}</div>${many(Object.entries(groups), ([k, list]) => `<section class="ac-section" id="letter-${k}"><h2>${k}</h2>${many(list, (a) => `<div class="ac-definition">${link(read(a.id), l(a.title))}<p>${l(a.intro)}</p></div>`)}</section>`)}`;
+    return `<div class="ac-links">${links('medidas etl rfm almacen')}${link(url('temas'), l(pages.temas))}${link(url('kpis'), l(pages.kpis))}</div><div class="ac-letters">${many(Object.keys(groups), (k) => `<a href="#letter-${k}">${k}</a>`)}</div>${many(Object.entries(groups), ([k, list]) => `<section class="ac-section" id="letter-${k}"><h2>${k}</h2>${many(list, (a) => `<div class="ac-definition">${link(read(a.id), l(a.title))}<p>${l(a.intro)}</p></div>`)}</section>`)}`;
+  }
+  function topicsPage() {
+    const groupName = key => tr(groups[key][0]);
+    const labels = { all: t('Todos', 'All'), ...Object.fromEntries(Object.keys(groups).map(k => [k, groupName(k)])) };
+    const icons = {
+      roles: 'award', business: 'globe', metrics: 'chart-no-axes-combined', methods: 'workflow',
+      data: 'database', bi: 'powerbi', stats: 'chart-no-axes-combined', ai: 'code-xml',
+    };
+    const card = item => {
+      const { id, group, title, definition, example, formula, reading, area } = item;
+      const terms = [...title, ...definition, ...pair(groups[group][0]), ...(formula || [])];
+      if (group === 'metrics') terms.push('indicador indicadores KPI KPIs metrics');
+      if (group === 'roles') terms.push('roles perfiles profesiones');
+      if (id === 'bi-analyst') terms.push('Business Intelligence Analyst');
+      if (id === 'data-analyst') terms.push('data analist');
+      if (reading) terms.push(...byId.get(reading).tools);
+      const target = reading ? read(reading) : url('kpis') + (area ? '#' + area : '');
+      const action = id === 'kpi' ? t('Ver las ' + indicators.length + ' fórmulas', 'View all ' + indicators.length + ' formulas') :
+        area ? t('Cómo interpretarlo', 'How to interpret it') :
+        group === 'roles' ? t('Ver en contexto', 'See in context') : t('Profundizar', 'Learn more');
+      return `<article class="topic-card" id="tema-${id}" data-group="${group}" data-terms="${escape(terms.join(' '))}">
+        <div class="topic-type">${icon(icons[group])}${groupName(group)}</div>
+        <h2>${l(title)}</h2>
+        <p>${l(definition)}</p>
+        ${formula ? `<strong>${l(formula)}</strong>` : ''}
+        <div class="topic-example"><h3>${t('Ejemplo', 'Example')}</h3><p>${l(example)}</p></div>
+        ${link(target, action + '<span class="sr"> · ' + l(title) + '</span>')}
+      </article>`;
+    };
+    return `<div class="topic-head">
+      <div>${header}<p>${intro.temas}</p></div>
+      ${search(t('Buscar KPI, Minto, Data Analyst…', 'Find KPI, Minto, Data Analyst…'))}
+    </div>
+    <div class="topic-catalog" data-topics>
+      <div class="topic-tabs enhance" role="group" aria-label="${t('Filtrar por categoría', 'Filter by category')}">
+        ${many(Object.entries(labels), ([key, value]) => `<button type="button" aria-pressed="${key === 'all'}" data-topic="${key}">${value}</button>`)}
+      </div>
+      <div class="topic-info"><span role="status">${topics.length} ${t('temas', 'topics')}</span>
+        ${link(url('kpis'), t('Fórmulas de KPIs', 'KPI formulas'))}</div>
+      <div class="ac-grid" data-cards>${many(topics, card)}</div>
+      <button type="button" class="topic-more enhance" hidden>${t('Ver más temas', 'Show more topics')}${icon('chevron-down')}</button>
+    </div>`;
   }
   function kpis() {
     const groups = Object.keys(Object.groupBy(indicators, (x) => x[0]));
@@ -278,7 +325,7 @@ export function academyPage(id, en, { icon, escape, route }) {
   }
   const views = { academy: home, biblioteca: library, roadmap, glosario: glossary, kpis };
   const body =
-    id === 'academy'
+    id === 'temas' ? topicsPage() : id === 'academy'
       ? home()
       : crumb +
         (article
@@ -290,9 +337,9 @@ export function academyPage(id, en, { icon, escape, route }) {
               : `<p class="ac-intro">${intro[id]}</p>` + views[id]()));
   return {
     title,
-    interactive: Boolean(article || id === 'academy' || id === 'biblioteca' || id === 'roadmap'),
+    interactive: Boolean(article || id === 'academy' || id === 'biblioteca' || id === 'roadmap' || id === 'temas'),
     description,
     nav,
-    body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : id === 'roadmap' ? 'ac-road' : ''}">${body}</div>`,
+    body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : id === 'roadmap' ? 'ac-road' : id === 'temas' ? 'ac-topics' : ''}">${body}</div>`,
   };
 }
