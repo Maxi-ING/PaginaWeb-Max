@@ -199,7 +199,7 @@ export function toolBand(t, read) {
     ${logoMark(tool[1], tool[2])}${label(tool)}</button></li>`;
   const goal = (tool, group) => `<p class="tool-goal" id="${key(tool, group)}">
     <strong>${label(tool)}</strong> · ${t(...tool[3])}
-    ${tool[4] ? `<a href="${read(tool[4])}">${t('Ver en Academy', 'Read in Academy')} ↗</a>` : ''}</p>`;
+    ${tool[4] ? `<a href="${read(tool[4])}">${t('Ver en Academy', 'Read in Academy')}</a>` : ''}</p>`;
   const row = ({ id, title, icon, tools }) => `<div class="tool-row" data-group="${id}">
     <h3 id="group-${id}"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icon}"/></svg>${t(...title)}</h3>
     <div class="tool-set">
