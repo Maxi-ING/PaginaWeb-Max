@@ -4,7 +4,8 @@ import { skillMap } from './content/academy/schema.mjs';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { compile } from 'sass';
 import { projects } from './content/projects.mjs';
-import { areas, courses, topics, levels } from './content/learning.mjs';
+import { toolBand, logoMark } from './content/tools.mjs';
+import { courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -168,11 +169,6 @@ function render(en, id, project) {
       const p = projects.find((x) => x.id === key);
       return more(caseUrl(p), l(p.title));
     });
-  const menu = (name, label, items) =>
-    `<label>${label}<select name="${name}"><option value="">${t('Todo', 'All')}</option>${list(Object.entries(items), ([key, value]) => `<option value="${key}">${l(value)}</option>`)}</select></label>`;
-  const filters = (controls) =>
-    `<div class="filters enhance">${controls}<output aria-live="polite"></output></div>`;
-  const empty = `<div class="empty" hidden><p>${t('No hay coincidencias con esos filtros.', 'No items match those filters.')}</p><button class="reset text-link">${t('Ver todo', 'Clear filters')} ${icon('arrow-up-right')}</button></div>`;
   const heading = (txt) => `<h2>${txt}<em>.</em></h2>`;
   const imageUrl = (p) => '/assets/projects/' + p.id + '.webp';
   const poster = (p, priority = false) =>
@@ -194,26 +190,27 @@ function render(en, id, project) {
     projects,
     (p, i) => `<button aria-label="${l(p.title)}" aria-pressed="${!i}"></button>`,
   );
-  const gallery = `<section class="wrap section" id="proyectos" data-filter>
+  const gallery = `<section class="wrap section" id="proyectos">
  <div class="section-top">${heading(t('Proyectos destacados', 'Featured projects'))}${more('https://github.com/Maxi-ING?tab=repositories', t('Ver todo en GitHub', 'All repositories'))}</div>
- ${filters(menu('area', t('Área', 'Area'), { bi: areas.bi, quality: areas.quality, analysis: areas.analysis }))}
- <div class="grid">${list(
+ <div class="project-list">${list(
    projects,
-   (p) => `<article class="project" data-entry data-area="${p.area}">
- <a href="${caseUrl(p)}"><div class="poster">${delayed(p)}</div>
- <div class="caption"><div><p class="stack">${l(areas[p.area])} · ${p.stack}</p><h3>${l(p.title)}</h3></div>${icon('arrow-up-right')}</div>
- <p>${headline(p)}</p></a></article>`,
- )}</div>${empty}</section>`;
-  const skills = `<section class="wrap section" id="habilidades" data-filter>
+   (p) => `<article class="project" data-case="${p.id}">
+ <a href="${caseUrl(p)}">
+ <div><h3>${l(p.title)}</h3><p class="stack">${p.stack}</p></div>
+ <div class="poster" aria-hidden="true">${delayed(p)}</div>
+ <p class="finding"><strong>${l(p.metric)}</strong> ${l(p.label)}</p>${icon('arrow-up-right')}
+ </a></article>`,
+ )}</div></section>`;
+  const skills = `<section class="wrap section" id="habilidades">
  <div class="section-top">${heading(t('Tecnologías y conocimientos', 'Technology and skills'))}
  <a class="text-link" href="#certificaciones">${t('Formación y certificados', 'Courses and credentials')} ${icon('arrow-down')}</a></div>
  <p class="lead">${t('Explora lo que aplico, lo que estudié y hacia dónde quiero crecer. Abre cada tema para ver un ejemplo.', 'Explore what I use, what I studied and what I plan to learn. Open a topic for an example.')}</p>
- ${filters(menu('area', t('Área', 'Area'), areas) + menu('level', t('Experiencia', 'Experience'), levels) + `<label>${t('Buscar', 'Search')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>`)}
+ <label class="skill-search enhance">${t('Buscar en conocimientos', 'Search skills')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>
  <div class="topics">${list(
    topics,
    (
      x,
-   ) => `<details id="tema-${x.id}" data-entry data-area="${x.areas.join(' ')}" data-level="${x.level}">
+   ) => `<details id="tema-${x.id}" data-level="${x.level}">
  <summary>${icon(x.icon)}<span><small>${l(levels[x.level])}</small>${l(x.title)}</span>${icon('chevron-down')}</summary>
  <div class="inside"><p>${l(x.detail)}</p><div class="refs">${skillMap[x.id] ? more(academyPath('read-' + skillMap[x.id], en), t('Leer en Academy', 'Read in Academy')) : ''}${related(x.cases)}${list(
    x.certs,
@@ -222,17 +219,21 @@ function render(en, id, project) {
      return more('#curso-' + key, course.provider + ' · ' + l(course.title));
    },
  )}</div></div></details>`,
- )}</div>${empty}</section>`;
+ )}</div><p class="empty" hidden>${t('Sin resultados. Prueba otra palabra.', 'No results. Try a different word.')}</p></section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
- <p class="lead">${t('Abre la credencial original para verificar el curso y su emisor.', 'Open the original credential to verify the course and issuer.')}</p>
- <div class="records">${list(
-   courses,
-   (c) => `<article id="curso-${c.id}">
- <small>${icon('award')} ${c.provider} · ${c.id === 'cisco' ? t('Insignia de curso', 'Course badge') : t('Certificado de finalización', 'Completion certificate')}</small>
- <h3>${l(c.title)}</h3><p>${l(c.detail)}</p>
- <div class="refs">${related(c.cases)}</div>${more(c.url, t('Ver credencial', 'View credential'))}</article>`,
- )}</div></section>`;
+ <p class="lead">${t('Abre un curso para ver qué aprendí y en qué proyectos lo apliqué.', 'Open a course to see what I learned and where I applied it.')}</p>
+ ${list(Object.entries(Object.groupBy(courses, (c) => c.provider)), ([provider, items]) => {
+   const brand = { 'Cisco Networking Academy': 'cisco', Udemy: 'udemy' }[provider];
+   return `<section class="issuer ${brand || 'other'}">
+   <h3>${brand ? logoMark(brand) : icon('award')}${provider}</h3>
+   <div>${list(items, (c) => `<div class="credential">
+   <details id="curso-${c.id}">
+   <summary>${l(c.title)}${icon('chevron-down')}</summary>
+   <div class="course-body"><p>${l(c.detail)}</p><div class="refs">${related(c.cases)}</div></div>
+   </details><a class="text-link" href="${c.url}">${c.id === 'cisco' ? t('Ver insignia', 'View badge') : t('Ver certificado', 'View certificate')}<span class="sr"> · ${l(c.title)}</span>${icon('arrow-up-right')}</a>
+   </div>`)}</div></section>`;
+ })}</section>`;
   const profile = `<section class="wrap section short"><p class="eyebrow">${view} · Lima, ${t('Perú', 'Peru')}</p>
  <h1>Max Huaman Tocto<span>${t('Analista de Datos', 'Data Analyst')} · BI</span></h1>
  <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
@@ -295,6 +296,7 @@ function render(en, id, project) {
     action,
     slides,
     dots,
+    tools: toolBand(t),
     gallery,
     skills,
     courses: training,

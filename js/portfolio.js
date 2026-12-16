@@ -130,41 +130,58 @@ const simplify = (value) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
-for (const panel of all('[data-filter]')) {
-  const controls = [...panel.querySelectorAll('select')];
-  const entries = [...panel.querySelectorAll('[data-entry]')];
-  const search = panel.querySelector('input');
-  const count = panel.querySelector('output');
-  function apply() {
-    const query = simplify(search?.value || '');
-    let n = 0;
-    for (const entry of entries) {
-      entry.hidden =
-        (query && !simplify(entry.textContent).includes(query)) ||
-        controls.some((c) => c.value && !entry.dataset[c.name].split(' ').includes(c.value));
-      if (!entry.hidden) n++;
-    }
-    count.textContent =
-      (root.lang === 'es' ? 'Resultados' : 'Results') + ' · ' + n + ' / ' + entries.length;
-    panel.querySelector('.empty').hidden = n > 0;
+const skillSearch = $('#habilidades input');
+const topics = all('.topics details');
+function searchSkills() {
+  const words = simplify(skillSearch.value).split(/\s+/);
+  for (const topic of topics) {
+    const terms = simplify(topic.textContent);
+    topic.hidden = !words.every((word) => terms.includes(word));
   }
-  panel.addEventListener('change', apply);
-  search?.addEventListener('input', apply);
-  addEventListener('pageshow', apply);
-  panel.querySelector('.reset').onclick = () => {
-    controls.forEach((c) => (c.value = ''));
-    if (search) search.value = '';
-    apply();
-    controls[0].focus();
-  };
-  apply();
+  $('#habilidades .empty').hidden = topics.some((topic) => !topic.hidden);
 }
+skillSearch.addEventListener('input', searchSkills);
+addEventListener('pageshow', searchSkills);
+
 function revealTopic() {
   const topic = document.getElementById(location.hash.slice(1));
   if (!topic?.matches('details')) return;
-  if (topic.hidden) topic.closest('[data-filter]').querySelector('.reset').click();
+  if (topic.hidden) {
+    skillSearch.value = '';
+    searchSkills();
+  }
   topic.open = true;
   topic.scrollIntoView({ block: 'start' });
 }
 addEventListener('hashchange', revealTopic);
 revealTopic();
+
+// Las copias solo cierran el bucle visual. El lector de pantalla recibe una lista por grupo.
+const tools = $('.tools');
+const pause = $('[data-pause]');
+const expand = $('[data-expand]');
+for (const track of all('.tool-track')) {
+  const copy = track.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  track.append(copy);
+}
+function showTools() {
+  const expanded = expand.getAttribute('aria-expanded') === 'true';
+  const scrolling = !reducedMotion.matches && !expanded;
+  tools.classList.toggle('scrolling', scrolling);
+  pause.hidden = !scrolling;
+  expand.hidden = reducedMotion.matches;
+}
+expand.onclick = () => {
+  const expanded = expand.getAttribute('aria-expanded') !== 'true';
+  expand.setAttribute('aria-expanded', String(expanded));
+  expand.textContent = expanded ? expand.dataset.collapse : expand.dataset.expand;
+  showTools();
+};
+pause.onclick = () => {
+  const paused = tools.classList.toggle('paused');
+  pause.textContent = paused ? pause.dataset.play : pause.dataset.pause;
+};
+reducedMotion.addEventListener('change', showTools);
+showTools();
