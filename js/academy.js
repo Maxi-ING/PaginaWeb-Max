@@ -75,6 +75,74 @@
     });
     addEventListener('pageshow', findSteps);
   }
+  const catalog = document.querySelector('[data-topics]');
+  if (catalog) {
+    const cards = [...catalog.querySelectorAll('.topic-card')];
+    const tabs = [...catalog.querySelectorAll('[data-topic]')];
+    const more = catalog.querySelector('.topic-more');
+    const status = catalog.querySelector('[role="status"]');
+    const grid = catalog.querySelector('[data-cards]');
+    const titles = new Map(cards.map(card => [card, normalize(card.querySelector('h2').textContent)]));
+    const terms = cards.map(card => normalize(card.dataset.terms + ' ' + card.textContent));
+    const batch = 9;
+    let group = 'all';
+    let limit = batch;
+    function show(save = true) {
+      const query = normalize(input.value.trim()).replace(/[¿?]/g, '')
+        .replace(/^(?:que (?:es|significa|hace) |what (?:is|does) )(?:(?:la|un|una|el|a|an|the) )?/, '');
+      const words = query.split(/\s+/);
+      const matches = cards.filter((card, i) =>
+        (group === 'all' || group === card.dataset.group) && words.every(word => terms[i].includes(word)));
+      const score = card => titles.get(card) === query ? 2 : Number(titles.get(card).includes(query));
+      if (query) matches.sort((a, b) => score(b) - score(a));
+      const visible = new Set(matches.slice(0, limit));
+      grid.append(...visible);
+      for (const card of cards) card.hidden = !visible.has(card);
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.topic === group));
+      more.hidden = matches.length <= limit;
+      status.textContent = matches.length === 1 ? (es ? '1 tema' : '1 topic') : matches.length
+        ? (es ? visible.size + ' de ' + matches.length + ' temas' : visible.size + ' of ' + matches.length + ' topics')
+        : es ? 'Sin coincidencias. Cambia la categoría o la búsqueda.' : 'No matches. Try another category or search.';
+      if (save) {
+        const params = new URLSearchParams();
+        if (group !== 'all') params.set('grupo', group);
+        if (input.value.trim()) params.set('q', input.value.trim());
+        if (limit > batch) params.set('n', limit);
+        const target = new URL(location.href);
+        target.hash = params.toString();
+        history.replaceState(history.state, '', target);
+      }
+      return matches;
+    }
+    function loadTopics() {
+      const params = fragment();
+      const key = params.get('grupo');
+      group = tabs.some(tab => tab.dataset.topic === key) ? key : 'all';
+      input.value = params.get('q') || '';
+      const n = Number(params.get('n'));
+      limit = Number.isInteger(n) && n >= batch && n <= cards.length + batch ? n : batch;
+      show(false);
+    }
+    for (const tab of tabs) tab.addEventListener('click', () => {
+      group = tab.dataset.topic;
+      limit = batch;
+      show();
+    });
+    input.addEventListener('input', () => {
+      limit = batch;
+      show();
+    });
+    more.addEventListener('click', () => {
+      const start = limit;
+      limit += batch;
+      const item = show()[start];
+      item?.querySelector('a').focus({ preventScroll: true });
+      item?.scrollIntoView({ block: 'start' });
+    });
+    addEventListener('hashchange', loadTopics);
+    addEventListener('pageshow', loadTopics);
+    loadTopics();
+  }
   if (panel) {
     const entries = [...panel.querySelectorAll('.ac-item')];
     const terms = entries.map((el) => normalize(el.textContent + ' ' + el.dataset.terms));
