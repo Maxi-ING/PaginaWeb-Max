@@ -155,33 +155,3 @@ function revealTopic() {
 }
 addEventListener('hashchange', revealTopic);
 revealTopic();
-
-// Las copias solo cierran el bucle visual. El lector de pantalla recibe una lista por grupo.
-const tools = $('.tools');
-const pause = $('[data-pause]');
-const expand = $('[data-expand]');
-for (const track of all('.tool-track')) {
-  const copy = track.firstElementChild.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.inert = true;
-  track.append(copy);
-}
-function showTools() {
-  const expanded = expand.getAttribute('aria-expanded') === 'true';
-  const scrolling = !reducedMotion.matches && !expanded;
-  tools.classList.toggle('scrolling', scrolling);
-  pause.hidden = !scrolling;
-  expand.hidden = reducedMotion.matches;
-}
-expand.onclick = () => {
-  const expanded = expand.getAttribute('aria-expanded') !== 'true';
-  expand.setAttribute('aria-expanded', String(expanded));
-  expand.textContent = expanded ? expand.dataset.collapse : expand.dataset.expand;
-  showTools();
-};
-pause.onclick = () => {
-  const paused = tools.classList.toggle('paused');
-  pause.textContent = paused ? pause.dataset.play : pause.dataset.pause;
-};
-reducedMotion.addEventListener('change', showTools);
-showTools();
