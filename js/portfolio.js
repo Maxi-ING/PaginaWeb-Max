@@ -155,3 +155,29 @@ function revealTopic() {
 }
 addEventListener('hashchange', revealTopic);
 revealTopic();
+
+// Las descripciones están en el HTML para poder leerlas también sin JavaScript.
+const directory = $('.tools');
+let activeTool;
+function toggleTool(button) {
+  const opening = button && activeTool !== button;
+  if (activeTool) {
+    activeTool.setAttribute('aria-expanded', 'false');
+    document.getElementById(activeTool.getAttribute('aria-controls')).classList.remove('open');
+  }
+  activeTool = opening ? button : null;
+  if (activeTool) {
+    activeTool.setAttribute('aria-expanded', 'true');
+    document.getElementById(activeTool.getAttribute('aria-controls')).classList.add('open');
+  }
+}
+directory.addEventListener('click', (event) => {
+  const chip = event.target.closest('.tool-chip');
+  if (chip) toggleTool(chip);
+});
+directory.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && activeTool) {
+    activeTool.focus();
+    toggleTool(null);
+  }
+});

@@ -1,3 +1,6 @@
+import { phases, symbols } from './content/academy/roadmap.mjs';
+import { toolGroups, logoMark } from './content/tools.mjs';
+const toolsBySymbol = new Map(toolGroups.flatMap(group => group.tools).map(tool => [tool[1], tool]));
 import { articles, byId, stages, paths, indicators } from './content/academy/index.mjs';
 import { categories, levels, problems, pair } from './content/academy/schema.mjs';
 import { sources } from './content/academy/sources.mjs';
@@ -6,7 +9,7 @@ import { projects } from './content/projects.mjs';
 const pages = {
   academy: ['Academy', 'Academy'],
   biblioteca: ['Biblioteca', 'Library'],
-  roadmap: ['Roadmap profesional', 'Career roadmap'],
+  roadmap: ['Ruta del analista de datos', 'Data analyst roadmap'],
   glosario: ['Glosario', 'Glossary'],
   kpis: ['Catálogo de KPIs', 'KPI catalog'],
 };
@@ -49,8 +52,8 @@ export function academyPage(id, en, { icon, escape, route }) {
       'Search for a concept, tool or business question.',
     ),
     roadmap: t(
-      'Elige un perfil o recorre las áreas en paralelo. Todos comparten criterios de calidad, lectura de datos y comunicación.',
-      'Choose a role or explore areas in parallel. Every role shares data quality, interpretation and communication skills.',
+      'Avanza por las cuatro fases. En cada bifurcación elige una herramienta para empezar.',
+      'Follow the four phases. At each fork, choose one tool to start with.',
     ),
     glosario: t(
       'Consulta una definición y abre su artículo para ver el ejemplo y sus límites.',
@@ -90,9 +93,14 @@ export function academyPage(id, en, { icon, escape, route }) {
     return `<section class="ac-hero"><div><div class="ac-label"><b></b>${t('Biblioteca de datos', 'Data library')}</div>${header}
     <p>${intro.academy}</p>
     <div data-start="${url('biblioteca')}">${search(t('Buscar SQL, DAX, cohortes…', 'Search SQL, DAX, cohorts…'), true)}</div>
-    <div class="ac-quick"><span>${articles.length} ${t('artículos', 'articles')}</span><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
+    <div class="ac-quick"><span>${articles.length} ${t('artículos', 'articles')}</span><a class="ac-link" href="#ruta">${t('Ver ruta', 'View path')} ${icon('arrow-down')}</a><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
     <img class="ac-art" alt="" width="520" height="360" src="/assets/academy.svg"></section>
-    <section class="ac-section"><div class="ac-row"><h2>${t('Lecturas recomendadas', 'Recommended reading')}</h2></div>${tiles(['graficos', 'ventanas', 'databricks'])}</section>
+    <section class="ac-section" id="ruta">
+      <div class="ac-row"><h2>${l(pages.roadmap)}</h2>${link(url('roadmap'), t('Abrir mapa completo', 'Open full roadmap'))}</div>
+      <div class="road-preview">${many(phases, (phase) => `<a class="lane" href="${url('roadmap')}#${phase.id}">
+        <h3>${tr(phase.title)}${icon('arrow-up-right')}</h3><p>${tr(phase.goal)}</p></a>`)}</div>
+    </section>
+    <section class="ac-section"><div class="ac-row"><h2>${t('Lecturas recomendadas', 'Recommended reading')}</h2></div>${tiles(['eda', 'power-apps', 'power-automate'])}</section>
     <section class="ac-section" id="areas"><h2>${t('Explora por área', 'Explore by area')}</h2><div class="ac-grid">${many(Object.entries(categories), ([key, c]) => `<a class="ac-cat" href="${url(key)}">${icon(c[2])}<span>${l(c)}<small>${articles.filter((a) => a.area === key).length} ${t('artículos', 'articles')}</small></span>${icon('chevron-right')}</a>`)}</div></section>
     <section class="ac-section"><h2>${t('De la pregunta al caso', 'From question to case')}</h2><div class="ac-grid">${many(
       [
@@ -116,9 +124,23 @@ export function academyPage(id, en, { icon, escape, route }) {
 </div>`;
   }
   function roadmap() {
-    return `<section class="ac-section"><h2>${t('Base común', 'Shared foundation')}</h2><p>${t('Empieza por estos cinco temas. Después elige un perfil y sigue sus lecturas en orden para resolver el reto propuesto.', 'Start with these five topics. Then choose a role and follow its readings in order to tackle the suggested task.')}</p><div class="ac-links">${links('roles consultas dispersion faltantes narrativa')}</div>
-    <h2>${t('Especialidades', 'Specializations')}</h2>${many(paths, ([role, goal, keys], i) => `<details${i === 0 ? ' open' : ''}><summary>${role}${icon('chevron-down')}</summary><div class="inside"><p>${tr(goal)}</p><div class="ac-links">${links(keys)}</div></div></details>`)}</section>
-    <section class="ac-section"><h2>${t('Mapa de conocimientos', 'Knowledge map')}</h2>${many(stages, ([label, keys], i) => `<div class="ac-step"><h3><em>${String(i + 1).padStart(2, '0')}</em> ${tr(label)}</h3><div class="ac-links">${links(keys)}</div></div>`)}</section>`;
+    const node = ([key, symbol, label, goal, type]) => {
+      const mark = symbols[symbol]
+        ? `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[symbol]}"/></svg>`
+        : logoMark(symbol, toolsBySymbol.get(symbol)[2]);
+      return `<a class="road-node" href="${type === 'case' ? route(key, en) : read(key)}">
+        ${mark}<strong>${tr(label)}</strong><span>${tr(goal)}</span></a>`;
+    };
+    const lane = (phase) => `<section class="lane" id="${phase.id}">
+      <div class="phase-head"><h2>${tr(phase.title)}</h2><p>${tr(phase.goal)}</p></div>
+      <ol role="list">${many(phase.rows, (row) => `<li${row.length === 2 ? ' class="fork"' : ''}>${many(row, node)}</li>`)}</ol>
+    </section>`;
+    return `<div class="roadmap">${many(phases, lane)}</div>
+    <div class="ac-links">${link('#perfiles', t('Ver rutas por perfil', 'Explore career paths'))}${link('#temas', t('Profundizar por tema', 'Explore topics'))}</div>
+    <section class="ac-section" id="perfiles"><h2>${t('Rutas por perfil', 'Career paths')}</h2>
+    ${many(paths, ([role, goal, keys]) => `<details><summary>${role}${icon('chevron-down')}</summary><div class="inside"><p>${tr(goal)}</p><div class="ac-links">${links(keys)}</div></div></details>`)}</section>
+    <section class="ac-section" id="temas"><h2>${t('Profundiza por tema', 'Explore topics')}</h2>
+    ${many(stages, ([label, goal, keys]) => `<div class="ac-step"><div><h3>${tr(label)}</h3><p>${tr(goal)}</p></div><div class="ac-links">${links(keys)}</div></div>`)}</section>`;
   }
   function glossary() {
     const items = [...articles].sort((a, b) => l(a.title).localeCompare(l(b.title), t('es', 'en')));
@@ -140,7 +162,7 @@ export function academyPage(id, en, { icon, escape, route }) {
   function lesson(a) {
     const [, , , defaultProject, course] = categories[a.area];
     const project = projects.find((p) => p.lesson === a.id)?.id ||
-      ({ clientes: 'clientes', cohortes: 'clientes', etl: 'etl', ventas: 'nexamart' })[a.id] ||
+      ({ eda: 'clientes', clientes: 'clientes', cohortes: 'clientes', etl: 'etl', ventas: 'nexamart' })[a.id] ||
       (a.area === 'negocio' ? null : defaultProject);
     const parts = [
       [
@@ -205,6 +227,6 @@ export function academyPage(id, en, { icon, escape, route }) {
     interactive: Boolean(article || id === 'academy' || id === 'biblioteca'),
     description,
     nav,
-    body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : ''}">${body}</div>`,
+    body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : id === 'roadmap' ? 'ac-road' : ''}">${body}</div>`,
   };
 }

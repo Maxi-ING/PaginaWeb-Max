@@ -43,6 +43,8 @@ export const categories = {
   calidad: ['Calidad y gobierno', 'Quality and governance', 'check', 'etl', 'cisco'],
   ingenieria: ['Ingeniería de datos', 'Data engineering', 'code-xml'],
   plataformas: ['Plataformas de datos', 'Data platforms', 'database'],
+  automatizacion: ['Apps y automatización', 'Apps and automation', 'workflow'],
+  ia: ['IA para analistas', 'AI for analysts', 'code-xml'],
   ciencia: ['Ciencia de datos', 'Data science', 'workflow', 'clientes'],
 };
 export const problems = {

@@ -99,7 +99,7 @@ for (const file of files) {
     const band = html.match(/<section class="tools"[\s\S]*?<\/section>/)[0];
     assert.equal(band.match(/class="tool-row"/g).length, toolGroups.length);
     assert.equal(band.match(/<li>/g).length, tools.length);
-    assert.doesNotMatch(band, /data-pause|data-expand|tool-track|<button/);
+    assert.doesNotMatch(band, /data-pause|data-expand|tool-track|#i-check|checked|En proyectos o cursos|Used in projects or courses/);
     for (const { id, title, tools: entries } of toolGroups) {
       assert.ok(entries.length && band.includes(`aria-labelledby="group-${id}"`));
       assert.ok(band.includes(title[Number(lang === 'en')]));
@@ -107,12 +107,16 @@ for (const file of files) {
     const platforms = toolGroups.find(g => g.id === 'cloud').tools;
     for (const key of ['Databricks', 'Apache Spark', 'Snowflake'])
       assert.ok(platforms.some(([name]) => name === key));
-    for (const [name, symbol, color, used] of tools) {
-      assert.equal(typeof used, 'boolean');
+    assert.equal(band.match(/class="tool-chip"/g).length, tools.length);
+    assert.equal(band.match(/class="tool-goal"/g).length, tools.length);
+    for (const [, target] of band.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(ids.includes(target));
+    for (const [name, symbol, color, goal, lesson] of tools) {
+      assert.ok(goal.length === 2 && goal.every(s => s.trim()));
+      assert.ok(band.includes(goal[Number(lang === 'en')]), name);
+      if (lesson) assert.ok(band.includes('/automatizacion/' + lesson + '/'));
       const label = symbol === 'm' ? (lang === 'en' ? 'M language' : 'Lenguaje M') : name;
       const marker = `href="/assets/tools.svg#${symbol}"/></svg>${label}`;
       assert.ok(band.includes(marker), name);
-      assert.equal(band.split(marker)[1].split('</li>')[0].includes('#i-check'), used, name);
       assert.match(color, /^[0-9a-f]{6}$/);
     }
     assert.equal(html.match(/type="search"/g).length, 1);
@@ -138,6 +142,7 @@ for (const project of projects) {
 assert.ok(read('404.html').includes('noindex'));
 console.log(routes.size, 'routes and', links, 'local references verified');
 
+import { phases } from './content/academy/roadmap.mjs';
 import { articles, byId, indicators, paths, stages } from './content/academy/index.mjs';
 import {
   categories,
@@ -150,6 +155,22 @@ assert.equal(articles.length, byId.size);
 assert.equal(academyIds.length, new Set(academyIds).size);
 const bilingual = (pair) =>
   assert.ok(pair.length === 2 && pair.every((s) => s.trim()), String(pair));
+assert.equal(phases.length, 4);
+for (const [lang, prefix] of ['', 'en/'].entries()) {
+  const page = read(prefix + 'academy/roadmap/index.html');
+  for (const phase of phases) {
+    assert.ok(page.includes('id="' + phase.id + '"'));
+    assert.ok(phase.goal.split('|')[lang] && page.includes(phase.goal.split('|')[lang]));
+    for (const [key, , , goal, type] of phase.rows.flat()) {
+      assert.ok(goal.split('|')[lang] && page.includes(goal.split('|')[lang]));
+      assert.ok(type === 'case' ? projects.some(p => p.id === key) : byId.has(key), key);
+    }
+  }
+  for (const id of ['power-apps', 'power-automate']) {
+    assert.ok(page.includes('/automatizacion/' + id + '/'));
+    assert.ok(read(prefix + 'academy/index.html').includes('/automatizacion/' + id + '/'));
+  }
+}
 for (const key of Object.keys(categories))
   assert.ok(
     articles.some((a) => a.area === key),
