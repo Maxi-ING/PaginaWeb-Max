@@ -730,3 +730,15 @@
     }
   }
 }
+
+// El acento lavanda identifica Academy. Los artículos conservan Geist.
+.ac {
+  --accent: var(--lilac);
+  --tint: var(--lilac);
+  --hover: var(--ink);
+  &-hero h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 450;
+    letter-spacing: -.045em;
+  }
+}
