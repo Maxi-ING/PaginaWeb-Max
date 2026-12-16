@@ -2,7 +2,7 @@
 
 [Explorar](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Portafolio](../README.md)
 
-La [revisión conjunta de diciembre](auditoria.md) actualiza el diagnóstico y las pruebas de la primera edición. La búsqueda incluye los nombres de los 13 indicadores en ambos idiomas. En teléfonos, abre **Filtros** para combinar criterios. La vuelta al listado recupera los parámetros si el navegador comunica la dirección de origen de la biblioteca local. El historial del navegador sigue disponible cuando se omite esa referencia.
+La [revisión conjunta de diciembre](auditoria.md) actualiza el diagnóstico y las pruebas de la primera edición. La búsqueda incluye los nombres de los 13 indicadores en ambos idiomas. La biblioteca muestra todas las lecturas en una lista continua. Al abrir un resultado, el enlace de regreso recupera el texto buscado.
 
 ## Contenido publicado
 
@@ -29,7 +29,7 @@ El catálogo de 13 indicadores detalla definición, fórmula, ejemplo y precauci
 
 [build.mjs](../build.mjs) genera HTML por idioma y destino, título, descripción, URL canónica, enlaces alternativos, metadatos sociales y sitemap. Los identificadores de artículos permanecen estables entre idiomas. [academy.mjs](../academy.mjs) arma las vistas. [Sass](../scss/academy.scss) aprovecha Geist, la paleta mate, el foco y el movimiento reducido del portafolio. La ilustración [SVG](../assets/academy.svg) es decorativa.
 
-[La búsqueda](../js/academy.js) combina palabras sin distinguir mayúsculas ni tildes, títulos bilingües, tecnologías, texto del idioma activo y ejemplos. Cuatro filtros acumulativos restringen la lista. La URL conserva la consulta y el número de resultados visibles. La tecla `/` enfoca la búsqueda. Sin JavaScript se puede recorrer la biblioteca completa. Evita introducir información personal en la búsqueda porque la URL puede quedar en el historial.
+[La búsqueda](../js/academy.js) combina palabras sin distinguir mayúsculas ni tildes, títulos bilingües, tecnologías, texto del idioma activo y ejemplos. La URL guarda la consulta en el fragmento `#q=`. Los enlaces antiguos con `?q=` se normalizan y se descartan las selecciones de categoría y paginación. La tecla `/` enfoca la búsqueda. Sin JavaScript se puede recorrer la biblioteca completa. Evita introducir información personal en la búsqueda porque la URL puede quedar en el historial.
 
 El portafolio enlaza lecturas desde 14 fichas de conocimientos. Academy devuelve al visitante a casos y credenciales del área. Los proyectos ofrecen contexto y no acreditan dominio de todas las técnicas de la categoría. Analytics queda pendiente. Una vez publicado y validado cada informe, se podrá asociar por identificador de proyecto.
 

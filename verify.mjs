@@ -2,6 +2,7 @@ import { infoPages, photos } from './content/site-info.mjs';
 import { academyIds } from './academy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { practice, explore } from './content/tools.mjs';
 import { projects } from './content/projects.mjs';
 import { topics, courses, areas, levels } from './content/learning.mjs';
 
@@ -18,6 +19,11 @@ for (const file of files) {
   assert.ok(html.includes(`<html lang="${lang}">`), file);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, file);
   assert.doesNotMatch(html, /undefined|\{\{|\bdata-en=|\bdata-label=/);
+  assert.doesNotMatch(html, /<select\b|data-filter|data-clear|data-more|[?&](area|level|problem|tools)=/, file);
+  if (html.includes('data-library')) {
+    assert.equal(html.match(/class="ac-item"/g).length, articles.length);
+    assert.equal(html.match(/type="search"/g).length, 1);
+  }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, 'Duplicate ID on ' + path);
   const url = html.match(/rel="canonical" href="([^"]+)"/)[1];
@@ -87,7 +93,17 @@ for (const file of files) {
     }
   }
   if (path === '/' || path === '/en/') {
-    assert.equal(html.match(/<details /g).length, topics.length);
+    assert.equal(html.match(/<details /g).length, topics.length + courses.length);
+    assert.equal(html.match(/class="tool-track"/g).length, 2);
+    const tools = [...practice, ...explore];
+    assert.equal(new Set(tools.map(([name]) => name)).size, tools.length);
+    for (const [name, symbol, color] of tools) {
+      assert.ok(html.includes(`href="/assets/tools.svg#${symbol}"/></svg>${name}</li>`), name);
+      assert.match(color, /^[0-9a-f]{6}$/);
+    }
+    assert.equal(html.match(/type="search"/g).length, 1);
+    assert.equal(html.match(/class="issuer /g).length, new Set(courses.map(c => c.provider)).size);
+    for (const course of courses) assert.ok(ids.includes('curso-' + course.id));
     assert.equal(html.match(/class="project"/g).length, projects.length);
     for (const c of courses) assert.ok(html.includes(c.url));
   }
