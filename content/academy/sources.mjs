@@ -1,4 +1,11 @@
 export const sources = {
+  apps: ['Microsoft Learn · Power Apps', 'https://learn.microsoft.com/en-us/power-apps/powerapps-overview'],
+  forms: ['Microsoft Learn · Edit form', 'https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-form-detail'],
+  automate: ['Microsoft Learn · Power Automate', 'https://learn.microsoft.com/en-us/power-automate/getting-started'],
+  approvals: ['Microsoft Learn · Approvals', 'https://learn.microsoft.com/en-us/power-automate/modern-approvals'],
+  llm: ['Google · Large language models', 'https://developers.google.com/machine-learning/crash-course/llm/transformers'],
+  prompts: ['Google · Prompt design', 'https://ai.google.dev/gemini-api/docs/prompting-strategies'],
+  agents: ['Microsoft Learn · Copilot Studio', 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio'],
   pg: ['PostgreSQL · SQL', 'https://www.postgresql.org/docs/current/tutorial.html'],
   win: ['PostgreSQL · OVER', 'https://www.postgresql.org/docs/current/tutorial-window.html'],
   my: ['MySQL 8.4 · Window functions', 'https://dev.mysql.com/doc/refman/8.4/en/window-functions.html'],

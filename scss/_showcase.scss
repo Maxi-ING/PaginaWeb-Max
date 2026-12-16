@@ -4,7 +4,7 @@
   background: color-mix(in srgb, var(--surface) 48%, var(--bg));
   border-block: 1px solid var(--line);
 
-  .tool-heading, .tool-heading p, h3, ul, li {
+  .tool-heading, .tool-heading p, h3, ul, .tool-chip {
     display: flex;
     align-items: center;
   }
@@ -46,12 +46,11 @@
     }
   }
   ul {
-    border-left: 1px solid var(--line);
     flex-wrap: wrap;
     gap: 7px 9px;
     padding: 12px 0 12px clamp(16px, 2vw, 32px);
   }
-  li {
+  .tool-chip {
     gap: 7px;
     padding: 5px 10px;
     border-radius: 6px;
@@ -62,7 +61,24 @@
     background: color-mix(in srgb, var(--tint) 9%, var(--bg));
   }
   .mark { width: 19px; height: 19px; flex: none; }
-  .checked { color: var(--accent); width: 15px; height: 15px; stroke-width: 2.7; }
+  .tool-chip:is(:hover, [aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--tint) 20%, var(--bg));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 54%, transparent);
+  }
+  .tool-goal {
+    margin: 0 0 14px clamp(16px, 2vw, 32px);
+    max-width: 72ch;
+    font-size: .99rem;
+    strong { color: var(--ink); }
+    a {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  [data-group='automation'] { --tint: var(--lilac); }
+  .tool-set { border-left: 1px solid var(--line); }
 }
 :root:not([data-theme='light']) .tools .mark { filter: brightness(1.38) saturate(.88); }
 :root[data-theme='light'] .tools :is([data-group='cloud'], [data-group='query']) { --tint: #146a9d; }
@@ -72,7 +88,7 @@
     .tool-row { grid-template-columns: 13.5rem minmax(0, 1fr); }
     h3 { font-size: .96rem; gap: 8px; }
     ul { gap: 7px; padding-left: 14px; }
-    li { font-size: .9rem; padding-inline: 8px; gap: 5px; }
+    .tool-chip { font-size: .9rem; padding-inline: 8px; gap: 5px; }
     .mark { width: 17px; height: 17px; }
   }
 }
@@ -80,12 +96,16 @@
   .tools {
     .tool-row { grid-template-columns: 1fr; padding: 15px 0; gap: 10px; }
     h3 { padding: 0; }
+    .tool-set { border: none; }
+    .tool-goal { margin: 12px 0 0; }
     ul { border: none; padding: 0; gap: 7px; }
-    li { padding: 5px 8px; font-size: .9rem; gap: 6px; }
+    .tool-chip { padding: 5px 8px; font-size: .9rem; gap: 6px; }
     .mark { width: 17px; height: 17px; }
   }
 }
 
+:root.js .tools .tool-goal:not(.open) { display: none; }
+:root:not(.js) .tools .tool-set { padding-top: 14px; }
 // Un único destino por fila. El hallazgo y su contexto permanecen visibles.
 .project-list {
   margin-top: clamp(28px, 3vw, 50px);
