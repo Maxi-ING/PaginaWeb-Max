@@ -109,7 +109,7 @@ function render(en, id, project) {
   // Un solo control para cambiar de vista, también cuando el menú está abierto.
   const action = returnHome
     ? `<a class="button head-link" href="${home}">${icon('chevron-left')} ${portfolio}</a>`
-    : `<a class="button head-link" href="${brief}">${view} ${icon('arrow-up-right')}</a>`;
+    : `<a class="button head-link" href="${brief}">${view}</a>`;
   const links = isBrief ? [
     ['#contacto', 'Contacto', 'Contact'],
     ['#resultados', 'Proyectos y formación', 'Projects and training'],
@@ -153,14 +153,6 @@ function render(en, id, project) {
   const thanks = ac
     ? t('Gracias por aprender conmigo', 'Thank you for learning with me')
     : t('Gracias por tu tiempo', 'Thank you for your time');
-  const message = ac
-    ? t('Me alegra que hayas pasado por Academy. Espero que alguno de estos ejemplos te sirva en tu próximo análisis.',
-        'I’m glad you stopped by Academy. I hope you find an example here that helps with your next analysis.')
-    : project
-      ? t('Aprecio que te hayas tomado el tiempo de explorar este proyecto y conocer cómo llegué a mis conclusiones.',
-          'I appreciate you taking the time to explore this project and see how I reached my conclusions.')
-      : t('Me alegra que hayas llegado hasta aquí. Aprecio que hayas dedicado parte de tu día a conocer mi trabajo.',
-          'I’m glad you made it this far. I appreciate you taking a moment out of your day to get to know my work.');
   const caseUrl = (p) => route(p.id, en);
   const more = (href, text) =>
     `<a class="text-link" href="${href}">${text} ${icon('arrow-up-right')}</a>`;
@@ -169,7 +161,7 @@ function render(en, id, project) {
       const p = projects.find((x) => x.id === key);
       return more(caseUrl(p), l(p.title));
     });
-  const heading = (txt) => `<h2>${txt}<em>.</em></h2>`;
+  const heading = (txt) => `<h2>${txt}</h2>`;
   const imageUrl = (p) => '/assets/projects/' + p.id + '.webp';
   const poster = (p, priority = false) =>
     `<img src="${imageUrl(p)}" width="${p.image.width}" height="${p.image.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${l(p.image.title)}">`;
@@ -183,12 +175,15 @@ function render(en, id, project) {
     (p, i) =>
       `<a class="slide" href="${caseUrl(p)}" aria-label="${l(p.title)}" ${i ? 'hidden' : ''}>
        <span class="screen">${i ? delayed(p) : poster(p, true)}</span>
-       <span class="screen-label">${l(p.title)} ${icon('arrow-up-right')}</span>
+       <span class="screen-label">${l(p.title)}</span>
      </a>`,
   );
   const dots = list(
     projects,
-    (p, i) => `<button aria-label="${l(p.title)}" aria-pressed="${!i}"></button>`,
+    (p, i) => {
+      const number = String(i + 1).padStart(2, '0');
+      return `<button aria-label="${number} · ${l(p.title)}" aria-pressed="${!i}">${number}</button>`;
+    },
   );
   const gallery = `<section class="wrap section" id="proyectos">
  <div class="section-top">${heading(t('Proyectos destacados', 'Featured projects'))}${more('https://github.com/Maxi-ING?tab=repositories', t('Ver todo en GitHub', 'All repositories'))}</div>
@@ -204,7 +199,7 @@ function render(en, id, project) {
   const skills = `<section class="wrap section" id="habilidades">
  <div class="section-top">${heading(t('Tecnologías y conocimientos', 'Technology and skills'))}
  <a class="text-link" href="#certificaciones">${t('Formación y certificados', 'Courses and credentials')} ${icon('arrow-down')}</a></div>
- <p class="lead">${t('Explora lo que aplico, lo que estudié y hacia dónde quiero crecer. Abre cada tema para ver un ejemplo.', 'Explore what I use, what I studied and what I plan to learn. Open a topic for an example.')}</p>
+ <p class="lead">${t('En cada tema incluyo un ejemplo y, cuando lo he usado en un proyecto, un enlace al caso.', 'Each topic includes an example and links to projects where I’ve used it.')}</p>
  <label class="skill-search enhance">${t('Buscar en conocimientos', 'Search skills')}<input type="search" name="q" placeholder="SQL, DAX, Spark…"></label>
  <div class="topics">${list(
    topics,
@@ -222,7 +217,7 @@ function render(en, id, project) {
  )}</div><p class="empty" hidden>${t('Sin resultados. Prueba otra palabra.', 'No results. Try a different word.')}</p></section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
- <p class="lead">${t('Abre un curso para ver qué aprendí y en qué proyectos lo apliqué.', 'Open a course to see what I learned and where I applied it.')}</p>
+ <p class="lead">${t('Estudio en la Universidad Tecnológica del Perú desde 2023. Estos cursos complementan mi formación.', 'I’ve studied at Universidad Tecnológica del Perú since 2023. These courses complement my degree.')}</p>
  ${list(Object.entries(Object.groupBy(courses, (c) => c.provider)), ([provider, items]) => {
    const brand = { 'Cisco Networking Academy': 'cisco', Udemy: 'udemy' }[provider];
    return `<section class="issuer ${brand || 'other'}">
@@ -290,7 +285,6 @@ function render(en, id, project) {
     brand,
     contact,
     thanks,
-    message,
     lang,
     nav: ac?.nav || nav,
     action,
