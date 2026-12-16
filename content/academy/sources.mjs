@@ -66,7 +66,7 @@ export const sources = {
   cohort: ['Google Analytics · Cohorts', 'https://support.google.com/analytics/answer/9670133?hl=en'],
   ci: [
     'NIST · Confidence limits',
-    'https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/conflimi.htm',
+    'https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm',
   ],
   xlook: ['Microsoft · BUSCARX', 'https://support.microsoft.com/es-es/excel/functions/xlookup-function'],
   mece: [

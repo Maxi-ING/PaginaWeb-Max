@@ -54,8 +54,8 @@ export const indicators = [
     'ventas',
     'Margen bruto|Gross margin',
     'Parte que queda tras el costo de venta|Share left after cost of goods sold',
-    '(Ventas − costo) / ventas|(Sales − cost) / sales',
-    '(400 − 350) / 400 = 12,5 %|12.5%',
+    '(Ventas netas − costo de venta) / ventas netas|(Net sales − cost of goods sold) / net sales',
+    '(400 − 350) / 400 = 12,5 %|(400 − 350) / 400 = 12.5%',
     'Revisa precios. Faltan gastos operativos para llegar al resultado operativo.|Review pricing. Operating expenses still need to be deducted.',
   ],
   [
@@ -71,7 +71,7 @@ export const indicators = [
     'Razón corriente|Current ratio',
     'Cobertura de obligaciones de corto plazo|Short-term liability coverage',
     'Activo corriente / pasivo corriente|Current assets / current liabilities',
-    '150 / 100 = 1,5×|1.5×',
+    '150 / 100 = 1,5×|150 / 100 = 1.5×',
     'Hay 1,5 por cada 1 exigible. Revisa la facilidad de convertir activos en caja.|There is 1.5 per 1 due. Review how readily assets convert to cash.',
   ],
   [
@@ -101,7 +101,7 @@ export const indicators = [
   [
     'logistica',
     'OTIF',
-    'Entregas completas y puntuales|On-time, in-full orders',
+    'Proporción de pedidos puntuales y completos (On Time In Full)|Share of orders delivered on time and in full',
     'Pedidos completos y puntuales / pedidos que vencían en el periodo|On-time, complete orders / orders due in the period',
     '82 / 100 = 82%',
     '18 fallaron al menos una condición. Fija tolerancias antes de medir.|18 failed at least one condition. Set tolerances in advance.',
@@ -133,7 +133,7 @@ export const indicators = [
   [
     'clientes',
     'CSAT',
-    'Respuestas satisfechas en encuesta|Satisfied survey responses',
+    'Satisfacción del cliente (Customer Satisfaction Score) según la escala elegida|Customer satisfaction score using the chosen rating scale',
     'Respuestas de 4 o 5 sobre 5 / válidas|Ratings of 4 or 5 out of 5 / valid replies',
     '42 / 50 = 84%',
     'Prioriza fricciones. Publica tasa de respuesta y escala para mostrar posibles sesgos.|Prioritize pain points. Publish response rate and scale to expose potential bias.',

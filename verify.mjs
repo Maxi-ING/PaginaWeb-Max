@@ -22,7 +22,7 @@ for (const file of files) {
   assert.doesNotMatch(html, /undefined|\{\{|\bdata-en=|\bdata-label=/);
   assert.doesNotMatch(html, /<select\b|data-filter|data-clear|data-more|[?&](area|level|problem|tools)=/, file);
   if (html.includes('data-library')) {
-    assert.equal(html.match(/class="ac-item"/g).length, articles.length);
+    assert.equal(html.match(/class="ac-item"/g).length, topicCards.length);
     assert.equal(html.match(/type="search"/g).length, 1);
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -295,3 +295,40 @@ for (const lang of ['academy/biblioteca/', 'en/academy/library/']) {
   for (const [, labels] of indicators)
     assert.ok(labels.every((label) => library.includes(label)), labels.join(' / '));
 }
+
+// Una pregunta por ficha y enlaces válidos en ambos sentidos, en los dos idiomas.
+import { practice } from './content/academy/practice.mjs';
+assert.deepEqual(Object.keys(practice).sort(), topicCards.map(t => t.id).sort());
+for (const [key, entry] of Object.entries(practice)) {
+  if (byId.has(key)) bilingual(entry.summary);
+  for (const text of [entry.question, entry.answer]) {
+    bilingual(text);
+    assert.notEqual(text[0], text[1], key);
+  }
+}
+for (const [i, prefix] of ['', 'en/'].entries()) {
+  const root = prefix + 'academy/';
+  const page = name => read(root + name + '/index.html');
+  const deck = page(i ? 'review' : 'repaso');
+  const catalog = page(i ? 'topics' : 'temas');
+  const glossary = page(i ? 'glossary' : 'glosario');
+  assert.equal(glossary.match(/class="ac-definition"/g).length, topicCards.length);
+  assert.equal(deck.match(/data-recall=/g).length, topicCards.length);
+  assert.equal(new Set(Object.values(practice).map(p => p.question[i])).size, topicCards.length);
+  assert.equal(page('kpis').match(/#quiz-metric-/g).length, indicators.length);
+  assert.equal(page('roadmap').match(/#quiz-/g).length, steps.length);
+  for (const { id } of topicCards) {
+    const entry = practice[id];
+    assert.ok(catalog.includes('#quiz-' + id + '"'), id);
+    const card = deck.split('id="quiz-' + id + '"')[1].split('</article>')[0];
+    assert.ok(card.includes('data-difficulty="' + (byId.get(id)?.level ?? 0) + '"'), id);
+    assert.ok(card.includes(entry.question[i]) && card.includes(entry.answer[i]), id);
+    assert.ok(card.indexOf('<details>') > card.indexOf(entry.question[i]), id);
+    assert.ok(card.indexOf(entry.answer[i]) > card.indexOf('</summary>'), id);
+    if (!byId.has(id)) continue;
+    const lesson = page(byId.get(id).area + '/' + id);
+    assert.ok(lesson.includes(entry.summary[i]) && lesson.includes(entry.question[i]) &&
+      lesson.includes(entry.answer[i]) && lesson.includes('href="#practice"'), id);
+  }
+}
+console.log('Review cards, reading summaries and exercises checked in both languages');

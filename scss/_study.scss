@@ -1,0 +1,74 @@
+.ac {
+  .topic-actions, .study-meta, .rate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+  }
+  .topic-actions {
+    margin-top: auto;
+    justify-content: space-between;
+    .ac-link { font-size: .91rem; }
+  }
+  .lesson-jump { margin: -14px 0 28px; }
+  .study {
+    max-width: 740px;
+    scroll-margin-top: 24px;
+    article { scroll-margin-top: 64px; margin-bottom: 14px; }
+    h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -.025em; }
+    .inside > p + p { margin: 12px 0; }
+    .study-meta { justify-content: space-between; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  }
+  .recall, .study-end {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: clamp(15px, 3vw, 28px);
+    background: color-mix(in srgb, var(--lilac) 6%, var(--surface));
+    > p { color: var(--ink); font-weight: 550; }
+    summary { min-height: 54px; color: var(--accent); justify-content: space-between; }
+    .inside { padding: 0 18px 16px; }
+    .inside p { font-size: 1rem; }
+    .review-note:not(:empty) { font-size: .95rem; color: var(--accent); margin-top: 12px; }
+  }
+  .study .study-level {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+    button {
+      font-size: .94rem;
+      min-height: 40px;
+      border-radius: 22px;
+      padding: 7px 14px;
+      border-color: var(--line);
+    }
+    @media (max-width: 530px) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      button { padding-inline: 6px; }
+    }
+  }
+  .rate { margin-top: 18px; gap: 9px; }
+  .rate button, .study button {
+    font-size: .96rem;
+    font-weight: 565;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 9px 15px;
+    min-height: 44px;
+    &:hover { background: var(--panel); }
+    &[aria-pressed='true'], &[data-restart], &[data-next] {
+      color: var(--on-accent);
+      background: var(--accent);
+    }
+  }
+  .study [data-reset] { margin-top: 12px; }
+  .study-end p { margin-top: 14px; }
+  .study-nav { text-align: right; }
+  #practice > .ac-link { margin-top: 12px; }
+  .topic-card:target { border-color: var(--accent); }
+  [hidden] { display: none; }
+}
+html:not(.js) .ac .study .enhance, html:not(.js) .ac .enhance { display: none; }
