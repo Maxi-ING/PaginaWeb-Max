@@ -1,5 +1,153 @@
 (() => {
   const es = document.documentElement.lang === 'es';
+  // El historial es opcional y se comparte por identificador entre ambos idiomas.
+  const deck = document.querySelector('[data-session]');
+  const recalls = [...document.querySelectorAll('[data-recall]')];
+  const badge = document.querySelector('[data-due]');
+  const storeKey = 'max-academy-review-v1';
+  const gaps = [0, 1, 3, 7, 14, 30];
+  const day = () => {
+    const d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  };
+  const dateLabel = n => new Date(n * 86400000).toLocaleDateString(es ? 'es-PE' : 'en-US',
+    { timeZone: 'UTC', day: 'numeric', month: 'short' });
+  let saved = new Map();
+  function restoreReviews() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storeKey) || '{}');
+      saved = new Map(Object.entries(data).filter(([key, item]) =>
+        /^[a-z0-9-]+$/.test(key) && Number.isInteger(item?.due) && item.due > 0 &&
+        item.due <= day() + 31 && Object.hasOwn(gaps, item.level) && Number.isInteger(item.level)));
+    } catch { /* Si el navegador bloquea el almacenamiento, se puede seguir practicando. */ }
+    updateCount();
+  }
+  function updateCount() {
+    const due = [...saved.values()].filter(entry => entry.due <= day()).length;
+    if (badge) badge.textContent = due ? (es ? ' · ' + due + ' para hoy' : ' · ' + due + ' due') : '';
+    if (!deck) return;
+    const next = Math.min(...[...saved.values()].map(item => item.due));
+    deck.querySelector('[data-schedule]').textContent = due
+      ? (es ? 'Para hoy · ' : 'Due today · ') + due
+      : saved.size ? (es ? 'Próximo repaso · ' : 'Next review · ') + dateLabel(next) : '';
+  }
+  if (badge || recalls.length) {
+    restoreReviews();
+    addEventListener('pageshow', restoreReviews);
+    addEventListener('storage', restoreReviews);
+  }
+  const ratings = new Map();
+  for (const box of recalls) {
+    const key = box.dataset.recall;
+    const note = box.querySelector('.review-note');
+    const buttons = box.querySelectorAll('[data-grade]');
+    for (const button of buttons) button.addEventListener('click', () => {
+      const known = button.dataset.grade === 'known';
+      const today = day();
+      const last = saved.get(key);
+      const level = Math.min((last?.level || 0) + 1, gaps.length - 1);
+      // Practicar antes de la fecha conserva la próxima cita.
+      const plan = !known ? { level: 0, due: today }
+        : last?.due > today ? last : { level, due: today + gaps[level] };
+      saved.set(key, plan);
+      ratings.set(key, known);
+      let feedback = known ? (es ? 'Próximo repaso · ' : 'Next review · ') + dateLabel(plan.due)
+        : es ? 'Vuelve a intentarlo hoy tras una pausa.' : 'Take a break and try again today.';
+      try {
+        localStorage.setItem(storeKey, JSON.stringify(Object.fromEntries(saved)));
+      } catch {
+        feedback = es ? 'El navegador no pudo guardar este repaso.' : 'This review could not be saved in your browser.';
+      }
+      note.textContent = feedback;
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      updateCount();
+      if (deck) deck.querySelector('[data-next]').textContent = es ? 'Continuar' : 'Continue';
+    });
+  }
+  if (deck) {
+    const cards = new Map(recalls.map(box => [box.dataset.recall, box.parentElement]));
+    const position = deck.querySelector('[data-position]');
+    const end = deck.querySelector('.study-end');
+    const next = deck.querySelector('[data-next]');
+    const modes = [...deck.querySelectorAll('[data-mode]')];
+    const difficulty = key => cards.get(key).dataset.difficulty;
+    let queue, index, mode = 'all';
+    function round(focus) {
+      const target = location.hash.slice(1);
+      const chosen = [...cards.keys()].find(key => cards.get(key).id === target);
+      if (chosen) mode = difficulty(chosen);
+      for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      const keys = [...cards.keys()].filter(key => mode === 'all' || difficulty(key) === mode);
+      const due = keys.filter(key => saved.get(key)?.due <= day())
+        .sort((a,b) => saved.get(a).due - saved.get(b).due);
+      const fresh = keys.filter(key => !saved.has(key));
+      const pool = fresh.length ? fresh : keys;
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      if (mode === 'all' && fresh.length) pool.sort((a,b) => difficulty(a) - difficulty(b));
+      queue = [...new Set([chosen, ...(due.length ? due : pool)].filter(Boolean))].slice(0, 5);
+      ratings.clear();
+      index = 0;
+      display(focus);
+    }
+    function display(focus) {
+      const active = cards.get(queue[index]);
+      for (const card of cards.values()) card.hidden = card !== active;
+      end.hidden = Boolean(active);
+      next.hidden = !active;
+      position.textContent = active ? (es ? 'Pregunta ' : 'Question ') + (index + 1) + ' / ' + queue.length : '';
+      if (active) {
+        active.querySelector('details').open = false;
+        active.querySelector('.review-note').textContent = '';
+        for (const btn of active.querySelectorAll('[data-grade]')) btn.removeAttribute('aria-pressed');
+        next.textContent = es ? 'Saltar pregunta' : 'Skip question';
+      } else {
+        const retry = queue.filter(key => ratings.get(key) === false);
+        const result = end.querySelector('[data-result]');
+        result.textContent = (es ? 'Recordadas · ' : 'Recalled · ') + (ratings.size - retry.length) +
+          (es ? ' / Para practicar · ' : ' / Practice again · ') + retry.length +
+          (es ? ' / Omitidas · ' : ' / Skipped · ') + (queue.length - ratings.size);
+        end.querySelector('[data-retry]').replaceChildren(...retry.map(key =>
+          cards.get(key).querySelector('a').cloneNode(true)));
+      }
+      if (focus) {
+        (active || end).querySelector('h2').focus({ preventScroll: true });
+        deck.scrollIntoView({ block: 'start' });
+      }
+    }
+    next.onclick = () => {
+      index++;
+      const target = cards.get(queue[index]);
+      history.replaceState(history.state, '', location.pathname + (target ? '#' + target.id : ''));
+      display(true);
+    };
+    const restart = () => {
+      history.replaceState(history.state, '', location.pathname);
+      round(true);
+    };
+    for (const button of modes) button.onclick = () => {
+      if (mode === button.dataset.mode) return;
+      mode = button.dataset.mode;
+      restart();
+    };
+    deck.querySelector('[data-restart]').onclick = restart;
+    deck.querySelector('[data-reset]').onclick = () => {
+      if (!confirm(es ? '¿Borrar el historial de repaso de este navegador?' : 'Clear review history in this browser?')) return;
+      try { localStorage.removeItem(storeKey); } catch {
+        alert(es ? 'No se pudo acceder al almacenamiento.' : 'Browser storage was unavailable.');
+        return;
+      }
+      saved.clear();
+      mode = 'all';
+      updateCount();
+      restart();
+    };
+    addEventListener('hashchange', () => round(true));
+    round(false);
+  }
+
   const input = document.querySelector('.ac-search input');
   const start = document.querySelector('[data-start]');
   const panel = document.querySelector('[data-library]');
@@ -115,6 +263,15 @@
       return matches;
     }
     function loadTopics() {
+      const selected = cards.find(card => '#' + card.id === location.hash);
+      if (selected) {
+        group = 'all';
+        limit = batch;
+        input.value = selected.querySelector('h2').textContent;
+        show(false);
+        selected.scrollIntoView({block: 'start'});
+        return;
+      }
       const params = fragment();
       const key = params.get('grupo');
       group = tabs.some(tab => tab.dataset.topic === key) ? key : 'all';
@@ -146,18 +303,24 @@
   if (panel) {
     const entries = [...panel.querySelectorAll('.ac-item')];
     const terms = entries.map((el) => normalize(el.textContent + ' ' + el.dataset.terms));
+    const results = panel.querySelector('[data-results]');
+    const titles = new Map(entries.map(el => [el, normalize(el.querySelector('h2').textContent)]));
     function search() {
-      const words = normalize(input.value.trim()).split(/\s+/);
+      const phrase = normalize(input.value.trim()).replace(/[¿?]/g, '')
+        .replace(/^(?:que (?:es|significa|hace) |what (?:is|does) )(?:(?:la|un|una|el|a|an|the) )?/, '');
+      const words = phrase.split(/\s+/);
       entries.forEach((entry, i) => {
         entry.hidden = !words.every((word) => terms[i].includes(word));
       });
+      const rank = entry => titles.get(entry) === phrase ? 2 : Number(titles.get(entry).includes(phrase));
+      results.append(...entries.filter(el => !el.hidden).sort((a,b) => rank(b) - rank(a)));
       panel.querySelector('[data-none]').hidden = entries.some((entry) => !entry.hidden);
 
       const url = new URL(location.href);
       for (const key of ['q', 'n', 'area', 'level', 'tools', 'problem']) url.searchParams.delete(key);
       url.hash = input.value ? new URLSearchParams({ q: input.value }) : '';
       if (url.href !== location.href) history.replaceState(history.state, '', url);
-      for (const entry of entries) entry.hash = url.hash;
+      for (const entry of entries) if (!entry.hasAttribute("data-concept")) entry.hash = url.hash;
     }
     function restore() {
       input.value = fragment().get('q') ?? new URLSearchParams(location.search).get('q') ?? '';

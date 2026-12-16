@@ -1,3 +1,4 @@
+import { practice } from './content/academy/practice.mjs';
 import { topics, groups } from './content/academy/topics.mjs';
 import { phases, rows, steps, stepFor, review } from './content/academy/roadmap.mjs';
 import { toolGroups, logoMark } from './content/tools.mjs';
@@ -7,7 +8,9 @@ import { categories, levels, problems, pair } from './content/academy/schema.mjs
 import { sources } from './content/academy/sources.mjs';
 import { projects } from './content/projects.mjs';
 
+const topicIndex = new Map(topics.map(item => [item.id, item]));
 const pages = {
+  repaso: ['Repaso activo', 'Active review'],
   academy: ['Academy', 'Academy'],
   biblioteca: ['Biblioteca', 'Library'],
   roadmap: ['Ruta del analista de datos', 'Data analyst roadmap'],
@@ -15,7 +18,7 @@ const pages = {
   temas: ['Temas', 'Topics'],
   kpis: ['Fórmulas de KPIs', 'KPI formulas'],
 };
-const routes = { biblioteca: 'library', glosario: 'glossary', temas: 'topics', kpis: 'kpis', roadmap: 'roadmap' };
+const routes = { repaso: 'review', biblioteca: 'library', glosario: 'glossary', temas: 'topics', kpis: 'kpis', roadmap: 'roadmap' };
 export const academyIds = [
   ...Object.keys(pages),
   ...Object.keys(categories),
@@ -45,9 +48,13 @@ export function academyPage(id, en, { icon, escape, route }) {
   const title = l(article?.title || pages[id] || categories[id]);
   const group = articles.filter((a) => a.area === id);
   const intro = {
+    repaso: t(
+      'Intenta responder sin mirar tus notas. Explica por qué y luego compara tu respuesta con la solución.',
+      'Try to answer without looking at your notes. Explain why, then compare your answer with the solution.',
+    ),
     academy: t(
-      'Explora análisis de datos y Business Intelligence con ejemplos, consultas y decisiones de negocio.',
-      'Explore data analytics and business intelligence through examples, queries and business decisions.',
+      'Busca una explicación rápida, sigue la ruta desde cero o practica con preguntas de análisis de datos.',
+      'Look up a quick explanation, follow the roadmap from the beginning or practice with data analysis questions.',
     ),
     biblioteca: t(
       'Busca un concepto, una herramienta o una pregunta de negocio.',
@@ -58,8 +65,8 @@ export function academyPage(id, en, { icon, escape, route }) {
       'Open a step to see what to study and practice. When the path splits, choose one option.',
     ),
     glosario: t(
-      'Consulta una definición y abre su artículo para ver el ejemplo y sus límites.',
-      'Look up a definition and open its article for an example and limitations.',
+      'Elige una letra y abre un término para ver su ejemplo. Antes de leer la definición, intenta explicarlo con tus palabras.',
+      'Choose a letter and open a term to see an example. Before reading its definition, try explaining it in your own words.',
     ),
     temas: t('Conceptos de análisis de datos explicados con ejemplos de negocio.', 'Data analytics concepts explained through business examples.'),
     kpis: t(
@@ -75,7 +82,7 @@ export function academyPage(id, en, { icon, escape, route }) {
   const links = (keys) =>
     many(Array.isArray(keys) ? keys : keys.split(' '), (key) => link(read(key), l(byId.get(key).title)));
   const nav = many(
-    Object.keys(pages).filter(key => key !== 'kpis'),
+    Object.keys(pages).filter(key => key !== 'kpis' && key !== 'repaso'),
     (key) =>
       `<a href="${url(key)}"${(id === 'kpis' ? 'temas' : id) === key ? ' aria-current="page"' : ''}>${key === 'roadmap' ? 'Roadmap' : l(pages[key])}</a>`,
   );
@@ -86,19 +93,66 @@ export function academyPage(id, en, { icon, escape, route }) {
     : '';
   const header = `<h1>${title}<em>.</em></h1>`;
   const meta = (a) => `<span class="ac-meta">${l(categories[a.area])} · ${l(levels[a.level])}</span>`;
+  const brief = key => l(practice[key].summary || topicIndex.get(key).definition);
+  const reference = key => byId.has(key) ? read(key) : url('temas') + '#tema-' + key;
+  const drill = key => link(url('repaso') + '#quiz-' + key,
+    t('Practicar', 'Practice') + '<span class="sr"> · ' + l(topicIndex.get(key).title) + '</span>');
+  const session = () => link(url('repaso'), t('Repaso activo', 'Active review') + '<span data-due></span>');
+  function question(key, inSession = false) {
+    const item = practice[key];
+    const label = l(topicIndex.get(key).title);
+    return `<div class="recall" data-recall="${key}">
+      ${inSession ? `<h2 tabindex="-1">${l(item.question)}</h2>` : `<p>${l(item.question)}</p>`}
+      <details><summary>${t('Ver solución', 'Show solution')}${icon('chevron-down')}</summary>
+        <div class="inside"><p>${l(item.answer)}</p>
+          ${inSession ? link(reference(key), label) : ''}
+          <div class="rate enhance">
+            <button type="button" data-grade="again">${t('Necesito practicar', 'Practice again')}</button>
+            <button type="button" data-grade="known">${t('Lo recordé', 'I remembered')}</button>
+          </div>
+          <p class="review-note" role="status"></p>
+        </div>
+      </details>
+    </div>`;
+  }
+  function study() {
+    return `<div class="study" data-session>
+      <div class="study-level enhance" role="group" aria-label="${t('Nivel de repaso', 'Review level')}">
+        <button type="button" data-mode="all" aria-pressed="true">${t('Mi repaso', 'My review')}</button>
+        ${many(levels, (name, i) => `<button type="button" data-mode="${i}" aria-pressed="false">${l(name)}</button>`)}
+      </div>
+      <div class="study-meta enhance"><span data-position></span><span data-schedule></span></div>
+      ${many(topics, item => `<article id="quiz-${item.id}" data-difficulty="${byId.get(item.id)?.level ?? 0}">${question(item.id, true)}</article>`)}
+      <div class="study-end" hidden><h2 tabindex="-1">${t('Fin del repaso', 'Review complete')}</h2>
+        <p data-result></p><div class="ac-links" data-retry></div>
+        <button type="button" data-restart>${t('Otra ronda', 'Another round')}</button></div>
+      <div class="study-nav enhance">
+        <button type="button" data-next>${t('Saltar pregunta', 'Skip question')}</button>
+      </div>
+      <div class="ac-links">${link(url('temas'), t('Elegir un tema', 'Choose a topic'))}
+        ${link(url('roadmap'), t('Estudiar en orden', 'Study in order'))}</div>
+      <details class="enhance"><summary>${t('Cómo funciona el repaso', 'How review works')}${icon('chevron-down')}</summary>
+        <div class="inside"><p>${t('Cada ronda incluye hasta cinco preguntas. Mi repaso prioriza los temas pendientes y empieza por los más sencillos cuando no hay pendientes. También puedes elegir un nivel. Desde una ficha, la ronda empieza por la pregunta elegida.', 'Each round includes up to five questions. My review prioritizes due topics and starts with the easiest new topics when none are due. You can also choose a level. You can also start from any topic card.')}</p>
+          <p>${t('Si necesitas practicar, vuelve a intentarlo hoy. Si lo recuerdas, los intervalos sugeridos son 1, 3, 7, 14 y 30 días. Son orientativos. Repetir antes de tiempo no alarga el plazo.', 'If you need practice, try again today. Successful reviews use suggested gaps of 1, 3, 7, 14 and 30 days. These are guidelines. Early practice does not extend the interval.')}</p>
+          <p>${t('Al valorar una respuesta, este navegador guarda el tema, el intervalo y la fecha de repaso. Se comparten entre idiomas en este dispositivo.', 'When you rate your answer, this browser stores the topic, interval and review date. They are shared between languages on this device.')}</p>
+          <button type="button" data-reset>${t('Borrar mis repasos', 'Clear review history')}</button>
+        </div>
+      </details>
+    </div>`;
+  }
   const tileHeading = group.length ? 'h2' : 'h3';
   const tiles = (keys) =>
     `<div class="ac-grid">${many(keys, (key) => {
       const a = byId.get(key);
-      return `<a class="ac-tile tone-${a.level}" href="${read(key)}"><div><span class="ac-icon">${icon(categories[a.area][2])}</span>${meta(a)}${icon('arrow-up-right')}</div><${tileHeading}>${l(a.title)}</${tileHeading}><p>${l(a.intro)}</p></a>`;
+      return `<a class="ac-tile tone-${a.level}" href="${read(key)}"><div><span class="ac-icon">${icon(categories[a.area][2])}</span>${meta(a)}${icon('arrow-up-right')}</div><${tileHeading}>${l(a.title)}</${tileHeading}><p>${brief(key)}</p></a>`;
     })}</div>`;
   const search = (hint, landing = false) =>
     `<div class="ac-search enhance">${glass}<input type="search" aria-label="${t('Buscar en Academy', 'Search Academy')}" name="q" placeholder="${hint}" autocomplete="off">${landing ? `<button aria-label="${t('Buscar', 'Search')}">${icon('chevron-right')}</button>` : '<kbd>/</kbd>'}</div>`;
   function home() {
     return `<section class="ac-hero"><div><div class="ac-label"><b></b>${t('Biblioteca de datos', 'Data library')}</div>${header}
     <p>${intro.academy}</p>
-    <div data-start="${url('biblioteca')}">${search(t('Buscar SQL, DAX, cohortes…', 'Search SQL, DAX, cohorts…'), true)}</div>
-    <div class="ac-quick"><span>${articles.length} ${t('artículos', 'articles')}</span><a class="ac-link" href="#ruta">${t('Ver ruta', 'View path')} ${icon('arrow-down')}</a><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
+    <div data-start="${url('biblioteca')}">${search(t('Buscar SQL, KPI, Minto…', 'Search SQL, KPI, Minto…'), true)}</div>
+    <div class="ac-quick">${session()}<a class="ac-link" href="#ruta">${t('Ver ruta', 'View path')} ${icon('arrow-down')}</a><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
     <img class="ac-art" alt="" width="520" height="360" src="/assets/academy.svg"></section>
     <section class="ac-section" id="ruta">
       <div class="ac-row"><h2>${l(pages.roadmap)}</h2>${link(url('roadmap'), t('Abrir mapa completo', 'Open full roadmap'))}</div>
@@ -123,9 +177,12 @@ export function academyPage(id, en, { icon, escape, route }) {
       .filter(([key]) => key === area)
       .flatMap(([, term]) => ['KPI', 'KPIs', 'indicador', 'indicadores', 'metrics', ...term]);
     return `<div data-library>${search(t('Buscar un tema o KPI', 'Search a topic or KPI'))}
-    <div class="ac-kpi-link">${link(url('kpis'), t('Consultar los ' + indicators.length + ' indicadores (KPIs)', 'Browse all ' + indicators.length + ' KPIs'))}</div>
+    <div class="ac-kpi-link ac-links">${session()}${link(url('kpis'), t('Consultar los ' + indicators.length + ' indicadores (KPIs)', 'Browse all ' + indicators.length + ' KPIs'))}</div>
     <p hidden data-none>${t('Sin resultados. Prueba otro término.', 'No results. Try another term.')}</p>
-    ${many(articles, (a) => `<a class="ac-item" href="${read(a.id)}" data-terms="${escape([a.id, ...a.title, ...indicatorTerms(a.id), ...a.tools.map(name), l(problems[a.problem]), ...a.steps.map(l), l(a.example), l(a.caution), ...(a.code || [])].join(' ').replaceAll('\n', ' '))}"><div>${meta(a)}<h2>${l(a.title)}</h2><p>${l(a.intro)}</p></div>${icon('chevron-right')}</a>`)}
+    <div data-results>
+    ${many(topics.filter(item => !byId.has(item.id)), item =>
+      `<a class="ac-item" href="${reference(item.id)}" data-concept data-terms="${escape([...item.title, ...item.definition, ...(item.formula || []), ...item.example, item.id === 'data-analyst' ? 'data analist' : ''].join(' '))}"><div><span class="ac-meta">${tr(groups[item.group][0])}</span><h2>${l(item.title)}</h2><p>${brief(item.id)}</p></div>${icon('chevron-right')}</a>`)}
+    ${many(articles, (a) => `<a class="ac-item" href="${read(a.id)}" data-terms="${escape([a.id, ...a.title, ...a.intro, ...practice[a.id].summary, ...indicatorTerms(a.id), ...a.tools.map(name), l(problems[a.problem]), ...a.steps.map(l), l(a.example), l(a.caution), ...(a.code || [])].join(' ').replaceAll('\n', ' '))}"><div>${meta(a)}<h2>${l(a.title)}</h2><p>${brief(a.id)}</p></div>${icon('chevron-right')}</a>`)}</div>
 </div>`;
   }
   function roadmap() {
@@ -185,7 +242,7 @@ export function academyPage(id, en, { icon, escape, route }) {
           </div>
           ${item.tools.length ? `<div><h3>${t('Herramientas', 'Tools')}</h3><dl>${many(item.tools, key =>
             `<dt>${mark(key)}${toolLabel(key)}</dt><dd>${l(toolIndex.get(key)[3])}</dd>`)}</dl></div>` : ''}
-          <div class="road-task"><h3>${t('Antes de avanzar', 'Before moving on')}</h3><p>${tr(item.practice)}</p></div>
+          <div class="road-task"><h3>${t('Antes de avanzar', 'Before moving on')}</h3><p>${tr(item.practice)}</p>${drill(item.readings.includes(item.id) ? item.id : item.readings[0])}</div>
         </div>
         <div role="navigation" class="guide-nav" aria-label="${t('Recorrido', 'Step navigation')} ${code(item)}">
           ${directions(rows[i - 1], t('Anterior', 'Previous'))}
@@ -208,9 +265,9 @@ export function academyPage(id, en, { icon, escape, route }) {
     ${many(paths, ([role, goal, keys]) => `<details><summary>${role}${icon('chevron-down')}</summary><div class="inside"><p>${tr(goal)}</p><div class="ac-links">${links(keys)}</div></div></details>`)}</section>`;
   }
   function glossary() {
-    const items = [...articles].sort((a, b) => l(a.title).localeCompare(l(b.title), t('es', 'en')));
+    const items = [...topics].sort((a, b) => l(a.title).localeCompare(l(b.title), t('es', 'en')));
     const groups = Object.groupBy(items, (a) => l(a.title)[0].normalize('NFD')[0].toUpperCase());
-    return `<div class="ac-links">${links('medidas etl rfm almacen')}${link(url('temas'), l(pages.temas))}${link(url('kpis'), l(pages.kpis))}</div><div class="ac-letters">${many(Object.keys(groups), (k) => `<a href="#letter-${k}">${k}</a>`)}</div>${many(Object.entries(groups), ([k, list]) => `<section class="ac-section" id="letter-${k}"><h2>${k}</h2>${many(list, (a) => `<div class="ac-definition">${link(read(a.id), l(a.title))}<p>${l(a.intro)}</p></div>`)}</section>`)}`;
+    return `<div class="ac-links">${session()}${link(url('temas'), l(pages.temas))}${link(url('kpis'), l(pages.kpis))}</div><div class="ac-letters">${many(Object.keys(groups), (k) => `<a href="#letter-${k}">${k}</a>`)}</div>${many(Object.entries(groups), ([k, list]) => `<section class="ac-section" id="letter-${k}"><h2>${k}</h2>${many(list, (a) => `<div class="ac-definition">${link(reference(a.id), l(a.title))}<p>${brief(a.id)}</p></div>`)}</section>`)}`;
   }
   function topicsPage() {
     const groupName = key => tr(groups[key][0]);
@@ -221,7 +278,7 @@ export function academyPage(id, en, { icon, escape, route }) {
     };
     const card = item => {
       const { id, group, title, definition, example, formula, reading, area } = item;
-      const terms = [...title, ...definition, ...pair(groups[group][0]), ...(formula || [])];
+      const terms = [...title, ...(practice[id].summary || []), ...definition, ...pair(groups[group][0]), ...(formula || [])];
       if (group === 'metrics') terms.push('indicador indicadores KPI KPIs metrics');
       if (group === 'roles') terms.push('roles perfiles profesiones');
       if (id === 'bi-analyst') terms.push('Business Intelligence Analyst');
@@ -237,7 +294,7 @@ export function academyPage(id, en, { icon, escape, route }) {
         <p>${l(definition)}</p>
         ${formula ? `<strong>${l(formula)}</strong>` : ''}
         <div class="topic-example"><h3>${t('Ejemplo', 'Example')}</h3><p>${l(example)}</p></div>
-        ${link(target, action + '<span class="sr"> · ' + l(title) + '</span>')}
+        <div class="topic-actions">${link(target, action + '<span class="sr"> · ' + l(title) + '</span>')}${drill(id)}</div>
       </article>`;
     };
     return `<div class="topic-head">
@@ -248,13 +305,14 @@ export function academyPage(id, en, { icon, escape, route }) {
       <div class="topic-tabs enhance" role="group" aria-label="${t('Filtrar por categoría', 'Filter by category')}">
         ${many(Object.entries(labels), ([key, value]) => `<button type="button" aria-pressed="${key === 'all'}" data-topic="${key}">${value}</button>`)}
       </div>
-      <div class="topic-info"><span role="status">${topics.length} ${t('temas', 'topics')}</span>
+      <div class="topic-info">${session()}<span role="status">${topics.length} ${t('temas', 'topics')}</span>
         ${link(url('kpis'), t('Fórmulas de KPIs', 'KPI formulas'))}</div>
       <div class="ac-grid" data-cards>${many(topics, card)}</div>
       <button type="button" class="topic-more enhance" hidden>${t('Ver más temas', 'Show more topics')}${icon('chevron-down')}</button>
     </div>`;
   }
   function kpis() {
+    const metricKeys = new Map(topics.filter(item => item.formula).map(item => [item.title, item.id]));
     const groups = Object.keys(Object.groupBy(indicators, (x) => x[0]));
     return `<div class="ac-links">${many(groups, (k) => link('#' + k, l(byId.get(k).title)))}</div>${many(
       groups,
@@ -262,7 +320,7 @@ export function academyPage(id, en, { icon, escape, route }) {
         `<section id="${k}" class="ac-section"><h2>${l(byId.get(k).title)}</h2><div class="ac-grid">${many(
           indicators.filter((row) => row[0] === k),
           ([, term, def, formula, result, note]) =>
-            `<div class="ac-tile"><h3>${l(term)}</h3><p>${l(def)}</p><strong>${l(formula)}</strong><em>${l(result)}</em><p>${l(note)}</p></div>`,
+            `<div class="ac-tile"><h3>${l(term)}</h3><p>${l(def)}</p><strong>${l(formula)}</strong><em>${l(result)}</em><p>${l(note)}</p>${drill(metricKeys.get(term))}</div>`,
         )}</div>${link(read(k), t('Leer el caso', 'Read the case'))}</section>`,
     )}`;
   }
@@ -275,9 +333,9 @@ export function academyPage(id, en, { icon, escape, route }) {
       [
         'how',
         t('Cómo aplicarlo', 'How to apply it'),
-        `<ol>${many(a.steps, (s) => `<li>${l(s)}</li>`)}</ol>`,
+        `<p>${l(a.intro)}</p><ol>${many(a.steps, (s) => `<li>${l(s)}</li>`)}</ol>`,
       ],
-      ['case', t('Ejemplo ilustrativo', 'Worked example'), `<p>${l(a.example)}</p>`],
+      ['case', t('Ejemplo resuelto', 'Worked example'), `<p>${l(a.example)}</p>`],
       ['pitfall', t('Qué revisar', 'What to check'), `<p>${l(a.caution)}</p>`],
       [
         'related',
@@ -310,6 +368,8 @@ export function academyPage(id, en, { icon, escape, route }) {
         t('En el portafolio', 'In the portfolio'),
         `<div class="ac-links">${project ? link(route(project, en), l(projects.find((p) => p.id === project).title)) : ''}${course ? link(route('home', en) + '#curso-' + course, t('Formación relacionada', 'Related training')) : ''}</div>`,
       ]);
+    parts.splice(3, 0, ['practice', t('Prueba sin mirar', 'Test your recall'),
+      question(a.id) + session()]);
     const step = stepFor.get(a.id);
     const next = step.readings[step.readings.indexOf(a.id) + 1];
     const resume = `<div class="ac-links road-resume">
@@ -317,13 +377,14 @@ export function academyPage(id, en, { icon, escape, route }) {
       ${next ? link(read(next), t('Siguiente lectura', 'Next reading') + ' · ' + l(byId.get(next).title)) : ''}
     </div>`;
     const index = many(parts, ([key, label]) => `<a href="#${key}">${label}</a>`);
-    return `<div class="ac-layout"><article>${meta(a)}${header}<p class="ac-intro">${l(a.intro)}</p>
+    return `<div class="ac-layout"><article>${meta(a)}${header}<p class="ac-intro">${brief(a.id)}</p>
+    <div class="ac-links lesson-jump">${link('#case', t('Ver ejemplo', 'See example'))}${link('#practice', t('Practicar', 'Practice'))}</div>
     ${a.level ? `<div class="ac-before">${t('Antes de empezar', 'Before you start')} · ${links(a.related[0])}</div>` : ''}
     <details class="ac-toc"><summary>${t('En este artículo', 'In this article')}${icon('chevron-down')}</summary>${index}</details>
     ${many(parts, ([key, label, body]) => `<section id="${key}"><h2>${label}</h2>${body}</section>`)}
     ${resume}</article><aside aria-label="${t('Índice', 'Contents')}"><strong>${t('En este artículo', 'In this article')}</strong>${index}</aside></div>`;
   }
-  const views = { academy: home, biblioteca: library, roadmap, glosario: glossary, kpis };
+  const views = { repaso: study, academy: home, biblioteca: library, roadmap, glosario: glossary, kpis };
   const body =
     id === 'temas' ? topicsPage() : id === 'academy'
       ? home()
@@ -337,7 +398,7 @@ export function academyPage(id, en, { icon, escape, route }) {
               : `<p class="ac-intro">${intro[id]}</p>` + views[id]()));
   return {
     title,
-    interactive: Boolean(article || id === 'academy' || id === 'biblioteca' || id === 'roadmap' || id === 'temas'),
+    interactive: Boolean(article || id === 'repaso' || id === 'academy' || id === 'biblioteca' || id === 'roadmap' || id === 'temas'),
     description,
     nav,
     body: `<div class="wrap ac ${id === 'academy' ? 'ac-home' : id === 'roadmap' ? 'ac-road' : id === 'temas' ? 'ac-topics' : ''}">${body}</div>`,

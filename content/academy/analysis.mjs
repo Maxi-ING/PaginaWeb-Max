@@ -15,7 +15,7 @@ export default [
     'La media reparte el total entre observaciones. La mediana es el valor central al ordenar los datos o el promedio de los dos centrales si hay una cantidad par. La dispersión describe cuánto varían.|The mean shares the total across observations. The median is the middle sorted value or the mean of the two middle values for an even count. Spread describes how much they vary.',
     [
       'Ordena tiempos y observa la forma de la distribución. Una cola larga hacia la derecha eleva la media.|Sort times and inspect the distribution. A long right tail pulls the mean up.',
-      'Usa el rango intercuartílico (Q3 − Q1) para describir la mitad central. La desviación estándar da más peso a las diferencias grandes respecto de la media.|Use the interquartile range (Q3 − Q1) to describe the middle half. Standard deviation gives more weight to large deviations from the mean.',
+      'El rango intercuartílico mide el ancho de la mitad central. Resta el percentil 25 (Q1) del percentil 75 (Q3). La desviación estándar da más peso a las diferencias grandes respecto de la media.|The interquartile range measures the width of the middle half. Subtract the 25th percentile (Q1) from the 75th (Q3). Standard deviation gives more weight to large deviations from the mean.',
     ],
     'Cinco envíos tardan 2, 2, 3, 3 y 15 días. La mediana es 3 y la media 5. Para informar la experiencia típica muestra la mediana y señala el atraso de 15 días.|Five shipments take 2, 2, 3, 3 and 15 days. The median is 3 and mean 5. To report typical experience show the median and flag the 15-day delay.',
     'Eliminar el valor 15 sin investigarlo podría ocultar la demora más importante.|Removing 15 without investigation could hide the most important delay.',
@@ -30,7 +30,7 @@ export default [
     'Probabilidad y muestreo|Probability and sampling',
     'La probabilidad cuantifica la posibilidad de un evento. La frecuencia observada la estima si los casos representan la población objetivo.|Probability quantifies the chance of an event. Observed frequency estimates it if cases represent the target population.',
     [
-      'Define población, unidad y marco de selección. Sortea clientes únicos. Para representar canales pequeños selecciona al azar dentro de cada canal.|Define population, unit and sampling frame. Sample distinct customers randomly. For small channels sample randomly within each channel.',
+      'Define a quién quieres estudiar y prepara una lista sin duplicados. Esa lista es tu marco de selección. Elige clientes al azar. Para representar canales pequeños selecciona al azar dentro de cada canal.|Define whom you want to study and prepare a list without duplicates. This is your sampling frame. Select customers at random. For small channels sample randomly within each channel.',
       'Calcula tasas por segmento y pondera con su peso en la población. Examina quién quedó sin responder.|Compute segment rates and weight by population shares. Inspect nonresponse.',
     ],
     'Si web aporta 80 % de clientes y tienda 20 %, con quejas del 5 % y 15 % la tasa ponderada es 0,8 × 5 % + 0,2 × 15 % = 7 %.|If web accounts for 80% and stores 20% of customers, complaint rates of 5% and 15% yield 0.8 × 5% + 0.2 × 15% = 7%.',
@@ -46,10 +46,10 @@ export default [
     'Intervalo de confianza para una media|Confidence interval for a mean',
     'La inferencia usa una muestra para estimar una característica poblacional. El intervalo refleja la variación que introduce el muestreo.|Inference uses a sample to estimate a population characteristic. The interval reflects variation from sampling.',
     [
-      'Para observaciones independientes de una población aproximadamente normal con desviación desconocida, calcula el error estándar s/√n.|For independent observations from an approximately normal population with unknown standard deviation compute standard error s/√n.',
-      'Multiplica por el cuantil t para n − 1 grados de libertad y suma y resta el margen a la media.|Multiply by the t critical value for n − 1 degrees of freedom and add and subtract the margin from the mean.',
+      'Para observaciones independientes de una población aproximadamente normal con desviación desconocida, calcula el error estándar s/√n. La letra s representa la desviación estándar de la muestra y n, el número de observaciones.|For independent observations from an approximately normal population with unknown standard deviation compute the standard error s/√n. Here s is the sample standard deviation and n is the number of observations.',
+      'Busca el valor crítico de la distribución t para el nivel de confianza elegido y n − 1 grados de libertad. Multiplícalo por el error estándar. Suma y resta ese margen a la media.|Look up the two-sided t critical value for the chosen confidence level and n − 1 degrees of freedom. Multiply by the standard error. Add and subtract this margin from the mean.',
     ],
-    'Con 25 entregas aleatorias, media 10 días y s = 2, el error estándar es 0,4. Al 95 %, t ≈ 2,064. El intervalo para la media va de 9,17 a 10,83 días.|With 25 random deliveries, mean 10 days and s = 2, standard error is 0.4. At 95%, t ≈ 2.064. The interval for the mean spans 9.17 to 10.83 days.',
+    'Con 25 entregas aleatorias, media 10 días y s = 2, el error estándar es 2 / √25 = 0,4 días. Al 95 %, el margen es 2,064 × 0,4 ≈ 0,83. El intervalo para la media es 10 ± 0,83, de 9,17 a 10,83 días.|With 25 random deliveries, mean 10 days and s = 2, the standard error is 2 / √25 = 0.4 days. At 95%, the margin is 2.064 × 0.4 ≈ 0.83. The interval for the mean is 10 ± 0.83, from 9.17 to 10.83 days.',
     'El 95 % describe la cobertura del procedimiento al repetir el muestreo. Para una entrega individual se necesita un intervalo de predicción.|95% describes procedure coverage under repeated sampling. An individual delivery needs a prediction interval.',
   ),
   stat(
@@ -62,10 +62,11 @@ export default [
     'Pruebas de hipótesis y A/B|Hypothesis tests and A/B experiments',
     'Una prueba A/B asigna al azar dos variantes. La hipótesis nula propone aquí igual conversión. El valor p es la probabilidad de observar un estadístico tan extremo como el obtenido o más, si se cumplen la hipótesis nula y los supuestos del modelo.|An A/B test randomly assigns two variants. Here the null hypothesis specifies equal conversion. The p-value is the probability of observing a test statistic at least as extreme as the one obtained, assuming the null hypothesis and model assumptions hold.',
     [
-      'Elige métrica, efecto mínimo útil, tamaño de muestra y regla de cierre antes de iniciar. Asigna por cliente y mide una conversión por cliente.|Choose metric, minimum useful effect, sample size and stopping rule in advance. Assign by customer and measure one conversion per customer.',
-      'Calcula diferencia B − A y su intervalo. Para muestras independientes grandes usa error estándar √(pA(1−pA)/nA + pB(1−pB)/nB). Contrasta el cero y el umbral comercial.|Compute B − A and its interval. For large independent samples use standard error √(pA(1−pA)/nA + pB(1−pB)/nB). Compare with zero and the business threshold.',
+      'Elige métrica, efecto mínimo útil, tamaño de muestra y regla de cierre antes de iniciar. Asigna cada cliente al azar a un grupo. Registra si convirtió al menos una vez.|Choose metric, minimum useful effect, sample size and stopping rule in advance. Randomly assign each customer to one group. Record whether each converted at least once.',
+      'Calcula la tasa de cada grupo como proporción (pA y pB) y registra cuántos clientes hay en cada uno (nA y nB). La diferencia es pB − pA.|Compute each conversion rate as a proportion (pA and pB) and record each group size (nA and nB). The difference is pB − pA.',
+      'Con grupos independientes y suficientes conversiones y no conversiones en ambos, estima el error estándar con √(pA(1−pA)/nA + pB(1−pB)/nB). Contrasta el cero y el umbral comercial.|For independent groups with enough conversions and non-conversions in both, estimate standard error using √(pA(1−pA)/nA + pB(1−pB)/nB). Compare with zero and the business threshold.',
     ],
-    'A convierte 100 de 1000 y B 120 de 1000. La diferencia es +2 puntos porcentuales. Con 1,96 errores estándar, el intervalo aproximado al 95 % va de −0,74 a +4,74 puntos. Aún cabe una caída.|A converts 100 of 1000 and B 120 of 1000. The difference is +2 percentage points. With 1.96 standard errors the approximate 95% interval spans −0.74 to +4.74 points. A decline remains plausible.',
+    'A convierte 100 de 1000 y B 120 de 1000. La diferencia es +2 puntos porcentuales. El error estándar es de 1,40 puntos. Al 95 %, el intervalo aproximado es 2 ± 1,96 × 1,40. Va de −0,74 a +4,74 puntos. Aún cabe una caída.|A converts 100 of 1000 and B 120 of 1000. The difference is +2 percentage points. The standard error is 1.40 points. The approximate 95% interval is 2 ± 1.96 × 1.40, spanning −0.74 to +4.74 points. A decline remains plausible.',
     'El valor p no da la probabilidad de que la hipótesis sea verdadera. Mirar cada hora y detenerse al primer resultado favorable altera la tasa de falsas alarmas.|A p-value does not give the probability that the hypothesis is true. Checking hourly and stopping at the first favorable result alters the false positive rate.',
   ),
   stat(
@@ -129,7 +130,7 @@ export default [
       'Define fecha prometida y cantidades por pedido. Cuenta una vez cada pedido que cumpla ambas condiciones sobre todos los que vencían.|Define promised date and quantities by order. Count each order meeting both conditions once over all due orders.',
       'Cruza fallos con días de reposición, faltantes y costo por envío. Separa demoras de proveedor de las del transporte.|Cross failures with replenishment days, shortages and shipping cost. Separate supplier and transit delays.',
     ],
-    'De 100 pedidos vencidos, 90 llegaron a tiempo, pero 8 de esos llegaron incompletos. OTIF es 82 %. Revisa abastecimiento antes de pagar por transporte más rápido.|Of 100 due orders, 90 arrived on time but 8 of those were incomplete. OTIF is 82%. Review replenishment before paying for faster transport.',
+    'De 100 pedidos con fecha prometida este mes, 90 llegaron a tiempo, pero 8 de esos llegaron incompletos. OTIF = (90 − 8) / 100 = 82 %. Revisa abastecimiento antes de pagar por transporte más rápido.|Of 100 due orders, 90 arrived on time but 8 of those were incomplete. OTIF = (90 − 8) / 100 = 82%. Review replenishment before paying for faster transport.',
     'Calcular solo sobre pedidos entregados invisibiliza atrasos abiertos. Una rotación alta puede ocultar quiebres de stock.|Using only delivered orders hides overdue items. High turnover can mask stockouts.',
   ),
   biz(
@@ -299,7 +300,7 @@ export default [
       'Delimita fecha, proceso y frecuencia. Pregunta por qué en cada paso y dibuja causas alternativas de personas, proceso y sistemas.|Bound the date, process and frequency. Ask why at each step and map alternative people, process and system causes.',
       'Busca registros que distingan las hipótesis. Ensaya una corrección acotada y revisa la recurrencia.|Seek records that distinguish hypotheses. Pilot a limited correction and check recurrence.',
     ],
-    'Si el atraso comienza antes de despachar, contrasta las horas de preparación con el corte del transportista. Prueba adelantar el picking en un turno comparable.|If delay starts before dispatch, compare packing timestamps with carrier cutoff. Test earlier picking in a comparable shift.',
+    'Si el atraso comienza antes de despachar, contrasta las horas de preparación con el corte del transportista. Prueba adelantar la preparación de pedidos en un turno comparable.|If delay starts before dispatch, compare packing timestamps with carrier cutoff. Test earlier picking in a comparable shift.',
     'Una cadena de preguntas puede terminar en una opinión. Pide evidencia para cada vínculo.|A chain of questions can end in opinion. Require evidence for each link.',
   ),
   method(
