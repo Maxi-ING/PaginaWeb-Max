@@ -185,6 +185,27 @@ export function academyPage(id, en, { icon, escape, route }) {
     ${many(articles, (a) => `<a class="ac-item" href="${read(a.id)}" data-terms="${escape([a.id, ...a.title, ...a.intro, ...practice[a.id].summary, ...indicatorTerms(a.id), ...a.tools.map(name), l(problems[a.problem]), ...a.steps.map(l), l(a.example), l(a.caution), ...(a.code || [])].join(' ').replaceAll('\n', ' '))}"><div>${meta(a)}<h2>${l(a.title)}</h2><p>${brief(a.id)}</p></div>${icon('chevron-right')}</a>`)}</div>
 </div>`;
   }
+  function careerPath({ role, goal, stages, task }) {
+    return `<details class="career">
+      <summary><strong>${role}</strong><span>${tr(goal)}</span>${icon('chevron-down')}</summary>
+      <div class="career-stages">
+        ${many(stages, ([title, objective, keys], i) => `<section>
+          <h3><span>${t('Etapa', 'Stage')} ${i + 1}</span>${tr(title)}</h3>
+          <p>${tr(objective)}</p>
+          <ol>${many(keys.split(' '), key => `<li>${links(key)}</li>`)}</ol>
+        </section>`)}
+      </div>
+      <div class="career-case">
+        <div><h3>${t('Caso práctico', 'Practice case')}</h3>
+          ${links(task.reading)}</div>
+        <div><p>${tr(task.question)}</p>
+          <details><summary>${t('Solución del caso', 'Case solution')}${icon('chevron-down')}</summary>
+            <p>${tr(task.answer)}</p>
+          </details>
+        </div>
+      </div>
+    </details>`;
+  }
   function roadmap() {
     const toolLabel = key => key === 'M' ? t('Lenguaje M', 'M language') : key;
     const mark = key => {
@@ -262,7 +283,8 @@ export function academyPage(id, en, { icon, escape, route }) {
     <div class="roadmap">${many(phases, lane)}</div>
     <div id="temas">${many(steps, guide)}</div>
     <section class="ac-section" id="perfiles"><h2>${t('Rutas por perfil', 'Career paths')}</h2>
-    ${many(paths, ([role, goal, keys]) => `<details><summary>${role}${icon('chevron-down')}</summary><div class="inside"><p>${tr(goal)}</p><div class="ac-links">${links(keys)}</div></div></details>`)}</section>`;
+    <p>${t('Elige un perfil y sigue las tres etapas en orden. Al final, intenta resolver el caso antes de ver la solución.', 'Choose a role and follow the three stages in order. Try the practice case before opening the solution.')}</p>
+    ${many(paths, careerPath)}</section>`;
   }
   function glossary() {
     const items = [...topics].sort((a, b) => l(a.title).localeCompare(l(b.title), t('es', 'en')));

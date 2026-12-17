@@ -315,3 +315,117 @@
 @media (max-width: 1120px) {
   :root:has(.ac-road) { scroll-behavior: auto; }
 }
+
+// Rutas profesionales. Las pistas compartidas alinean incluso los títulos de dos líneas.
+.ac-road #perfiles {
+  --inset: clamp(18px, 2vw, 32px);
+  > p { margin: 6px 0 24px; color: var(--muted); }
+  .career {
+    margin-top: 12px;
+    overflow: clip;
+    > summary {
+      display: grid;
+      grid-template-columns: calc((100% + 2 * var(--inset)) / 3) 1fr auto;
+      gap: 8px 0;
+      > :is(strong, span) { padding-right: var(--inset); }
+      min-height: 80px;
+      padding: 18px var(--inset);
+      strong { font-weight: 640; font-size: 1.18rem; }
+      span { font-size: 1rem; font-weight: 420; letter-spacing: normal; color: var(--muted); }
+    }
+    > summary:hover strong, &[open] > summary strong { color: var(--accent); }
+    summary:focus-visible { outline-offset: -4px; }
+  }
+  .career-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 26px 0;
+    counter-reset: reading;
+    background: var(--bg);
+    border-block: 1px solid var(--line);
+    section {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      padding-inline: var(--inset);
+      + section { border-left: 1px solid var(--line); }
+    }
+    h3 span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: .85rem;
+      color: var(--accent);
+    }
+    p { color: var(--muted); font-size: .97rem; margin: 8px 0 17px; line-height: 1.5; }
+    ol {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      align-items: baseline;
+      border-top: 1px solid var(--line);
+      counter-increment: reading;
+      &::before {
+        content: counter(reading, decimal-leading-zero);
+        flex: none;
+        white-space: nowrap;
+        color: var(--muted);
+        font-size: .78rem;
+        font-variant-numeric: tabular-nums;
+        margin-right: 12px;
+      }
+    }
+    a { width: 100%; line-height: 1.4; padding: 10px 0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  }
+  .career-case {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    padding-block: 22px;
+    > div { padding-inline: var(--inset); }
+    h3 { font-size: 1.1rem; }
+    p { font-size: 1rem; line-height: 1.55; }
+    details {
+      margin: 6px 0 0;
+      background: none;
+      border: 0;
+      &:not([open]) summary .icon { transform: none; }
+      summary {
+        width: fit-content;
+        color: var(--accent);
+        min-height: 40px;
+        font-size: 1rem;
+        padding: 4px 0;
+        letter-spacing: normal;
+        &:focus-visible { outline-offset: 2px; }
+      }
+      p { padding: 10px 0 0; border-top: 1px solid var(--line); }
+    }
+  }
+  @media (max-width: 980px) {
+    .career > summary {
+      grid-template-columns: 1fr auto;
+      gap: 5px 16px;
+      > :is(strong, span) { padding-right: 0; }
+      span { grid-column: 1; }
+      .icon { grid-area: 1 / 2; }
+    }
+  }
+  @media (max-width: 800px) {
+    .career-stages, .career-case { grid-template-columns: 1fr; }
+    .career-stages {
+      padding: 0;
+      section {
+        display: block;
+        padding-block: 20px 12px;
+        + section { border-left: 0; border-top: 1px solid var(--line); }
+      }
+      ol { display: block; }
+    }
+    .career-case { gap: 9px; padding-block: 18px; }
+  }
+}

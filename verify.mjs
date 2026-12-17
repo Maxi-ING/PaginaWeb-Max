@@ -270,12 +270,25 @@ for (const a of articles) {
   }
 }
 for (const key of Object.values(skillMap)) assert.ok(byId.has(key), key);
-for (const [role, , keys] of paths) {
+for (const { role, goal, stages, task } of paths) {
   const seen = new Set();
-  for (const key of keys.split(' ')) {
+  assert.equal(stages.length, 3, role);
+  const copy = [goal, task.question, task.answer];
+  for (const [title, objective, keys] of stages) {
+    assert.equal(keys.split(' ').length, 4, role);
+    copy.push(title, objective);
+  }
+  for (const text of copy) bilingual(text.split('|'));
+  for (const key of [...stages.flatMap(([, , keys]) => keys.split(' ')), task.reading]) {
     const article = byId.get(key);
-    assert.ok(article && (!article.level || seen.has(article.related[0])), role + ' · ' + key);
+    assert.ok(!seen.has(key) && article && (!article.level || seen.has(article.related[0])), role + ' · ' + key);
     seen.add(key);
+  }
+  for (const [lang, prefix] of ['', 'en/'].entries()) {
+    const page = read(prefix + 'academy/roadmap/index.html');
+    const block = page.split('<strong>' + role + '</strong>')[1].split('<details class="career">')[0];
+    for (const text of copy) assert.ok(block.includes(text.split('|')[lang]), role);
+    for (const key of seen) assert.ok(block.includes('href="/' + prefix + 'academy/' + byId.get(key).area + '/' + key + '/"'), key);
   }
 }
 for (const [key, ...values] of indicators) {
