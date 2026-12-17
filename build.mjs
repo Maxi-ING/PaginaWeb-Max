@@ -56,8 +56,6 @@ function render(en, id, project) {
         : id === 'brief'
           ? view
           : t('Analista de Datos', 'Data Analyst')) + ' | Max Huaman Tocto';
-  const headline = (p) =>
-    p.id === 'etl' ? l(p.metric) + ' ' + l(p.label) : t('El ', '') + l(p.metric) + ' ' + l(p.label);
   const description = info
     ? (id === 'privacy'
       ? t('Cómo se gestionan tus preferencias, búsquedas y mensajes en el portafolio y Academy.', 'How preferences, searches and messages are handled on this portfolio and Academy.')
@@ -65,7 +63,7 @@ function render(en, id, project) {
     : ac
     ? ac.description
     : project
-      ? headline(project)
+      ? l(project.purpose)
       : id === 'brief'
         ? t(
             'Perfil, formación, proyectos, CV y contacto de Max Huaman en un minuto.',
@@ -193,7 +191,7 @@ function render(en, id, project) {
  <a href="${caseUrl(p)}">
  <div><h3>${l(p.title)}</h3><p class="stack">${p.stack}</p></div>
  <div class="poster" aria-hidden="true">${delayed(p)}</div>
- <p class="finding"><strong>${l(p.metric)}</strong> ${l(p.label)}</p>${icon('arrow-up-right')}
+ <p class="purpose">${l(p.purpose)}</p>${icon('arrow-up-right')}
  </a></article>`,
  )}</div></section>`;
   const skills = `<section class="wrap section" id="habilidades">
@@ -234,8 +232,8 @@ function render(en, id, project) {
  <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
  <div class="cta"><a class="button primary" href="${cv}" download>${icon('download')} ${t('Descargar CV', 'Download CV')}</a>
  ${contact}</div>
- <div class="brief-grid" id="resultados"><div><h2>${t('Resultados destacados', 'Selected results')}</h2>
- ${list(projects, (p) => `<a class="result" href="${caseUrl(p)}"><b>${l(p.title)} ${icon('arrow-up-right')}</b><p>${headline(p)}</p></a>`)}</div>
+ <div class="brief-grid" id="resultados"><div><h2>${t('Proyectos destacados', 'Featured projects')}</h2>
+ ${list(projects, (p) => `<a class="result" href="${caseUrl(p)}"><b>${l(p.title)} ${icon('arrow-up-right')}</b><p>${l(p.purpose)}</p></a>`)}</div>
  <div><h2>${t('Formación complementaria', 'Course credentials')}</h2>${list(courses, (c) => `<a class="result" href="${c.url}"><small>${c.provider} · ${c.id === 'cisco' ? t('Insignia', 'Badge') : t('Curso finalizado', 'Course completed')}</small>${l(c.title)} ${icon('arrow-up-right')}</a>`)}
  </div></div></section>`;
 
@@ -246,7 +244,7 @@ function render(en, id, project) {
       ['Pregunta de negocio', 'Business question'],
       ['Datos y método', 'Data and method'],
       ['Resultados', 'Findings'],
-      ['Qué probaría', 'What I would test'],
+      ['Qué decisión tomaría', 'What I would do next'],
     ];
     const types = {
       text: 'texto',
@@ -263,6 +261,7 @@ function render(en, id, project) {
       : '';
     return `<article class="wrap section report">
  <div class="split"><div><p class="eyebrow">${p.stack}</p><h1>${l(p.title)}</h1>
+ <p class="purpose">${l(p.purpose)}</p>
  <p class="metric"><strong>${l(p.metric)}</strong> ${l(p.label)}</p></div>
  <figure><a href="${imageUrl(p)}">${poster(p, true)}</a><figcaption>${l(p.image.title)} · <a href="${repo}blob/main/${p.image.source}">${t('Ver original', 'View original')}</a></figcaption></figure></div>
  <div class="case-body"><div>

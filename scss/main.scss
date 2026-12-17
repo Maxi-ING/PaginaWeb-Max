@@ -1045,6 +1045,11 @@ small,
 figcaption {
   margin-top: 14px;
 }
+.report .purpose {
+  max-width: 46ch;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
 .metric {
   font-size: 1.22rem;
   max-width: 38ch;
