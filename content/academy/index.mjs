@@ -7,31 +7,106 @@ import { pair } from './schema.mjs';
 export const articles = [...sql, ...tools, ...analysis, ...advanced, ...applied];
 export const byId = new Map(articles.map((a) => [a.id, a]));
 export const paths = [
-  [
-    'Data Analyst',
-    'Explica una variación comercial y comprueba si la mezcla de clientes cambió.|Explain a sales change and check whether customer mix shifted.',
-    'ventas busquedas tablas-dinamicas consultas joins ventanas python pandas eda clientes cohortes mece pareto',
-  ],
-  [
-    'Business Intelligence Analyst',
-    'Entrega un modelo reutilizable con medidas, permisos y fecha de corte.|Deliver a reusable model with measures, permissions and cutoff.',
-    'consultas joins estrella power-query medidas tiempo rls narrativa',
-  ],
-  [
-    'Business Analyst',
-    'Delimita un problema de proceso y recomienda una acción con impacto medible.|Scope a process issue and recommend an action with measurable impact.',
-    'ventas busquedas dispersion mece pareto causa finanzas escenarios logistica power-apps power-automate minto',
-  ],
-  [
-    'Data Engineer',
-    'Diseña una carga repetible y demuestra que los totales se conservan.|Design a repeatable load and demonstrate that totals reconcile.',
-    'faltantes linaje consultas integridad estrella python pandas api etl almacen spark databricks',
-  ],
-  [
-    'Data Scientist',
-    'Evalúa una predicción con datos separados y comunica su incertidumbre.|Evaluate a prediction on held-out data and communicate uncertainty.',
-    'dispersion muestreo intervalo regresion python pandas eda prediccion clasificacion sobreajuste pronostico',
-  ],
+  {
+    role: 'Data Analyst',
+    goal: 'Explica por qué cambian las ventas y qué grupos de clientes vuelven a comprar.|Explain changes in sales and identify which customer groups buy again.',
+    stages: [
+      ['Ventas y pedidos|Sales and orders',
+        'Calcula cuánto se vende por pedido y compara el resultado en Excel y SQL.|Calculate sales per order and compare your results in Excel and SQL.',
+        'ventas busquedas tablas-dinamicas consultas'],
+      ['Preparación de datos|Data preparation',
+        'Une pedidos y clientes, revisa duplicados y resume las compras por mes.|Join orders to customers, check for duplicates and summarize purchases by month.',
+        'joins ventanas python pandas'],
+      ['Comportamiento del cliente|Customer behavior',
+        'Si caen las ventas, identifica qué grupos de clientes explican la mayor parte de la caída.|If sales decline, identify the customer groups that account for most of the drop.',
+        'eda mece pareto clientes'],
+    ],
+    task: {
+      reading: 'cohortes',
+      question: 'De los 100 clientes nuevos de enero, 30 volvieron en febrero. De los 200 nuevos de febrero, 40 volvieron en marzo. ¿Qué grupo tuvo mayor retención al primer mes?|Of 100 new customers in January, 30 returned in February. Of 200 new customers in February, 40 returned in March. Which group had higher first-month retention?',
+      answer: 'El grupo de enero retuvo al 30 % (30 de 100) y el de febrero al 20 % (40 de 200). Aunque volvieron más personas del segundo grupo, su tasa fue 10 puntos porcentuales menor. Revisa qué cambió en la captación de febrero.|January retained 30% (30 of 100) and February retained 20% (40 of 200). More people returned from the second group, but its rate was 10 percentage points lower. Check how customer acquisition changed in February.',
+    },
+  },
+  {
+    role: 'Business Intelligence Analyst',
+    goal: 'Construye un panel de ventas en Power BI con indicadores que cada región pueda verificar.|Build a Power BI sales dashboard with metrics each region can verify.',
+    stages: [
+      ['Origen de las ventas|Sales records',
+        'Define qué cuenta como venta y comprueba que cada pedido se sume una sola vez.|Define a sale and check that each order is counted once.',
+        'ventas consultas joins faltantes'],
+      ['Modelo y medidas|Model and measures',
+        'Relaciona productos, fechas y ventas para comparar períodos equivalentes en DAX.|Connect products, dates and sales to compare equivalent periods in DAX.',
+        'estrella power-query medidas tiempo'],
+      ['Panel y publicación|Dashboard and publishing',
+        'Elige el gráfico, prueba los filtros y verifica qué datos ve cada responsable.|Choose a chart, test the filters and verify which records each manager can see.',
+        'graficos parametros rls narrativa'],
+    ],
+    task: {
+      reading: 'minto',
+      question: 'El panel muestra S/ 60 000 hasta el 15 de mayo y S/ 100 000 en todo abril. Del 1 al 15 de abril se vendieron S/ 50 000. ¿Qué titular presentarías a gerencia?|The dashboard shows S/ 60,000 through May 15 and S/ 100,000 for all of April. Sales for April 1–15 were S/ 50,000. What headline would you present to management?',
+      answer: 'Las ventas de la primera quincena crecieron un 20 % frente al mismo período de abril. El aumento fue de S/ 10 000 sobre una base de S/ 50 000. Muestra la fecha de corte para que nadie interprete el dato como un cierre mensual.|Sales for the first 15 days rose 20% compared with the same period in April. The increase was S/ 10,000 on a base of S/ 50,000. Show the cutoff date so readers know the month is still in progress.',
+    },
+  },
+  {
+    role: 'Business Analyst',
+    goal: 'Detecta problemas de inventario y diseña un proceso para resolver las diferencias de stock.|Identify inventory issues and design a process to resolve stock discrepancies.',
+    stages: [
+      ['Medición del problema|Measuring the problem',
+        'Cruza ventas y existencias para detectar qué productos presentan diferencias.|Compare sales and stock records to find products with discrepancies.',
+        'ventas busquedas dispersion logistica'],
+      ['Causas y prioridades|Causes and priorities',
+        'Agrupa las incidencias, investiga sus causas y estima cuánto cuesta cada una.|Group incidents, investigate their causes and estimate the cost of each.',
+        'mece pareto causa finanzas'],
+      ['Diseño del proceso|Process design',
+        'Compara opciones, registra incidencias en Power Apps y asigna la revisión con Power Automate.|Compare options, log incidents in Power Apps and assign reviews with Power Automate.',
+        'escenarios power-apps power-automate narrativa'],
+    ],
+    task: {
+      reading: 'minto',
+      question: 'De 50 diferencias de inventario, 32 corresponden a devoluciones sin registrar. ¿Qué cambio probarías primero y cómo sabrías si funcionó?|Of 50 stock discrepancies, 32 involve unrecorded returns. What would you test first and how would you measure success?',
+      answer: 'Probaría un registro de devoluciones con responsable y aviso de pendientes. Ese grupo reúne el 64 % de las incidencias (32 de 50). Compararía las devoluciones sin registrar por cada 100 devoluciones antes y después de la prueba.|I would test a returns log with an assigned owner and reminders for pending entries. This group accounts for 64% of incidents (32 of 50). Compare unrecorded returns per 100 returns before and after the trial.',
+    },
+  },
+  {
+    role: 'Data Engineer',
+    goal: 'Automatiza la carga de pedidos y comprueba que al repetirla se conserven los totales.|Automate order imports and verify that rerunning them preserves the totals.',
+    stages: [
+      ['Calidad y origen|Quality and sources',
+        'Documenta de dónde viene cada campo y define una clave única por pedido.|Document the source of each field and define a unique key per order.',
+        'faltantes linaje consultas integridad'],
+      ['Carga y limpieza|Ingestion and cleaning',
+        'Extrae pedidos de una API y aplica las mismas reglas de limpieza en cada ejecución.|Fetch orders from an API and apply the same cleaning rules on every run.',
+        'python pandas api etl'],
+      ['Almacenamiento y escala|Storage and scale',
+        'Organiza las tablas para consultas y comprueba los totales al procesar datos por partes.|Organize tables for queries and reconcile totals when processing data in partitions.',
+        'estrella almacen joins spark'],
+    ],
+    task: {
+      reading: 'databricks',
+      question: 'Un archivo trae 500 pedidos únicos. Tras cargarlo dos veces aparecen 1 000 filas en la tabla de pedidos limpios. ¿Dónde corregirías el problema y qué comprobarías?|A file contains 500 unique orders. After two imports, the cleaned orders table has 1,000 rows. Where would you fix the issue and what would you check?',
+      answer: 'Conserva el original en la capa bronce. En la capa plata, usa el identificador del pedido para actualizar registros existentes e insertar solo los nuevos. Al repetir la carga deben quedar 500 pedidos y el mismo importe total.|Keep the raw file in the bronze layer. In the silver layer, use order IDs to update existing records and insert only new ones. Rerunning the import should leave 500 orders and the same total amount.',
+    },
+  },
+  {
+    role: 'Data Scientist',
+    goal: 'Evalúa si un modelo puede anticipar la demanda mejor que una regla sencilla.|Test whether a model forecasts demand better than a simple rule.',
+    stages: [
+      ['Bases estadísticas|Statistical foundations',
+        'Describe cuánto varía la demanda y con qué precisión puedes estimar su media.|Describe how demand varies and how precisely you can estimate the mean.',
+        'dispersion muestreo intervalo regresion'],
+      ['Exploración en Python|Exploration in Python',
+        'Prepara las ventas por fecha y busca patrones semanales y valores atípicos.|Prepare sales by date and look for weekly patterns and outliers.',
+        'python pandas eda graficar'],
+      ['Pruebas del modelo|Model evaluation',
+        'Distingue entre predecir cantidades y clasificar eventos. Reserva datos para evaluar el modelo.|Distinguish predicting quantities from classifying events. Hold out data to evaluate the model.',
+        'crisp-dm prediccion clasificacion sobreajuste'],
+    ],
+    task: {
+      reading: 'pronostico',
+      question: 'En las mismas cuatro semanas de prueba, el modelo se equivoca en promedio por 12 unidades y la regla de repetir la venta semanal anterior por 9. ¿Qué usarías para la próxima semana?|Over the same four test weeks, the model has a mean absolute error of 12 units. Using the previous week’s sales gives an error of 9 units. Which would you use next week?',
+      answer: 'Usaría la venta de la semana anterior. Su error absoluto medio fue 3 unidades menor. Antes de generalizar el resultado, repetiría la comparación en más semanas, siempre entrenando solo con datos anteriores a cada pronóstico.|I would use the previous week’s sales. Its mean absolute error was 3 units lower. Before generalizing, repeat the comparison over more weeks, training only on data available before each forecast.',
+    },
+  },
 ];
 export const indicators = [
   [
