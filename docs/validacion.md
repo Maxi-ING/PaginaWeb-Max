@@ -61,8 +61,8 @@ La cuenta consultada indica Hobby. El portafolio tiene finalidad personal. Se re
 
 La primera solicitud de creación devolvió HTTP 403. La importación de la rama `main` desde la interfaz de Vercel sí se completó después de la verificación de identidad. El proyecto se publicó con el nombre `paginaweb-max` en el plan Hobby.
 
-- Se abrió la [portada pública](https://paginaweb-max.vercel.app/), se avanzó y retrocedió en el carrusel y se comprobó el contenido de las doce rutas que aparecen en el [sitemap](https://paginaweb-max.vercel.app/sitemap.xml).
-- Se recargó [Calidad de datos](https://paginaweb-max.vercel.app/proyectos/etl/) y se encontró el ejemplo TXN_7482416. Se verificó el inicio de descarga de los CV desde las vistas de reclutador [en español](https://paginaweb-max.vercel.app/reclutador/) y [en inglés](https://paginaweb-max.vercel.app/en/recruiter/).
+- Se abrió la portada pública, se avanzó y retrocedió en el carrusel y se comprobó el contenido de las doce rutas que aparecen en el sitemap.
+- Se recargó Calidad de datos y se encontró el ejemplo TXN_7482416. Se verificó el inicio de descarga de los CV desde las vistas de reclutador en español y en inglés.
 - Una ruta inexistente mostró la vista 404 personalizada. Quedan sin medir el código de respuesta HTTP, las cabeceras efectivamente servidas, el consumo, la indexación y los indicadores de experiencia de usuarios reales.
 
 ## Evaluación editorial y técnica

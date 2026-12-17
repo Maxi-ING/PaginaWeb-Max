@@ -2,7 +2,7 @@
 
 ¿Qué explica la diferencia entre dos tiendas que venden el mismo número de pedidos deportivos? ¿Qué ventas tienen datos suficientes para entrar en un reporte? Este portafolio reúne cuatro proyectos donde parto de una pregunta, reviso la calidad de la información y propongo qué decisión conviene evaluar.
 
-[Ver portafolio](https://paginaweb-max.vercel.app/) · [Modo reclutador](https://paginaweb-max.vercel.app/reclutador/) · [English](https://paginaweb-max.vercel.app/en/) · [Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
+[Notion](https://flower-jasmine-a3b.notion.site/Max-Huaman-Tocto-Data-Analyst-3bf711ab61248075a6bec2a8087d1862) · [LinkedIn](https://www.linkedin.com/in/max-huaman-data/) · [GitHub](https://github.com/Maxi-ING)
 
 <p align="center"><img src="assets/projects/nexamart.webp" width="680" alt="Resumen ejecutivo original de NexaMart"></p>
 
@@ -29,18 +29,16 @@ NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial p
 
 ## Academy
 
-[Explorar Academy](https://paginaweb-max.vercel.app/academy/) · [English](https://paginaweb-max.vercel.app/en/academy/) · [Biblioteca](https://paginaweb-max.vercel.app/academy/biblioteca/) · [Roadmap](https://paginaweb-max.vercel.app/academy/roadmap/) · [Glosario](https://paginaweb-max.vercel.app/academy/glosario/) · [Temas](https://paginaweb-max.vercel.app/academy/temas/) · [Fórmulas de KPIs](https://paginaweb-max.vercel.app/academy/kpis/)
-
-En [Repaso activo](https://paginaweb-max.vercel.app/academy/repaso/) puedes practicar con 90 preguntas en español e inglés, ver la solución después de responder y elegir qué volver a estudiar. El navegador guarda las próximas fechas cuando valoras tus respuestas. Puedes borrar el historial en **Cómo funciona el repaso**.
+En Repaso activo puedes practicar con 90 preguntas en español e inglés, ver la solución después de responder y elegir qué volver a estudiar. El navegador guarda las próximas fechas cuando valoras tus respuestas. Puedes borrar el historial en **Cómo funciona el repaso**.
 
 En **Temas** puedes buscar definiciones y ejemplos por categoría. Las primeras fichas explican qué es un KPI, cómo usar la pirámide de Minto y qué hace un analista de datos. El enlace a fórmulas conserva los 13 indicadores.
 
-El mapa de Academy organiza las 41 herramientas y los 60 artículos en 20 pasos con ejercicios. Puedes buscar un tema, seguir una de las cinco rutas profesionales o avanzar desde la primera pregunta de negocio hasta la especialización. En [Rutas por perfil](https://paginaweb-max.vercel.app/academy/roadmap/#perfiles) puedes comparar objetivos. Cada ruta reúne tres etapas de cuatro lecturas y un caso práctico con una lectura de apoyo y una solución desplegable. Cada lectura te lleva de vuelta a su paso. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
+El mapa de Academy organiza las 41 herramientas y los 60 artículos en 20 pasos con ejercicios. Puedes buscar un tema, seguir una de las cinco rutas profesionales o avanzar desde la primera pregunta de negocio hasta la especialización. En Rutas por perfil puedes comparar objetivos. Cada ruta reúne tres etapas de cuatro lecturas y un caso práctico con una lectura de apoyo y una solución desplegable. Cada lectura te lleva de vuelta a su paso. Los niveles indican la dificultad de cada lectura. Las competencias y credenciales personales se documentan en el portafolio.
 
-- Para empezar, abre [SQL de uso frecuente](https://paginaweb-max.vercel.app/academy/sql/frecuentes/) o [Cómo elegir un gráfico](https://paginaweb-max.vercel.app/academy/tableau/graficos/).
-- Para automatizar una revisión de inventario, define primero qué cantidades comparar. En el [paso 13](https://paginaweb-max.vercel.app/academy/roadmap/#paso-power-apps) registra la diferencia con Power Apps. En el [paso 14](https://paginaweb-max.vercel.app/academy/roadmap/#paso-power-automate) usa Power Automate para enviarla a revisión.
-- Para practicar, reproduce el ranking de [funciones de ventana](https://paginaweb-max.vercel.app/academy/sql/ventanas/) y compara su resultado con la tabla. Consulta también la [guía SQL del autor](https://github.com/Maxi-ING/CodigoSQL-Indicaciones).
-- Para profundizar, explora [inteligencia temporal](https://paginaweb-max.vercel.app/academy/power-bi/tiempo/) o [sobreajuste y fuga de información](https://paginaweb-max.vercel.app/academy/ciencia/sobreajuste/).
+- Para empezar, abre SQL de uso frecuente o Cómo elegir un gráfico.
+- Para automatizar una revisión de inventario, define primero qué cantidades comparar. En el paso 13 registra la diferencia con Power Apps. En el paso 14 usa Power Automate para enviarla a revisión.
+- Para practicar, reproduce el ranking de funciones de ventana y compara su resultado con la tabla. Consulta también la [guía SQL del autor](https://github.com/Maxi-ING/CodigoSQL-Indicaciones).
+- Para profundizar, explora inteligencia temporal o sobreajuste y fuga de información.
 
 [Guía de mantenimiento y auditoría de Academy](docs/academy.md)
 
@@ -92,7 +90,7 @@ Abre [localhost:4173](http://localhost:4173/). Python solo sirve archivos durant
 
 Cada cambio parte de `dev` en una rama `feature/*` o `fix/*`. Abre un pull request hacia `dev` con el alcance y las pruebas. Repite las comprobaciones integradas y prepara un pull request de `dev` a `main` para publicar.
 
-[vercel.json](vercel.json) configura un proyecto estático sin framework, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. La rama de producción es `main`. Verifica que Vercel use Node.js 24 y que exponga `VERCEL_PROJECT_PRODUCTION_URL`. Para otro alojamiento define `SITE_URL` con el origen público HTTPS antes de compilar. Sin dominio configurado, la compilación local usa localhost y Vercel conserva el dominio público del proyecto. Al cambiar de dominio, revisa también el valor de respaldo en `build.mjs`.
+[vercel.json](vercel.json) configura un proyecto estático sin framework, instalación con `npm ci`, compilación con `npm run build` y salida `dist`. La rama de producción es `main`. Verifica que Vercel use Node.js 24 y que exponga `VERCEL_PROJECT_PRODUCTION_URL`. Para otro alojamiento define `SITE_URL` con el origen público HTTPS antes de compilar. Si falta el dominio de producción, se usa `VERCEL_URL` como respaldo. Sin esas variables, el entorno local usa localhost.
 
 No se necesitan secretos, base de datos ni funciones. Publica solo `dist`, mantén los archivos de entorno fuera de Git y revisa los PDF antes de sustituirlos. Tras publicar, comprueba ambas portadas, una recarga de ficha, los CV, una ruta inexistente y el origen de `sitemap.xml`.
 
