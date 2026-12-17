@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { compile } from 'sass';
 import { projects } from './content/projects.mjs';
 import { toolBand, logoMark } from './content/tools.mjs';
-import { courses, topics, levels } from './content/learning.mjs';
+import { courses, topics, areas } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -49,13 +49,13 @@ function render(en, id, project) {
   const info = infoPages[id];
   const title = info ? l(info.title) + ' | Max Huaman Tocto' : ac
     ? ac.title +
-      (id === 'academy' ? ' · Data Analytics & BI' : ' | Academy') +
+      (id === 'academy' ? ' · Data Analyst | Business Intelligence' : ' | Academy') +
       ' | Max Huaman Tocto'
     : (project
         ? l(project.title)
         : id === 'brief'
           ? view
-          : t('Analista de Datos', 'Data Analyst')) + ' | Max Huaman Tocto';
+          : t('Analista de Datos | Business Intelligence', 'Data Analyst | Business Intelligence')) + ' | Max Huaman Tocto';
   const description = info
     ? (id === 'privacy'
       ? t('Cómo se gestionan tus preferencias, búsquedas y mensajes en el portafolio y Academy.', 'How preferences, searches and messages are handled on this portfolio and Academy.')
@@ -66,7 +66,7 @@ function render(en, id, project) {
       ? l(project.purpose)
       : id === 'brief'
         ? t(
-            'Perfil, formación, proyectos, CV y contacto de Max Huaman en un minuto.',
+            'Perfil, formación, proyectos, CV y contacto de Max Huaman Tocto en un minuto.',
             'Skills, education, projects, CV and contact details in one minute.',
           )
         : t(
@@ -103,7 +103,7 @@ function render(en, id, project) {
   const logo = '<img src="/assets/max.svg" width="43" height="33" alt=""><span>Max HT</span>';
   const brand = returnHome
     ? `<span class="brand">${logo}</span>`
-    : `<a href="${home}#inicio" class="brand" aria-label="${t('Max HT · Inicio', 'Max HT · Home')}">${logo}</a>`;
+    : `<a href="${home}#inicio" class="brand" aria-label="${t('Max Huaman Tocto · Inicio', 'Max Huaman Tocto · Home')}">${logo}</a>`;
   // Un solo control para cambiar de vista, también cuando el menú está abierto.
   const action = returnHome
     ? `<a class="button head-link" href="${home}">${icon('chevron-left')} ${portfolio}</a>`
@@ -204,7 +204,7 @@ function render(en, id, project) {
    (
      x,
    ) => `<details id="tema-${x.id}" data-level="${x.level}">
- <summary>${icon(x.icon)}<span><small>${l(levels[x.level])}</small>${l(x.title)}</span>${icon('chevron-down')}</summary>
+ <summary>${icon(x.icon)}<span><small>${l(areas[x.areas[0]])}</small>${l(x.title)}</span>${icon('chevron-down')}</summary>
  <div class="inside"><p>${l(x.detail)}</p><div class="refs">${skillMap[x.id] ? more(academyPath('read-' + skillMap[x.id], en), t('Leer en Academy', 'Read in Academy')) : ''}${related(x.cases)}${list(
    x.certs,
    (key) => {
@@ -215,7 +215,7 @@ function render(en, id, project) {
  )}</div><p class="empty" hidden>${t('Sin resultados. Prueba otra palabra.', 'No results. Try a different word.')}</p></section>`;
   const training = `<section class="wrap section" id="certificaciones">
  ${heading(t('Formación y certificados', 'Courses and credentials'))}
- <p class="lead">${t('Estudio en la Universidad Tecnológica del Perú desde 2023. Estos cursos complementan mi formación.', 'I’ve studied at Universidad Tecnológica del Perú since 2023. These courses complement my degree.')}</p>
+ <p class="lead">${t('Soy estudiante de Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Estos cursos complementan mi formación.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. These courses complement my degree.')}</p>
  ${list(Object.entries(Object.groupBy(courses, (c) => c.provider)), ([provider, items]) => {
    const brand = { 'Cisco Networking Academy': 'cisco', Udemy: 'udemy' }[provider];
    return `<section class="issuer ${brand || 'other'}">
@@ -228,8 +228,8 @@ function render(en, id, project) {
    </div>`)}</div></section>`;
  })}</section>`;
   const profile = `<section class="wrap section short"><p class="eyebrow">${view} · Lima, ${t('Perú', 'Peru')}</p>
- <h1>Max Huaman Tocto<span>${t('Analista de Datos', 'Data Analyst')} · BI</span></h1>
- <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la Universidad Tecnológica del Perú. Busco prácticas en análisis de datos. Uso SQL, Power BI, Excel y Python para validar ventas y estudiar la recompra de clientes.', 'I study Systems and Computer Engineering at Universidad Tecnológica del Perú. I’m seeking a data analytics internship. I use SQL, Power BI, Excel and Python to validate sales and study repeat purchases.')}</p>
+ <h1>Max Huaman Tocto<span>${t('Analista de Datos | Business Intelligence', 'Data Analyst | Business Intelligence')}</span></h1>
+ <p class="lead">${t('Estudio Ingeniería de Sistemas e Informática en la UTP (Lima, Perú). Busco prácticas preprofesionales o una posición junior en análisis de datos y BI. Analizo ventas y hábitos de compra con SQL, Python, Excel y Power BI.', 'I study Systems and Computer Engineering at UTP in Lima, Peru. I’m looking for an internship or a junior role in data analytics and BI. I use SQL, Python, Excel and Power BI to analyze sales and purchasing patterns.')}</p>
  <div class="cta"><a class="button primary" href="${cv}" download>${icon('download')} ${t('Descargar CV', 'Download CV')}</a>
  ${contact}</div>
  <div class="brief-grid" id="resultados"><div><h2>${t('Proyectos destacados', 'Featured projects')}</h2>
@@ -331,7 +331,7 @@ for (const en of [false, true]) {
 }
 writeFileSync(
   'dist/404.html',
-  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman</title><script src="/js/theme.js"></script><link rel="icon" href="/assets/max.svg"><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span><span lang="en">Page not found</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a class="button" href="/academy/">Academy</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
+  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | Max Huaman Tocto</title><script src="/js/theme.js"></script><link rel="icon" href="/assets/max.svg"><link rel="stylesheet" href="/css/main.css"><main class="wrap section"><h1>404<span>Página no encontrada</span><span lang="en">Page not found</span></h1><div class="cta"><a class="button primary" href="/">Ir al portafolio</a><a class="button" href="/academy/">Academy</a><a lang="en" class="button" href="/en/">View portfolio in English</a></div></main></html>`,
 );
 writeFileSync(
   'dist/sitemap.xml',

@@ -1,4 +1,4 @@
-# Max Huaman Tocto · Análisis de datos y Business Intelligence
+# Max Huaman Tocto · Analista de Datos | Business Intelligence
 
 ¿Qué explica la diferencia entre dos tiendas que venden el mismo número de pedidos deportivos? ¿Qué ventas tienen datos suficientes para entrar en un reporte? Este portafolio reúne cuatro proyectos donde parto de una pregunta, reviso la calidad de la información y propongo qué decisión conviene evaluar.
 
@@ -15,15 +15,15 @@
 - En **Herramientas**, las tecnologías se agrupan por tarea. Selecciona una para ver su objetivo. Power Apps y Power Automate enlazan a sus ejemplos en Academy.
 - En **Proyectos**, cada fila resume qué hice y qué pregunta buscaba responder. La captura aparece al pasar el cursor o al enfocar la fila con el teclado. En pantallas táctiles queda visible. Al abrir la ficha se ven el objetivo, la cifra principal, su contexto, el método, los resultados, la decisión que evaluaría y el diccionario de datos.
 - En **Sobre mí** cuento cómo investigué una diferencia de ventas entre dos tiendas de NexaMart con el mismo número de compras deportivas. Las fotografías ilustrativas tienen su propio carrusel con navegación manual y crédito visible.
-- En **Conocimientos** puedes buscar por palabras, incluso sin tildes. Las fichas distinguen aplicación práctica, formación, temas complementarios y próximos pasos.
+- En **Conocimientos** puedes buscar por palabras, incluso sin tildes. Las fichas se agrupan por área y enlazan a proyectos y cursos relacionados.
 - El enlace a **Formación** está junto al título de Conocimientos. Los cursos se agrupan por institución. Abre el título para leer el detalle o usa el enlace directo para verificar el certificado o la insignia. Los gráficos de los proyectos conservan sus etiquetas originales en español.
 
 | Proyecto y evidencia | Resultado observado | Herramientas |
 | --- | --- | --- |
-| [NexaMart](https://github.com/Maxi-ING/Project-Nexamart) | Sports & Fitness explica el 65,46 % de la brecha neta entre Singapur y Sídney. | MySQL, Power BI, DAX |
-| [Dashboard comercial](https://github.com/Maxi-ING/Dashboard-comercial) | La tarjeta de crédito representa el 63,51 % del importe vendido. | Power BI, DAX, MySQL |
-| [Calidad de datos](https://github.com/Maxi-ING/Proyect-ETL-VENTAS) | De 12.575 ventas, 11.971 pasaron los controles y 604 quedaron para revisión. | Excel, Power Query, M |
-| [Segmentación](https://github.com/Maxi-ING/ClasificacionClientes) | El 34 % de los clientes concentró el 82,1 % de las ventas brutas. | Python, pandas, scikit-learn |
+| [NexaMart – Análisis comercial](https://github.com/Maxi-ING/Project-Nexamart) | Sports & Fitness explica el 65,46 % de la brecha neta entre Singapur y Sídney. | MySQL, Power BI, DAX |
+| [Segmentación de clientes](https://github.com/Maxi-ING/ClasificacionClientes) | El 34 % de los clientes concentró el 82,1 % de las ventas brutas. | Python, pandas, scikit-learn |
+| [ETL y calidad de datos de ventas](https://github.com/Maxi-ING/Proyect-ETL-VENTAS) | De 12.575 ventas, 11.971 pasaron los controles y 604 quedaron para revisión. | Excel, Power Query, M |
+| [Dashboard comercial y control de ventas](https://github.com/Maxi-ING/Dashboard-comercial) | La tarjeta de crédito representa el 63,51 % del importe vendido. | Power BI, DAX, MySQL |
 
 NexaMart y el flujo de limpieza usan datos sintéticos. El dashboard comercial parte de Online Sales Dataset. La segmentación utiliza [Online Retail II de D. Chen](https://doi.org/10.24432/C5CG6D), bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Las acciones comerciales propuestas quedan por probar.
 
