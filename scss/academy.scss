@@ -43,8 +43,7 @@
   &-links,
   &-item,
   &-letters,
-  &-flow,
-  &-label {
+  &-flow {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -56,13 +55,15 @@
     font-weight: 560;
     font-size: 0.97rem;
     padding: 5px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     .icon {
       width: 16px;
       height: 16px;
     }
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      text-decoration-color: currentColor;
     }
   }
   &-links,
@@ -93,7 +94,7 @@
       font-size: clamp(4rem, 6.9vw, 6.3rem);
       letter-spacing: -0.075em;
       line-height: 1.05;
-      margin: 14px 0 20px;
+      margin: 0 0 20px;
     }
     p {
       font-size: clamp(1.05rem, 1.35vw, 1.2rem);
@@ -108,19 +109,6 @@
   &-art {
     width: 100%;
     height: auto;
-  }
-  &-label {
-    letter-spacing: 0.15em;
-    font-size: 0.8rem;
-    font-weight: 650;
-    color: var(--accent);
-    text-transform: uppercase;
-    gap: 10px;
-    b {
-      width: 26px;
-      height: 2px;
-      background: currentColor;
-    }
   }
   &-quick {
     margin-top: 13px;

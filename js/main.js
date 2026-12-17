@@ -143,7 +143,6 @@ syncTheme();
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
   syncTheme();
-  root.dispatchEvent(new Event('themechange'));
   try {
     localStorage.setItem('max-theme', root.dataset.theme);
   } catch {

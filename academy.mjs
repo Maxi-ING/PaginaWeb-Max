@@ -53,8 +53,8 @@ export function academyPage(id, en, { icon, escape, route }) {
       'Try to answer without looking at your notes. Explain why, then compare your answer with the solution.',
     ),
     academy: t(
-      'Busca una explicación rápida, sigue la ruta desde cero o practica con preguntas de análisis de datos.',
-      'Look up a quick explanation, follow the roadmap from the beginning or practice with data analysis questions.',
+      'Aquí reúno mis apuntes de análisis de datos. Puedes buscar un tema o seguir la ruta desde el principio.',
+      'These are my data analysis notes. Look up a topic or follow the roadmap from the beginning.',
     ),
     biblioteca: t(
       'Busca un concepto, una herramienta o una pregunta de negocio.',
@@ -78,7 +78,7 @@ export function academyPage(id, en, { icon, escape, route }) {
     article?.intro[lang] || intro[id] || title + ' · ' + group.map((a) => l(a.title)).join(' · ');
   const description = desc.length > 160 ? desc.slice(0, 156).replace(/\s+\S*$/, '') + '…' : desc;
   const link = (href, label) =>
-    `<a class="ac-link" href="${href}">${label} ${icon('arrow-up-right')}</a>`;
+    `<a class="ac-link" href="${href}">${label}${href.startsWith('https://') ? icon('arrow-up-right') : ''}</a>`;
   const links = (keys) =>
     many(Array.isArray(keys) ? keys : keys.split(' '), (key) => link(read(key), l(byId.get(key).title)));
   const nav = many(
@@ -91,7 +91,7 @@ export function academyPage(id, en, { icon, escape, route }) {
     : article
     ? `<div class="ac-crumb"><a data-return hidden href="${url('biblioteca')}">${l(pages.biblioteca)}</a><a href="${url(article.area)}">${icon('chevron-left')}${l(categories[article.area])}</a></div>`
     : '';
-  const header = `<h1>${title}<em>.</em></h1>`;
+  const header = `<h1>${title}</h1>`;
   const meta = (a) => `<span class="ac-meta">${l(categories[a.area])} · ${l(levels[a.level])}</span>`;
   const brief = key => l(practice[key].summary || topicIndex.get(key).definition);
   const reference = key => byId.has(key) ? read(key) : url('temas') + '#tema-' + key;
@@ -144,20 +144,20 @@ export function academyPage(id, en, { icon, escape, route }) {
   const tiles = (keys) =>
     `<div class="ac-grid">${many(keys, (key) => {
       const a = byId.get(key);
-      return `<a class="ac-tile tone-${a.level}" href="${read(key)}"><div><span class="ac-icon">${icon(categories[a.area][2])}</span>${meta(a)}${icon('arrow-up-right')}</div><${tileHeading}>${l(a.title)}</${tileHeading}><p>${brief(key)}</p></a>`;
+      return `<a class="ac-tile tone-${a.level}" href="${read(key)}"><div><span class="ac-icon">${icon(categories[a.area][2])}</span>${meta(a)}</div><${tileHeading}>${l(a.title)}</${tileHeading}><p>${brief(key)}</p></a>`;
     })}</div>`;
   const search = (hint, landing = false) =>
     `<div class="ac-search enhance">${glass}<input type="search" aria-label="${t('Buscar en Academy', 'Search Academy')}" name="q" placeholder="${hint}" autocomplete="off">${landing ? `<button aria-label="${t('Buscar', 'Search')}">${icon('chevron-right')}</button>` : '<kbd>/</kbd>'}</div>`;
   function home() {
-    return `<section class="ac-hero"><div><div class="ac-label"><b></b>${t('Biblioteca de datos', 'Data library')}</div>${header}
+    return `<section class="ac-hero"><div>${header}
     <p>${intro.academy}</p>
     <div data-start="${url('biblioteca')}">${search(t('Buscar SQL, KPI, Minto…', 'Search SQL, KPI, Minto…'), true)}</div>
-    <div class="ac-quick">${session()}<a class="ac-link" href="#ruta">${t('Ver ruta', 'View path')} ${icon('arrow-down')}</a><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')} ${icon('arrow-down')}</a></div></div>
+    <div class="ac-quick">${session()}<a class="ac-link" href="#ruta">${t('Ver ruta', 'View path')}</a><a class="ac-link" href="#areas">${t('Explorar por área', 'Explore by area')}</a></div></div>
     <img class="ac-art" alt="" width="520" height="360" src="/assets/academy.svg"></section>
     <section class="ac-section" id="ruta">
       <div class="ac-row"><h2>${l(pages.roadmap)}</h2>${link(url('roadmap'), t('Abrir mapa completo', 'Open full roadmap'))}</div>
       <div class="road-preview">${many(phases, (phase) => `<a class="lane" href="${url('roadmap')}#${phase.id}">
-        <h3>${tr(phase.title)}${icon('arrow-up-right')}</h3><p>${tr(phase.goal)}</p></a>`)}</div>
+        <h3>${tr(phase.title)}</h3><p>${tr(phase.goal)}</p></a>`)}</div>
     </section>
     <section class="ac-section"><div class="ac-row"><h2>${t('Lecturas recomendadas', 'Recommended reading')}</h2></div>${tiles(['eda', 'power-apps', 'power-automate'])}</section>
     <section class="ac-section" id="areas"><h2>${t('Explora por área', 'Explore by area')}</h2><div class="ac-grid">${many(Object.entries(categories), ([key, c]) => `<a class="ac-cat" href="${url(key)}">${icon(c[2])}<span>${l(c)}<small>${articles.filter((a) => a.area === key).length} ${t('artículos', 'articles')}</small></span>${icon('chevron-right')}</a>`)}</div></section>
