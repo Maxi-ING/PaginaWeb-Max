@@ -2,7 +2,7 @@
 
 **Resultado de la revisión interna: 83 → 92 puntos sobre 100.** La mejora más visible en el teléfono es que la biblioteca deja espacio para leer los resultados. La portada muestra la carrera y las herramientas con evidencia práctica. Los cambios mantienen las 156 rutas y el diseño estático bilingüe.
 
-[Revisión en GitHub](https://github.com/Maxi-ING/PaginaWeb-Max/pull/15) · [Vista previa protegida](https://paginaweb-max-git-fix-auditoria-integral-htmaximo3904-3551.vercel.app/) · [Versión pública](https://paginaweb-max.vercel.app/)
+[Revisión en GitHub](https://github.com/Maxi-ING/PaginaWeb-Max/pull/15)
 
 ## Diagnóstico y prioridades
 
@@ -81,7 +81,7 @@ De los 71 destinos HTTPS externos de las páginas, 65 respondieron con 200. Link
 
 En producción se comprobó la respuesta de ambas portadas de idioma, Academy, reclutador, NexaMart, el artículo de ventanas, sitemap, robots y una ruta inexistente. El generador mantiene URL canónica, alternancias ES/EN, favicon, descripción, Open Graph y 404 bilingüe sin indexar. Se inspeccionaron las imágenes sociales locales. La caché de LinkedIn, los resultados de buscadores y las cabeceras finales en producción requieren verificación después de publicar.
 
-El panel de Vercel confirmó Hobby, protección estándar y una [vista previa lista en 5 segundos](https://vercel.com/htmaximo3904-3551/paginaweb-max/8VNwWg6B1FqutMbNsKThu6TAczFG). Se abrió la portada de esa versión y se comprobó «KPI» en Academy. Se mantuvo la instalación con npm, `npm run build` y salida estática a `dist`, con 186 archivos y aproximadamente 4,85 MB usando el dominio público. El repositorio fija Node 24.x sobre el valor predeterminado 26.x del panel. El uso observado del proyecto se mantuvo por debajo del volumen de transferencia incluido, sin invocaciones de funciones. Los límites son compartidos con el equipo. Se conserva el uso personal, sin cambio de plan ni dominio. Referencias de [Hobby](https://vercel.com/docs/plans/hobby), [límites](https://vercel.com/docs/limits) y [Node](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+El panel de Vercel confirmó Hobby, protección estándar y una vista previa lista en 5 segundos. Se abrió la portada de esa versión y se comprobó «KPI» en Academy. Se mantuvo la instalación con npm, `npm run build` y salida estática a `dist`, con 186 archivos y aproximadamente 4,85 MB usando el dominio público. El repositorio fija Node 24.x sobre el valor predeterminado 26.x del panel. El uso observado del proyecto se mantuvo por debajo del volumen de transferencia incluido, sin invocaciones de funciones. Los límites son compartidos con el equipo. Se conserva el uso personal, sin cambio de plan ni dominio. Referencias de [Hobby](https://vercel.com/docs/plans/hobby), [límites](https://vercel.com/docs/limits) y [Node](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
 ## Rúbrica aplicada
 

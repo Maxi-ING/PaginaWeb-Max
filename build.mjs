@@ -8,8 +8,8 @@ import { toolBand, logoMark } from './content/tools.mjs';
 import { courses, topics, levels } from './content/learning.mjs';
 
 const template = readFileSync('index.html', 'utf8');
-const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const fallback = process.env.VERCEL ? 'https://paginaweb-max.vercel.app' : 'http://localhost:4173';
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const fallback = 'http://localhost:4173';
 const origin = new URL(
   process.env.SITE_URL || (domain ? 'https://' + domain : fallback),
 ).origin;
