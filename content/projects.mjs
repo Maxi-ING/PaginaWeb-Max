@@ -2,6 +2,10 @@
 export const projects = [
   {
     id: 'nexamart',
+    purpose: [
+      'Comparé las ventas por categoría y las devoluciones para entender por qué Singapur vendió más que Sídney.',
+      'I compared sales by category and returns to understand why the Singapore store outsold Sydney.',
+    ],
     lesson: 'ventas',
     technique: ['Descomponer las ventas', 'Breaking down sales'],
     image: {
@@ -24,8 +28,8 @@ export const projects = [
     ],
     steps: [
       [
-        'Singapur superó a Sídney en 8.690,55 unidades monetarias. Para decidir qué revisar, separé las ventas por categoría en cuatro tiendas ficticias.',
-        'Singapore outperformed Sydney by 8,690.55 currency units. I broke sales down by category across four fictional stores to identify where to investigate.',
+        'En este caso simulado, Singapur superó a Sídney en 8.690,55 unidades monetarias de ventas netas. Antes de cambiar los productos que ofrece cada tienda, quería saber de dónde venía la diferencia.',
+        'In this simulated case, Singapore outsold Sydney by 8,690.55 in net sales. Before changing either store’s product range, I wanted to understand the gap.',
       ],
       [
         '¿Recibió Singapur más pedidos deportivos o vendió más por compra? ¿Qué papel tuvieron las devoluciones?',
@@ -36,8 +40,8 @@ export const projects = [
         'I analyzed 757 simulated records from September 2025 to August 2026. Ten SQL queries linked sales, stores and products. In Power BI I compared amounts before and after deducting returns.',
       ],
       [
-        'Las dos tiendas registraron 37 compras deportivas cada una. Singapur vendió 8.993,50 netos y Sídney 3.304,51. La diferencia de 5.688,99 en esa categoría se explica por el importe por compra y las devoluciones, con igual número de compras.',
-        'Both stores recorded 37 sports purchases each. Net sales reached 8,993.50 in Singapore and 3,304.51 in Sydney. With equal purchase counts, the category gap of 5,688.99 reflects order values and returns.',
+        'Cada tienda registró 37 compras de artículos deportivos. El importe por compra y las devoluciones marcaron la diferencia. Las ventas netas fueron de 8.993,50 en Singapur y 3.304,51 en Sídney. Esos 5.688,99 de diferencia representan el 65,46 % de la brecha total de 8.690,55.',
+        'Each store recorded 37 sports purchases. Order values and returns accounted for the difference. Net sales were 8,993.50 in Singapore and 3,304.51 in Sydney. The difference of 5,688.99 represents 65.46% of the total gap of 8,690.55.',
       ],
       [
         'Compararía qué modelos se compran y cuántas unidades lleva cada pedido antes de modificar el surtido. Para evaluar rentabilidad también necesitaría los costos.',
@@ -59,6 +63,10 @@ export const projects = [
   },
   {
     id: 'ventas',
+    purpose: [
+      'Creé un panel para comparar ventas por región y producto e identificar cómo pagan los clientes.',
+      'I built a dashboard to compare sales by region and product and see how customers pay.',
+    ],
     lesson: 'medidas',
     technique: ['Medidas en DAX', 'DAX measures'],
     image: {
@@ -85,20 +93,20 @@ export const projects = [
         'The report covers 240 orders and 518 units from January 1 to August 27, 2024. A sales team needs consistent comparisons across products, payments and regions.',
       ],
       [
-        '¿Qué categorías generan más ingresos? ¿Dónde tendría más impacto una interrupción de pagos?',
-        'Which categories generate the most revenue? Which payment disruption would affect the most revenue?',
+        '¿Qué categoría generó más ingresos? ¿Qué medio de pago concentró el mayor importe?',
+        'Which category generated the most revenue? Which payment method accounted for the largest share of sales?',
       ],
       [
         'Importé la tabla de ventas de MySQL a Power BI. Relacioné los pedidos con un calendario y usé DAX, el lenguaje de cálculo del informe, para recalcular totales al filtrar una región.',
         'I imported the sales table from MySQL into Power BI. I linked orders to a calendar and used DAX, the reporting formula language, to recalculate totals for each regional filter.',
       ],
       [
-        'Electronics aportó 34.982,41 de 80.567,85 unidades monetarias. Julio fue el mes de menor venta, con 6.797,08. La fuente no especifica divisa y agosto es parcial.',
-        'Electronics contributed 34,982.41 out of 80,567.85 currency units. July was the lowest month at 6,797.08. The currency is unspecified and August is incomplete.',
+        'Los clientes pagaron con tarjeta de crédito 51.170,86 de los 80.567,85 vendidos. De ahí sale el 63,51 % del importe total. Electrónica lideró las ventas con 34.982,41. Julio registró el menor importe, con 6.797,08. La fuente no especifica la moneda y agosto es parcial.',
+        'Credit card payments totaled 51,170.86 out of 80,567.85 in sales, or 63.51% of the amount sold. Electronics led with 34,982.41. July had the lowest sales at 6,797.08. The source does not specify a currency and August is incomplete.',
       ],
       [
-        'Revisaría la disponibilidad del pago con tarjeta y compararía julio por categoría y región. Para explicar una caída habría que contrastar inventario y tráfico.',
-        'I would check card payment availability and break down July by category and region. Explaining a decline would require inventory and traffic data.',
+        'Dado el peso de las tarjetas de crédito, priorizaría comprobar que ese medio de pago funcione en cada región. Para investigar las ventas de julio, compararía el inventario y las visitas por categoría antes de atribuir la caída a una causa.',
+        'Given the share of credit card payments, I would first check that this payment option works in each region. To investigate July sales, I would compare inventory and traffic by category before drawing conclusions about the decline.',
       ],
     ],
     fields: [
@@ -117,6 +125,10 @@ export const projects = [
   },
   {
     id: 'etl',
+    purpose: [
+      'Revisé las ventas con datos incompletos para decidir cuáles incluir en el reporte y cuáles verificar primero.',
+      'I checked incomplete sales records to decide which to include in the report and which needed further review.',
+    ],
     lesson: 'power-query',
     technique: ['Transformaciones con Power Query', 'Power Query transformations'],
     image: {
@@ -152,8 +164,8 @@ export const projects = [
         'I used ETL, a process that extracts, transforms and loads data. In Excel and Power Query I standardized text and types, checked quantities against amounts and recorded the source of each correction.',
       ],
       [
-        'Recuperé 609 precios unitarios e inferí 1.213 artículos solo cuando la categoría y el precio apuntaban a un único producto. Una venta puede recibir varias correcciones.',
-        'I recovered 609 unit prices and inferred 1,213 items only when category and price identified a single product. One sale may have multiple corrections.',
+        'Recuperé 609 precios unitarios e inferí 1.213 artículos solo cuando la categoría y el precio apuntaban a un único producto. Una venta puede recibir varias correcciones. Tras los controles, 11.971 de las 12.575 transacciones (95,20 %) quedaron listas para el reporte.',
+        'I recovered 609 unit prices and inferred 1,213 items only when category and price identified a single product. One sale may have multiple corrections. After validation, 11,971 of the 12,575 transactions (95.20%) were ready for reporting.',
       ],
       [
         'Usaría la salida validada en el reporte y enviaría los 604 casos pendientes a revisión. Mantendría un descuento sin información como desconocido.',
@@ -182,6 +194,10 @@ export const projects = [
   },
   {
     id: 'clientes',
+    purpose: [
+      'Agrupé a los clientes por sus hábitos de compra para decidir a quién ofrecer beneficios y a quién invitar a volver.',
+      'I grouped customers by buying habits to identify whom to reward for repeat purchases and whom to win back.',
+    ],
     lesson: 'rfm',
     technique: ['Segmentación RFM', 'RFM segmentation'],
     image: {
@@ -199,8 +215,8 @@ export const projects = [
     stack: 'Python · pandas · scikit-learn',
     metric: ['82,1 %', '82.1%'],
     label: [
-      'de las ventas brutas se concentró en el 34 % de clientes.',
-      'of gross sales came from 34% of customers.',
+      'de las ventas brutas provino de compradores frecuentes de alto gasto, el 34 % de los clientes.',
+      'of gross sales came from frequent, high-spending buyers, who made up 34% of customers.',
     ],
     steps: [
       [
@@ -216,8 +232,8 @@ export const projects = [
         'I summarized September 2010 to August 2011 purchases with RFM, combining days since last purchase, frequency and spend. K-means groups similar profiles by distance to a center. I checked the groups against later purchases held out for evaluation.',
       ],
       [
-        'Volvió el 77,7 % de los 1.474 compradores recurrentes de alto gasto, frente al 35,0 % de los 2.861 de baja frecuencia. La diferencia observada fue de 42,7 puntos porcentuales.',
-        'Of 1,474 frequent high spenders, 77.7% returned, compared with 35.0% of 2,861 infrequent buyers. The observed gap was 42.7 percentage points.',
+        'De los 4.335 clientes, 1.474 compraban con frecuencia y gastaban más. Ese grupo representó el 34 % de los clientes y generó el 82,1 % de las ventas brutas. En los 90 días siguientes volvió el 77,7 % de ese grupo y el 35,0 % de los otros 2.861 compradores. La diferencia fue de 42,7 puntos porcentuales.',
+        'Of 4,335 customers, 1,474 were frequent high spenders. They accounted for 34% of customers and 82.1% of gross sales. In the next 90 days, 77.7% of them returned, compared with 35.0% of the other 2,861 buyers. The gap was 42.7 percentage points.',
       ],
       [
         'Probaría beneficios para recurrentes y una oferta de reactivación para el segundo grupo. Compararía margen y recompra con grupos sin oferta para medir el efecto de la campaña.',

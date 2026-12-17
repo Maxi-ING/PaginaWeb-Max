@@ -148,7 +148,18 @@ for (const topic of topics) {
 }
 for (const project of projects) {
   assert.equal(project.steps.length, 5);
-  for (const pair of [project.title, project.label, ...project.steps])
+  for (const [i, prefix] of ['', 'en/'].entries()) {
+    const detail = read(prefix + (i ? 'projects/' : 'proyectos/') + project.id + '/index.html');
+    const purpose = project.purpose[i];
+    for (const listing of [read(prefix + 'index.html'), read(prefix + (i ? 'recruiter/' : 'reclutador/') + 'index.html')]) {
+      assert.ok(listing.includes(purpose), project.id);
+      assert.ok(!listing.includes(project.metric[i]), project.id);
+    }
+    assert.ok(detail.includes('<p class="purpose">' + purpose + '</p>'), project.id);
+    assert.ok(detail.includes('<strong>' + project.metric[i] + '</strong> ' + project.label[i]), project.id);
+    for (const step of project.steps) assert.ok(detail.includes(step[i]), project.id);
+  }
+  for (const pair of [project.title, project.purpose, project.metric, project.label, ...project.steps])
     assert.ok(pair.length === 2 && pair.every(Boolean));
 }
 assert.ok(read('404.html').includes('noindex'));
