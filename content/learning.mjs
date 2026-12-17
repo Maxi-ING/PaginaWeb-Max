@@ -20,7 +20,7 @@ export const courses = [
   {
     id: 'cisco',
     provider: 'Cisco Networking Academy',
-    title: ['Fundamentos de análisis de datos', 'Data Analytics Essentials'],
+    title: ['Data Analytics Essentials', 'Data Analytics Essentials'],
     url: 'https://www.credly.com/badges/1475d7a8-2d72-4bed-ab79-5bed317604d4/public_url',
     detail: [
       'Preparación, estadística básica y comunicación visual. Prácticas con Excel, SQL y Tableau para pasar de una pregunta a una recomendación.',
@@ -31,10 +31,7 @@ export const courses = [
   {
     id: 'power',
     provider: 'Udemy',
-    title: [
-      'Análisis de datos con Microsoft Excel y Power BI',
-      'Data analysis with Microsoft Excel and Power BI',
-    ],
+    title: ['Análisis de datos con Microsoft Excel y Power BI', 'Análisis de datos con Microsoft Excel y Power BI'],
     url: 'https://www.udemy.com/certificate/UC-5704993a-209e-462d-8809-bae5c9757409/',
     detail: [
       'Limpiar archivos con Power Query, resumir ventas en tablas dinámicas y elegir gráficos para comparar indicadores en un panel.',
@@ -45,7 +42,7 @@ export const courses = [
   {
     id: 'sql',
     provider: 'Udemy',
-    title: ['Curso SQL de principiante a avanzado', 'SQL from beginner to advanced'],
+    title: ['Curso SQL: De Principiante a Avanzado', 'Curso SQL: De Principiante a Avanzado'],
     url: 'https://www.udemy.com/certificate/UC-fafa6e89-e48c-4fbd-bcc2-6a1bf0d1dec1/',
     detail: [
       'Cruces de tablas, subconsultas y funciones de ventana para ordenar productos, comparar periodos y calcular posiciones dentro de cada categoría.',
@@ -56,10 +53,7 @@ export const courses = [
   {
     id: 'excel',
     provider: 'Udemy',
-    title: [
-      'Microsoft Excel con Copilot de principiante a avanzado',
-      'Microsoft Excel with Copilot from beginner to advanced',
-    ],
+    title: ['Microsoft Excel con Copilot: De Principiante a Avanzado', 'Microsoft Excel con Copilot: De Principiante a Avanzado'],
     url: 'https://www.udemy.com/certificate/UC-bb135e60-3ca8-4054-9c66-b97732a488eb/',
     detail: [
       'Búsquedas, fórmulas condicionales, gráficos y tablas dinámicas para conciliar registros, detectar diferencias y resumir resultados.',

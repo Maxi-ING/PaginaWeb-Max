@@ -1378,3 +1378,15 @@ footer .legal {
 @keyframes settle {
   from {transform: scale(1.035);}
 }
+
+#nombre {
+  font-size: clamp(2rem, 4.55vw, 4.25rem);
+  text-wrap: balance;
+}
+#nombre span, .short h1 span {
+  font-size: clamp(1.12rem, 1.88vw, 1.88rem);
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.report h1 { overflow-wrap: anywhere; text-wrap: balance; }
